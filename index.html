@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دعوة فرح — اصنع رابط دعوتك</title>
+<meta name="description" content="اصنع رابط دعوة فرح أنيق وشاركه على واتساب: عد تنازلي، خريطة، تأكيد حضور، وإضافة للتقويم.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf7f2;--card:#fff;--ink:#222;--muted:#777;--line:#e7dfd3;--accent:#b8912f}
+*{box-sizing:border-box}
+body{margin:0;font-family:Cairo,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+.wrap{max-width:1100px;margin:auto;padding:20px}
+h1{font-family:Amiri,serif;font-size:2rem;margin:.2em 0}
+.sub{color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+label{display:block;font-weight:700;margin:12px 0 4px;font-size:.92rem}
+input,textarea,select{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;font-family:inherit;font-size:1rem;background:#fff}
+textarea{min-height:70px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{display:inline-block;border:0;cursor:pointer;border-radius:12px;padding:12px 18px;font-family:inherit;font-weight:800;font-size:1rem;text-decoration:none;text-align:center}
+.btn-main{background:var(--accent);color:#fff;width:100%;margin-top:16px}
+.btn-wa{background:#25d366;color:#fff}
+.btn-ghost{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.actions .btn{flex:1}
+#shareLink{word-break:break-all;background:#f6f1e7;border:1px dashed var(--accent);border-radius:10px;padding:10px;font-size:.85rem;display:none;margin-top:12px}
+.note{font-size:.85rem;color:var(--muted);margin-top:10px;line-height:1.7}
+/* Invitation */
+.invite{border-radius:20px;padding:34px 24px;text-align:center;position:relative;overflow:hidden;min-height:520px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.invite::before{content:"";position:absolute;inset:12px;border:1px solid currentColor;opacity:.35;border-radius:14px;pointer-events:none}
+.theme-gold{background:linear-gradient(160deg,#0c2340,#12325c);color:#f3e5c3}
+.theme-rose{background:linear-gradient(160deg,#fff5f0,#ffe4dc);color:#7a2e3f}
+.theme-emerald{background:linear-gradient(160deg,#06382b,#0b5a44);color:#e8f5ec}
+.invite .bism{font-family:Amiri,serif;font-size:1.15rem;opacity:.9}
+.invite .names{font-family:Amiri,serif;font-size:2.6rem;font-weight:700;line-height:1.3}
+.invite .amp{font-size:1.6rem;opacity:.8}
+.invite img.photo{width:170px;height:170px;object-fit:cover;border-radius:50%;margin:8px auto;border:3px solid currentColor;display:none}
+.invite .when{font-size:1.15rem;font-weight:700}
+.invite .where{opacity:.92;line-height:1.8}
+.invite .msg{opacity:.92;line-height:1.9;max-width:480px;margin:auto}
+.count{display:flex;gap:8px;justify-content:center;margin:14px 0;direction:ltr}
+.count div{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:12px;min-width:64px;padding:8px 4px}
+.theme-rose .count div{background:rgba(255,255,255,.55);border-color:rgba(122,46,63,.25)}
+.count b{display:block;font-size:1.5rem}
+.count span{font-size:.75rem;opacity:.85}
+.guest-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px;position:relative;z-index:1}
+.guest-actions .btn{flex:1;min-width:140px}
+#guestView{display:none;max-width:640px;margin:auto;padding:20px}
+.demo-badge{display:inline-block;background:#fff3cd;color:#7a5b00;border-radius:999px;padding:2px 12px;font-size:.8rem;font-weight:700}
+</style>
+</head>
+<body>
+
+<div class="wrap" id="builderView">
+  <h1>💌 دعوة فرح برابط واحد</h1>
+  <p class="sub">املأ البيانات، شوف المعاينة مباشرة، وبعدين انسخ الرابط وابعه واتساب. البيانات بتتحفظ جوه الرابط نفسه، من غير حساب ومن غير سيرفر. <span class="demo-badge">البيانات اللي تحت مثال تجريبي</span></p>
+  <div class="grid">
+    <section class="panel" aria-label="بيانات الدعوة">
+      <div class="row">
+        <div><label for="groom">اسم العريس</label><input id="groom" value="أحمد"></div>
+        <div><label for="bride">اسم العروسة</label><input id="bride" value="سارة"></div>
+      </div>
+      <div class="row">
+        <div><label for="date">تاريخ الفرح</label><input id="date" type="date"></div>
+        <div><label for="time">الوقت</label><input id="time" type="time" value="20:00"></div>
+      </div>
+      <label for="venue">اسم القاعة / المكان</label>
+      <input id="venue" value="قاعة اللؤلؤة">
+      <label for="address">العنوان</label>
+      <input id="address" value="شارع التسعين، التجمع الخامس، القاهرة">
+      <label for="maps">رابط الخريطة (اختياري)</label>
+      <input id="maps" placeholder="https://maps.google.com/..." dir="ltr">
+      <label for="message">رسالة ترحيب</label>
+      <textarea id="message">بكل الحب والفرحة، ندعوكم لمشاركتنا أجمل ليلة في حياتنا. حضوركم هيكمل فرحتنا.</textarea>
+      <div class="row">
+        <div><label for="theme">التصميم</label>
+          <select id="theme">
+            <option value="gold">ذهبي وكحلي</option>
+            <option value="rose">وردي وكريمي</option>
+            <option value="emerald">زمردي</option>
+          </select>
+        </div>
+        <div><label for="photo">رابط صورة (اختياري)</label><input id="photo" placeholder="https://..." dir="ltr"></div>
+      </div>
+      <label for="rsvp">رقم واتساب تأكيد الحضور (اختياري)</label>
+      <input id="rsvp" placeholder="01xxxxxxxxx" dir="ltr" inputmode="tel">
+      <button class="btn btn-main" id="genBtn" type="button">✨ اصنع رابط الدعوة</button>
+      <div id="shareLink" dir="ltr"></div>
+      <div class="actions" id="shareActions" style="display:none">
+        <button class="btn btn-ghost" id="copyBtn" type="button">نسخ الرابط</button>
+        <a class="btn btn-wa" id="waBtn" target="_blank" rel="noopener">مشاركة واتساب</a>
+      </div>
+      <p class="note">ملحوظة: كل البيانات موجودة داخل الرابط، فأي حد معاه الرابط يقدر يشوف الدعوة. الصورة بتتحط برابط مباشر لصورة منشورة على الإنترنت.</p>
+    </section>
+    <section aria-label="معاينة الدعوة">
+      <div class="invite theme-gold" id="preview"></div>
+    </section>
+  </div>
+</div>
+
+<div id="guestView">
+  <div class="invite theme-gold" id="guestInvite"></div>
+  <p class="note" style="text-align:center">عايز تعمل دعوة فرحك؟ <a href="#" id="makeOwn">اصنع رابطك من هنا</a></p>
+</div>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const FIELDS = ["groom","bride","date","time","venue","address","maps","message","theme","photo","rsvp"];
+let countdownTimer = null;
+
+function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function safeUrl(u){u=String(u||"").trim();return /^https?:\/\//i.test(u)?u:"";}
+function waNumber(n){n=String(n||"").replace(/[^\d]/g,"");if(n.startsWith("00"))n=n.slice(2);if(n.startsWith("0"))n="20"+n.slice(1);return n;}
+
+function readForm(){const d={};FIELDS.forEach(f=>d[f]=$(f).value.trim());return d;}
+function eventDate(d){if(!d.date)return null;const t=d.time||"20:00";const dt=new Date(d.date+"T"+t+":00");return isNaN(dt)?null:dt;}
+function fmtDate(dt){
+  try{return new Intl.DateTimeFormat("ar-EG",{weekday:"long",day:"numeric",month:"long",year:"numeric",hour:"numeric",minute:"2-digit"}).format(dt);}
+  catch(e){return dt.toLocaleString();}
+}
+function countdownHTML(dt){
+  if(!dt)return "";
+  return '<div class="count" data-countdown="'+dt.getTime()+'">'
+    +["يوم","ساعة","دقيقة","ثانية"].map(u=>'<div><b>–</b><span>'+u+'</span></div>').join("")+"</div>";
+}
+function inviteHTML(d,guest){
+  const dt=eventDate(d);
+  const photo=safeUrl(d.photo);
+  const maps=safeUrl(d.maps)||("https://www.google.com/maps/search/"+encodeURIComponent((d.venue+" "+d.address).trim()));
+  let h='<div class="bism">بسم الله الرحمن الرحيم</div>';
+  h+='<div>يتشرف العروسان بدعوتكم لحضور حفل زفاف</div>';
+  if(photo)h+='<img class="photo" style="display:block" src="'+esc(photo)+'" alt="صورة العروسين">';
+  h+='<div class="names">'+esc(d.groom||"العريس")+' <span class="amp">و</span> '+esc(d.bride||"العروسة")+'</div>';
+  if(d.message)h+='<p class="msg">'+esc(d.message)+'</p>';
+  if(dt)h+='<div class="when">🗓️ '+esc(fmtDate(dt))+'</div>';
+  h+=countdownHTML(dt);
+  if(d.venue||d.address)h+='<div class="where">📍 '+esc(d.venue)+(d.address?"<br>"+esc(d.address):"")+'</div>';
+  if(guest){
+    h+='<div class="guest-actions">';
+    h+='<a class="btn btn-ghost" target="_blank" rel="noopener" href="'+esc(maps)+'">فتح الخريطة</a>';
+    if(dt)h+='<button class="btn btn-ghost" type="button" id="icsBtn">أضف للتقويم</button>';
+    const num=waNumber(d.rsvp);
+    if(num){
+      const txt=encodeURIComponent("أهلًا، أنا جاي فرح "+(d.groom||"")+" و"+(d.bride||"")+" إن شاء الله 🎉");
+      h+='<a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/'+num+'?text='+txt+'">أكّد حضورك واتساب</a>';
+    }
+    h+='</div>';
+  }
+  return h;
+}
+function startCountdown(root){
+  clearInterval(countdownTimer);
+  const el=root.querySelector("[data-countdown]");
+  if(!el)return;
+  const target=+el.dataset.countdown, cells=el.querySelectorAll("b");
+  function tick(){
+    let diff=Math.max(0,target-Date.now());
+    const vals=[Math.floor(diff/864e5),Math.floor(diff/36e5)%24,Math.floor(diff/6e4)%60,Math.floor(diff/1e3)%60];
+    vals.forEach((v,i)=>cells[i].textContent=v);
+  }
+  tick();countdownTimer=setInterval(tick,1000);
+}
+function renderPreview(){
+  const d=readForm(),p=$("preview");
+  p.className="invite theme-"+(d.theme||"gold");
+  p.innerHTML=inviteHTML(d,false);
+  startCountdown(p);
+}
+function encodeData(d){
+  const json=JSON.stringify(d);
+  return btoa(unescape(encodeURIComponent(json))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+}
+function decodeData(s){
+  s=s.replace(/-/g,"+").replace(/_/g,"/");
+  while(s.length%4)s+="=";
+  return JSON.parse(decodeURIComponent(escape(atob(s))));
+}
+function makeLink(d){return location.origin+location.pathname+"#"+encodeData(d);}
+function icsContent(d){
+  const dt=eventDate(d);if(!dt)return "";
+  const end=new Date(dt.getTime()+3*36e5);
+  const f=x=>x.toISOString().replace(/[-:]/g,"").split(".")[0]+"Z";
+  return ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//wedding-invitation//AR","BEGIN:VEVENT",
+    "UID:"+Date.now()+"@wedding-invitation","DTSTAMP:"+f(new Date()),"DTSTART:"+f(dt),"DTEND:"+f(end),
+    "SUMMARY:فرح "+(d.groom||"")+" و"+(d.bride||""),
+    "LOCATION:"+((d.venue||"")+" "+(d.address||"")).trim(),
+    "DESCRIPTION:"+(d.message||""),"END:VEVENT","END:VCALENDAR"].join("\r\n");
+}
+
+function initGuest(d){
+  $("builderView").style.display="none";
+  $("guestView").style.display="block";
+  const g=$("guestInvite");
+  g.className="invite theme-"+(d.theme||"gold");
+  g.innerHTML=inviteHTML(d,true);
+  document.title="دعوة فرح "+(d.groom||"")+" و"+(d.bride||"");
+  startCountdown(g);
+  const btn=$("icsBtn");
+  if(btn)btn.addEventListener("click",()=>{
+    const blob=new Blob([icsContent(d)],{type:"text/calendar"});
+    const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="wedding.ics";a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  });
+  $("makeOwn").addEventListener("click",e=>{e.preventDefault();location.hash="";location.reload();});
+}
+function initBuilder(){
+  const in30=new Date(Date.now()+30*864e5);
+  $("date").value=in30.toISOString().slice(0,10);
+  FIELDS.forEach(f=>$(f).addEventListener("input",renderPreview));
+  renderPreview();
+  $("genBtn").addEventListener("click",()=>{
+    const d=readForm(),link=makeLink(d);
+    const box=$("shareLink");box.style.display="block";box.textContent=link;
+    $("shareActions").style.display="flex";
+    $("waBtn").href="https://wa.me/?text="+encodeURIComponent("دعوة فرح "+d.groom+" و"+d.bride+" 💌\n"+link);
+    $("copyBtn").onclick=async()=>{
+      try{await navigator.clipboard.writeText(link);$("copyBtn").textContent="اتنسخ ✓";}
+      catch(e){const r=document.createRange();r.selectNodeContents(box);const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand("copy");$("copyBtn").textContent="اتنسخ ✓";}
+      setTimeout(()=>$("copyBtn").textContent="نسخ الرابط",2000);
+    };
+  });
+}
+(function boot(){
+  if(location.hash.length>1){
+    try{const d=decodeData(location.hash.slice(1));if(d&&(d.groom||d.bride)){initGuest(d);return;}}catch(e){}
+  }
+  initBuilder();
+})();
+</script>
+</body>
+</html>
