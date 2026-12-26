@@ -1,25 +1,31 @@
-# دعوة فرح برابط واحد — Wedding Invitation Link
+# دعوة فرح — Wedding Invitation Link Maker
 
-Arabic RTL wedding invitation maker in a single self-contained `index.html`. No server, no accounts, no API keys.
+Arabic RTL wedding invitation maker, professional PWA. Live: https://mouza5616-sys.github.io/wedding-invitation/
 
 ## Features
-- Builder form: groom, bride, date/time, venue, address, maps link, welcome message, theme (gold/navy, rose/cream, emerald), optional photo URL, optional WhatsApp RSVP number
-- Live preview while typing, with countdown timer
-- Shareable link: all invitation data is encoded in the URL hash, so it works on any static hosting (GitHub Pages, Vercel, Netlify)
-- Copy link + WhatsApp share buttons
-- Guest view when opening a shared link: elegant invitation, countdown, venue + map button, add-to-calendar (.ics download), RSVP via WhatsApp
-- Prefilled demo example, clearly labelled
+- Landing + builder + guest view, 5 themes, live preview, countdown, maps, add-to-calendar (.ics), WhatsApp RSVP (attend/decline), Telegram share, copy link, print/PDF
+- Guest personalization (`?to=Name`), link expiry (1 week / 1 month / 3 months after the wedding)
+- Photo by https URL or upload (compressed in-browser, embedded in link with length guard)
+- Installable PWA: `manifest.webmanifest`, `sw.js`, `icon.svg`; privacy.html + terms.html
+
+## Security & anti-fake (honest limits)
+- Strict validation: real-looking names, future date (≤3 years), required venue/address, required valid WhatsApp number, https-only maps/photo URLs (javascript:/data: blocked), length limits, spam/impersonation wordlist, no links/phones in message
+- XSS-safe rendering everywhere, CSP meta, honeypot + time-trap, local rate limit (5/hour, 20/day), confirmation summary + responsibility checkbox before generating
+- **Tamper-evident seal:** each link carries a salted checksum of its payload; edited links refuse to open with a clear warning, and valid links show a "data unmodified" badge
+- **Limit:** this is fully client-side. The seal does **not** verify the creator's identity; anyone can create an invitation with any names. Real anti-fake needs a backend with phone-OTP accounts, server-stored revocable invitations, per-account limits and abuse handling — plan in `STORE.md`
+- Report link is a placeholder (`abuse@example.com`) — replace with a real address before commercial launch
+- No QR code yet (avoided external QR services that would leak links)
 
 ## How the link works
-The form data is JSON-encoded into the part of the URL after `#`. Nothing is stored anywhere; anyone with the link can see the invitation, so do not put private details in it. The photo must be a direct public image URL.
+Invitation data + checksum are encoded in the URL hash. Nothing is stored on a server; anyone with the link can view it, so do not put private details in it.
 
-## Run locally
-Open `index.html` in a browser, or serve the folder with any static server.
+## Tests
+Core validation/checksum/encoding tested with Node: 17/17 passing (tamper detection, expiry, XSS escaping, dangerous URLs, phone, spam, Arabic round-trip).
 
-## Deploy
-Upload `index.html` to GitHub Pages / Vercel / Netlify as-is.
+## Deploy / stores
+Static hosting as-is (GitHub Pages / Vercel / Netlify). Google Play via TWA/Bubblewrap and App Store via Capacitor: see `STORE.md` (developer accounts/fees are the owner's).
 
 ---
 
 ## بالعربي
-موقع عربي لعمل دعوة فرح برابط واحد يتبعت واتساب: معاينة مباشرة، عد تنازلي، خريطة، تأكيد حضور، وإضافة للتقويم. البيانات كلها جوه الرابط، من غير حساب ومن غير سيرفر. الصورة برابط مباشر لصورة منشورة.
+موقع عربي احترافي لعمل دعوة فرح برابط واحد: 5 تصميمات، عد تنازلي، خريطة، تأكيد حضور واتساب، بصمة سلامة تكشف أي تعديل في الرابط، وصلاحية للرابط. البيانات جوه الرابط من غير سيرفر. البصمة لا تثبت هوية منشئ الدعوة؛ المنع الحقيقي للدعوات الوهمية محتاج حسابات وتأكيد رقم موبايل على سيرفر.

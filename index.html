@@ -2,232 +2,480 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>دعوة فرح — اصنع رابط دعوتك</title>
-<meta name="description" content="اصنع رابط دعوة فرح أنيق وشاركه على واتساب: عد تنازلي، خريطة، تأكيد حضور، وإضافة للتقويم.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>دعوة فرح | رابط دعوة زفاف أنيق وآمن</title>
+<meta name="description" content="اصنع رابط دعوة زفاف عربي أنيق: 5 تصميمات، عد تنازلي، خريطة، تأكيد حضور واتساب، إضافة للتقويم، وبصمة سلامة تكشف أي تعديل في الرابط.">
+<meta name="theme-color" content="#0c2340">
+<meta property="og:type" content="website">
+<meta property="og:title" content="دعوة فرح — رابط دعوة زفاف أنيق">
+<meta property="og:description" content="دعوة زفاف رقمية بالعربي تتبعت واتساب في ثواني، مع عد تنازلي وخريطة وتأكيد حضور.">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'self'; object-src 'none'">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#faf7f2;--card:#fff;--ink:#222;--muted:#777;--line:#e7dfd3;--accent:#b8912f}
-*{box-sizing:border-box}
-body{margin:0;font-family:Cairo,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
-.wrap{max-width:1100px;margin:auto;padding:20px}
-h1{font-family:Amiri,serif;font-size:2rem;margin:.2em 0}
-.sub{color:var(--muted)}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-@media(max-width:820px){.grid{grid-template-columns:1fr}}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
-label{display:block;font-weight:700;margin:12px 0 4px;font-size:.92rem}
-input,textarea,select{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;font-family:inherit;font-size:1rem;background:#fff}
-textarea{min-height:70px;resize:vertical}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.btn{display:inline-block;border:0;cursor:pointer;border-radius:12px;padding:12px 18px;font-family:inherit;font-weight:800;font-size:1rem;text-decoration:none;text-align:center}
-.btn-main{background:var(--accent);color:#fff;width:100%;margin-top:16px}
-.btn-wa{background:#25d366;color:#fff}
-.btn-ghost{background:#fff;border:1px solid var(--line);color:var(--ink)}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
-.actions .btn{flex:1}
-#shareLink{word-break:break-all;background:#f6f1e7;border:1px dashed var(--accent);border-radius:10px;padding:10px;font-size:.85rem;display:none;margin-top:12px}
-.note{font-size:.85rem;color:var(--muted);margin-top:10px;line-height:1.7}
+:root{--navy:#0c2340;--gold:#c9a227;--gold2:#e8cf7a;--cream:#faf7f0;--ink:#1d2430;--muted:#667085;--line:#e7dfd0;--ok:#137547;--bad:#b42318;--card:#fff;--radius:18px;--shadow:0 18px 45px rgba(12,35,64,.12)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Cairo,system-ui,-apple-system,sans-serif;background:var(--cream);color:var(--ink);line-height:1.7}
+a{color:var(--navy)}button,input,select,textarea{font:inherit}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:2px;border-radius:8px}
+.skip{position:absolute;inset-inline-start:12px;top:-60px;background:var(--navy);color:#fff;padding:8px 16px;border-radius:10px;z-index:50}
+.skip:focus{top:12px}
+header.top{position:sticky;top:0;z-index:20;background:rgba(250,247,240,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top-in{max-width:1160px;margin:auto;padding:12px 20px;display:flex;align-items:center;gap:14px}
+.logo{font-family:Amiri,serif;font-size:1.5rem;font-weight:700;color:var(--navy);text-decoration:none}
+.logo span{color:var(--gold)}
+nav.main{margin-inline-start:auto;display:flex;gap:18px;font-weight:700;font-size:.95rem}
+nav.main a{text-decoration:none}
+@media(max-width:640px){nav.main{display:none}}
+.hero{background:radial-gradient(900px 420px at 85% -10%,#1d4e79,transparent),linear-gradient(160deg,#081a30,#0c2340 55%,#123a66);color:#f7ecd2;text-align:center;padding:64px 20px 54px;position:relative;overflow:hidden}
+.hero::after{content:"✦ ✦ ✦";position:absolute;inset-inline:0;bottom:14px;letter-spacing:18px;opacity:.35;color:var(--gold2)}
+.hero h1{font-family:Amiri,serif;font-size:clamp(2rem,6vw,3.4rem);margin:.1em 0;line-height:1.35}
+.hero p{max-width:640px;margin:8px auto 22px;opacity:.92;font-size:1.08rem}
+.badges{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;font-size:.88rem;font-weight:700}
+.badges span{border:1px solid rgba(232,207,122,.5);border-radius:999px;padding:4px 14px;background:rgba(255,255,255,.06)}
+.wrap{max-width:1160px;margin:auto;padding:26px 20px 60px}
+.grid{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+.panel h2{margin:.1em 0 .4em;font-size:1.3rem}
+label{display:block;font-weight:800;margin:14px 0 4px;font-size:.93rem}
+label .req{color:var(--bad)}
+input,textarea,select{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;min-height:48px}
+input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:var(--bad)}
+textarea{min-height:76px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.row{grid-template-columns:1fr}}
+.hint{font-size:.82rem;color:var(--muted)}
+.err{display:none;background:#fef3f2;border:1px solid #fecdca;color:var(--bad);border-radius:12px;padding:12px 14px;margin-top:14px;font-weight:700}
+.err.show{display:block}
+.okbox{display:none;background:#ecfdf3;border:1px solid #abefc6;color:var(--ok);border-radius:12px;padding:12px 14px;margin-top:14px;font-weight:700}
+.okbox.show{display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;border-radius:13px;padding:13px 20px;font-weight:900;font-size:1rem;text-decoration:none;text-align:center;min-height:50px;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn-main{background:linear-gradient(135deg,var(--gold),#a8841c);color:#fff;width:100%;margin-top:18px;box-shadow:0 10px 24px rgba(201,162,39,.35)}
+.btn-wa{background:#1faa55;color:#fff}.btn-tg{background:#229ed9;color:#fff}
+.btn-ghost{background:#fff;border:1.5px solid var(--line);color:var(--ink)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.actions .btn{flex:1;min-width:130px}
+#shareLink{word-break:break-all;background:#fbf6e9;border:1.5px dashed var(--gold);border-radius:12px;padding:12px;font-size:.82rem;display:none;margin-top:14px;direction:ltr;text-align:left}
+.hp{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0}
+.themes{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:6px}
+.themes button{height:52px;border-radius:12px;border:2px solid transparent;cursor:pointer;color:#fff;font-weight:800;font-size:.78rem;padding:4px}
+.themes button[aria-pressed="true"]{border-color:var(--navy);box-shadow:0 0 0 2px #fff,0 0 0 4px var(--navy)}
+.t-gold{background:linear-gradient(150deg,#0c2340,#1d4e79)}.t-rose{background:linear-gradient(150deg,#b84a63,#e79cae)}
+.t-emerald{background:linear-gradient(150deg,#06382b,#12805c)}.t-lavender{background:linear-gradient(150deg,#3d2c63,#7c63b8)}
+.t-sand{background:linear-gradient(150deg,#8a6d3b,#d9bd8a);color:#3d2f14!important}
 /* Invitation */
-.invite{border-radius:20px;padding:34px 24px;text-align:center;position:relative;overflow:hidden;min-height:520px;display:flex;flex-direction:column;justify-content:center;gap:8px}
-.invite::before{content:"";position:absolute;inset:12px;border:1px solid currentColor;opacity:.35;border-radius:14px;pointer-events:none}
-.theme-gold{background:linear-gradient(160deg,#0c2340,#12325c);color:#f3e5c3}
-.theme-rose{background:linear-gradient(160deg,#fff5f0,#ffe4dc);color:#7a2e3f}
-.theme-emerald{background:linear-gradient(160deg,#06382b,#0b5a44);color:#e8f5ec}
-.invite .bism{font-family:Amiri,serif;font-size:1.15rem;opacity:.9}
-.invite .names{font-family:Amiri,serif;font-size:2.6rem;font-weight:700;line-height:1.3}
-.invite .amp{font-size:1.6rem;opacity:.8}
-.invite img.photo{width:170px;height:170px;object-fit:cover;border-radius:50%;margin:8px auto;border:3px solid currentColor;display:none}
-.invite .when{font-size:1.15rem;font-weight:700}
-.invite .where{opacity:.92;line-height:1.8}
-.invite .msg{opacity:.92;line-height:1.9;max-width:480px;margin:auto}
-.count{display:flex;gap:8px;justify-content:center;margin:14px 0;direction:ltr}
-.count div{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:12px;min-width:64px;padding:8px 4px}
-.theme-rose .count div{background:rgba(255,255,255,.55);border-color:rgba(122,46,63,.25)}
-.count b{display:block;font-size:1.5rem}
-.count span{font-size:.75rem;opacity:.85}
-.guest-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px;position:relative;z-index:1}
-.guest-actions .btn{flex:1;min-width:140px}
-#guestView{display:none;max-width:640px;margin:auto;padding:20px}
-.demo-badge{display:inline-block;background:#fff3cd;color:#7a5b00;border-radius:999px;padding:2px 12px;font-size:.8rem;font-weight:700}
+.invite-wrap{position:sticky;top:86px}
+@media(max-width:900px){.invite-wrap{position:static}}
+.invite{border-radius:24px;padding:42px 26px;text-align:center;position:relative;overflow:hidden;min-height:560px;display:flex;flex-direction:column;justify-content:center;gap:9px;box-shadow:var(--shadow);animation:rise .7s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.invite{animation:none}html{scroll-behavior:auto}}
+.invite::before{content:"";position:absolute;inset:13px;border:1.5px solid currentColor;opacity:.35;border-radius:17px;pointer-events:none}
+.invite::after{content:"❦";position:absolute;top:22px;inset-inline:0;font-size:1.4rem;opacity:.7}
+.theme-gold{background:linear-gradient(165deg,#081a30,#123a66);color:#f3e5c3}
+.theme-rose{background:linear-gradient(165deg,#fff7f3,#ffe0d6);color:#7a2e3f}
+.theme-emerald{background:linear-gradient(165deg,#052e22,#0b5a44);color:#e8f5ec}
+.theme-lavender{background:linear-gradient(165deg,#2c1e4d,#5b4396);color:#efe9ff}
+.theme-sand{background:linear-gradient(165deg,#fbf3df,#efdcb4);color:#5a4517}
+.invite .bism{font-family:Amiri,serif;font-size:1.2rem}
+.invite .guest{font-weight:800}
+.invite .names{font-family:Amiri,serif;font-size:clamp(2.1rem,7vw,3rem);font-weight:700;line-height:1.35}
+.invite .amp{font-size:1.5rem;opacity:.8}
+.invite img.photo{width:168px;height:168px;object-fit:cover;border-radius:50%;margin:8px auto;border:3px solid currentColor}
+.invite .when{font-size:1.12rem;font-weight:900}
+.invite .where{opacity:.94}
+.invite .msg{opacity:.94;max-width:470px;margin:auto}
+.count{display:flex;gap:8px;justify-content:center;margin:14px 0;direction:ltr;flex-wrap:wrap}
+.count div{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);border-radius:13px;min-width:66px;padding:8px 4px}
+.theme-rose .count div,.theme-sand .count div{background:rgba(255,255,255,.6);border-color:rgba(0,0,0,.14)}
+.count b{display:block;font-size:1.55rem;line-height:1.2}.count span{font-size:.74rem;opacity:.88}
+.guest-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:16px;position:relative;z-index:1}
+.guest-actions .btn{flex:1;min-width:138px}
+.seal{display:inline-flex;align-items:center;gap:6px;border:1.5px solid currentColor;border-radius:999px;padding:3px 14px;font-size:.83rem;font-weight:900;margin:4px auto}
+#guestView{display:none;max-width:660px;margin:auto;padding:24px 18px 60px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:34px 0}
+@media(max-width:820px){.features{grid-template-columns:1fr}}
+.feature{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.feature h3{margin:.2em 0}.feature .ic{font-size:1.7rem}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:10px 0}
+summary{font-weight:900;cursor:pointer}
+footer{border-top:1px solid var(--line);padding:26px 20px;text-align:center;color:var(--muted);font-size:.92rem}
+footer a{margin:0 8px}
+dialog{border:0;border-radius:20px;padding:0;max-width:520px;width:calc(100% - 32px);box-shadow:var(--shadow)}
+dialog::backdrop{background:rgba(8,26,48,.55)}
+.modal{padding:24px}.modal h3{margin-top:0}
+.summary-box{background:var(--cream);border:1px solid var(--line);border-radius:14px;padding:14px 16px;line-height:2}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:700;margin-top:14px}
+.check input{width:22px;height:22px;min-height:22px;margin-top:4px}
+.demo{display:inline-block;background:#fff3cd;color:#7a5b00;border-radius:999px;padding:2px 12px;font-size:.8rem;font-weight:800}
+@media print{header.top,.hero,#builderPanel,.features,.faq,footer,.guest-actions,.no-print{display:none!important}body{background:#fff}.invite{box-shadow:none;min-height:auto}#guestView{display:block!important}}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">تخطي للمحتوى</a>
+<header class="top"><div class="top-in">
+<a class="logo" href="./">دعوة <span>فرح</span> 💌</a>
+<nav class="main" aria-label="التنقل"><a href="#builder">اصنع دعوتك</a><a href="#features">المميزات</a><a href="#faq">الأسئلة</a><a href="privacy.html">الخصوصية</a></nav>
+</div></header>
 
-<div class="wrap" id="builderView">
-  <h1>💌 دعوة فرح برابط واحد</h1>
-  <p class="sub">املأ البيانات، شوف المعاينة مباشرة، وبعدين انسخ الرابط وابعه واتساب. البيانات بتتحفظ جوه الرابط نفسه، من غير حساب ومن غير سيرفر. <span class="demo-badge">البيانات اللي تحت مثال تجريبي</span></p>
-  <div class="grid">
-    <section class="panel" aria-label="بيانات الدعوة">
-      <div class="row">
-        <div><label for="groom">اسم العريس</label><input id="groom" value="أحمد"></div>
-        <div><label for="bride">اسم العروسة</label><input id="bride" value="سارة"></div>
-      </div>
-      <div class="row">
-        <div><label for="date">تاريخ الفرح</label><input id="date" type="date"></div>
-        <div><label for="time">الوقت</label><input id="time" type="time" value="20:00"></div>
-      </div>
-      <label for="venue">اسم القاعة / المكان</label>
-      <input id="venue" value="قاعة اللؤلؤة">
-      <label for="address">العنوان</label>
-      <input id="address" value="شارع التسعين، التجمع الخامس، القاهرة">
-      <label for="maps">رابط الخريطة (اختياري)</label>
-      <input id="maps" placeholder="https://maps.google.com/..." dir="ltr">
-      <label for="message">رسالة ترحيب</label>
-      <textarea id="message">بكل الحب والفرحة، ندعوكم لمشاركتنا أجمل ليلة في حياتنا. حضوركم هيكمل فرحتنا.</textarea>
-      <div class="row">
-        <div><label for="theme">التصميم</label>
-          <select id="theme">
-            <option value="gold">ذهبي وكحلي</option>
-            <option value="rose">وردي وكريمي</option>
-            <option value="emerald">زمردي</option>
-          </select>
-        </div>
-        <div><label for="photo">رابط صورة (اختياري)</label><input id="photo" placeholder="https://..." dir="ltr"></div>
-      </div>
-      <label for="rsvp">رقم واتساب تأكيد الحضور (اختياري)</label>
-      <input id="rsvp" placeholder="01xxxxxxxxx" dir="ltr" inputmode="tel">
-      <button class="btn btn-main" id="genBtn" type="button">✨ اصنع رابط الدعوة</button>
-      <div id="shareLink" dir="ltr"></div>
-      <div class="actions" id="shareActions" style="display:none">
-        <button class="btn btn-ghost" id="copyBtn" type="button">نسخ الرابط</button>
-        <a class="btn btn-wa" id="waBtn" target="_blank" rel="noopener">مشاركة واتساب</a>
-      </div>
-      <p class="note">ملحوظة: كل البيانات موجودة داخل الرابط، فأي حد معاه الرابط يقدر يشوف الدعوة. الصورة بتتحط برابط مباشر لصورة منشورة على الإنترنت.</p>
-    </section>
-    <section aria-label="معاينة الدعوة">
-      <div class="invite theme-gold" id="preview"></div>
-    </section>
-  </div>
+<div id="builderView">
+<section class="hero">
+<h1>دعوة زفافك… في رابط واحد أنيق</h1>
+<p>املأ البيانات، اختر التصميم، وابعت الرابط واتساب. عد تنازلي وخريطة وتأكيد حضور، مع بصمة سلامة تكشف أي تعديل في بيانات الدعوة.</p>
+<div class="badges"><span>✓ من غير حساب</span><span>✓ 5 تصميمات</span><span>✓ بصمة ضد التعديل</span><span>✓ يعمل على الموبايل</span></div>
+</section>
+
+<main class="wrap" id="main">
+<div class="grid" id="builder">
+<section class="panel" id="builderPanel" aria-label="بيانات الدعوة">
+<h2>بيانات الدعوة <span class="demo">البيانات الحالية مثال تجريبي</span></h2>
+<form id="form" novalidate autocomplete="off">
+<div class="row">
+<div><label for="groom">اسم العريس <span class="req">*</span></label><input id="groom" maxlength="40" value="أحمد"></div>
+<div><label for="bride">اسم العروسة <span class="req">*</span></label><input id="bride" maxlength="40" value="سارة"></div>
+</div>
+<div class="row">
+<div><label for="date">تاريخ الفرح <span class="req">*</span></label><input id="date" type="date"></div>
+<div><label for="time">الوقت <span class="req">*</span></label><input id="time" type="time" value="20:00"></div>
+</div>
+<label for="venue">اسم القاعة / المكان <span class="req">*</span></label>
+<input id="venue" maxlength="80" value="قاعة اللؤلؤة">
+<label for="address">العنوان بالتفصيل <span class="req">*</span></label>
+<input id="address" maxlength="140" value="شارع التسعين، التجمع الخامس، القاهرة">
+<label for="maps">رابط الخريطة</label>
+<input id="maps" maxlength="500" placeholder="https://maps.google.com/..." dir="ltr">
+<p class="hint">اختياري، لازم يبدأ بـ https. لو سيبته فاضي هنعمل بحث خرائط من اسم القاعة والعنوان.</p>
+<label for="message">رسالة ترحيب</label>
+<textarea id="message" maxlength="300">بكل الحب والفرحة، ندعوكم لمشاركتنا أجمل ليلة في حياتنا. حضوركم هيكمل فرحتنا.</textarea>
+<label>التصميم</label>
+<div class="themes" role="group" aria-label="اختيار التصميم">
+<button type="button" class="t-gold" data-theme="gold" aria-pressed="true">ذهبي</button>
+<button type="button" class="t-rose" data-theme="rose" aria-pressed="false">وردي</button>
+<button type="button" class="t-emerald" data-theme="emerald" aria-pressed="false">زمردي</button>
+<button type="button" class="t-lavender" data-theme="lavender" aria-pressed="false">لافندر</button>
+<button type="button" class="t-sand" data-theme="sand" aria-pressed="false">رملي</button>
+</div>
+<div class="row">
+<div><label for="photo">رابط صورة العروسين</label><input id="photo" maxlength="500" placeholder="https://..." dir="ltr"></div>
+<div><label for="photoFile">أو ارفع صورة</label><input id="photoFile" type="file" accept="image/*"></div>
+</div>
+<p class="hint">الصورة المرفوعة بتتصغر وتتحط جوه الرابط نفسه، فلو كبرت الرابط زيادة هننبهك.</p>
+<label for="rsvp">رقم واتساب تأكيد الحضور <span class="req">*</span></label>
+<input id="rsvp" maxlength="20" placeholder="01xxxxxxxxx" dir="ltr" inputmode="tel">
+<p class="hint">مطلوب عشان الضيوف يأكدوا حضورهم، وبيقلل الدعوات الوهمية.</p>
+<div class="row">
+<div><label for="guestName">اسم ضيف مخصص (اختياري)</label><input id="guestName" maxlength="40" placeholder="مثال: عائلة محمد"></div>
+<div><label for="expiry">صلاحية الرابط</label>
+<select id="expiry"><option value="7">حتى أسبوع بعد الفرح</option><option value="30">حتى شهر بعد الفرح</option><option value="90">حتى 3 شهور بعد الفرح</option></select></div>
+</div>
+<label class="hp" aria-hidden="true">اترك هذا الحقل فارغًا<input id="website" tabindex="-1" autocomplete="off"></label>
+<div class="err" id="formErr" role="alert"></div>
+<button class="btn btn-main" id="genBtn" type="submit">✨ راجع واصنع رابط الدعوة</button>
+<div id="shareLink" aria-live="polite"></div>
+<div class="okbox" id="shareOk"></div>
+<div class="actions" id="shareActions" style="display:none">
+<button class="btn btn-ghost" id="copyBtn" type="button">نسخ الرابط</button>
+<a class="btn btn-wa" id="waBtn" target="_blank" rel="noopener noreferrer">واتساب</a>
+<a class="btn btn-tg" id="tgBtn" target="_blank" rel="noopener noreferrer">تيليجرام</a>
+<button class="btn btn-ghost" id="printBtn" type="button">طباعة / PDF</button>
+</div>
+<p class="hint">باستخدامك الخدمة أنت مسؤول عن صحة البيانات وعدم انتحال شخصية أي حد. راجع <a href="terms.html">الشروط</a> و<a href="privacy.html">الخصوصية</a>.</p>
+</form>
+</section>
+<section class="invite-wrap" aria-label="معاينة الدعوة"><div class="invite theme-gold" id="preview"></div></section>
 </div>
 
-<div id="guestView">
-  <div class="invite theme-gold" id="guestInvite"></div>
-  <p class="note" style="text-align:center">عايز تعمل دعوة فرحك؟ <a href="#" id="makeOwn">اصنع رابطك من هنا</a></p>
+<section class="features" id="features" aria-label="المميزات">
+<article class="feature"><div class="ic">🛡️</div><h3>بصمة سلامة</h3><p>كل رابط له بصمة حسابية؛ لو حد عدّل الاسم أو التاريخ أو المكان، الدعوة مش هتفتح وهيظهر تحذير واضح.</p></article>
+<article class="feature"><div class="ic">💬</div><h3>تأكيد حضور واتساب</h3><p>الضيف يدوس زرار واحد ويبعت تأكيده لرقمك، مع خريطة وإضافة للتقويم وعد تنازلي.</p></article>
+<article class="feature"><div class="ic">📱</div><h3>قابل للتثبيت</h3><p>الموقع PWA يشتغل على الموبايل والكمبيوتر، ويتثبت كتطبيق من المتصفح.</p></article>
+</section>
+
+<section class="faq" id="faq" aria-label="الأسئلة الشائعة">
+<h2>أسئلة شائعة</h2>
+<details><summary>هل الرابط يثبت هوية العروسين؟</summary><p>لا. البصمة تكشف تعديل البيانات بعد إنشاء الرابط، لكنها لا تتحقق من هوية من أنشأه. التحقق الحقيقي يحتاج حسابات ورقم موبايل مؤكد بكود OTP على سيرفر، وده مخطط للنسخة القادمة.</p></details>
+<details><summary>بياناتي بتتخزن فين؟</summary><p>في الرابط نفسه فقط، من غير سيرفر ومن غير حساب. أي حد معاه الرابط يقدر يشوف الدعوة، فمتحطش بيانات خاصة.</p></details>
+<details><summary>الرابط بيخلص امتى؟</summary><p>حسب اختيارك: أسبوع أو شهر أو 3 شهور بعد الفرح، وبعدها تظهر رسالة انتهاء بدل الدعوة.</p></details>
+</section>
+</main>
 </div>
 
+<div id="guestView" role="main">
+<div class="invite theme-gold" id="guestInvite"></div>
+<p class="hint no-print" style="text-align:center;margin-top:16px">
+<a href="#" id="reportLink">الإبلاغ عن دعوة مسيئة أو منتحلة</a> ·
+عايز تعمل دعوة فرحك؟ <a href="./">اصنع رابطك من هنا</a></p>
+</div>
+
+<dialog id="confirmDlg" aria-labelledby="confirmTitle">
+<div class="modal">
+<h3 id="confirmTitle">راجع قبل إنشاء الرابط</h3>
+<div class="summary-box" id="confirmSummary"></div>
+<label class="check"><input type="checkbox" id="confirmCheck"><span>أؤكد أن البيانات صحيحة، وأنني صاحب الدعوة أو مفوض من العروسين، وأتحمل مسؤولية أي انتحال أو بيانات خاطئة.</span></label>
+<div class="err" id="confirmErr" role="alert"></div>
+<div class="actions">
+<button class="btn btn-ghost" id="cancelBtn" type="button">رجوع للتعديل</button>
+<button class="btn btn-main" id="confirmBtn" type="button" style="width:auto;margin:0;flex:1">إنشاء الرابط</button>
+</div>
+</div>
+</dialog>
+
+<footer>دعوة فرح © 2026 · <a href="privacy.html">سياسة الخصوصية</a><a href="terms.html">الشروط والأحكام</a><a href="./">اصنع دعوتك</a></footer>
 <script>
 "use strict";
-const $ = id => document.getElementById(id);
-const FIELDS = ["groom","bride","date","time","venue","address","maps","message","theme","photo","rsvp"];
-let countdownTimer = null;
-
-function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function safeUrl(u){u=String(u||"").trim();return /^https?:\/\//i.test(u)?u:"";}
-function waNumber(n){n=String(n||"").replace(/[^\d]/g,"");if(n.startsWith("00"))n=n.slice(2);if(n.startsWith("0"))n="20"+n.slice(1);return n;}
-
-function readForm(){const d={};FIELDS.forEach(f=>d[f]=$(f).value.trim());return d;}
-function eventDate(d){if(!d.date)return null;const t=d.time||"20:00";const dt=new Date(d.date+"T"+t+":00");return isNaN(dt)?null:dt;}
-function fmtDate(dt){
-  try{return new Intl.DateTimeFormat("ar-EG",{weekday:"long",day:"numeric",month:"long",year:"numeric",hour:"numeric",minute:"2-digit"}).format(dt);}
-  catch(e){return dt.toLocaleString();}
+/* ===== Core (pure, testable) ===== */
+const SALT="wedding-invitation-v2::moaz::2026";
+const THEMES=["gold","rose","emerald","lavender","sand"];
+const BLOCKED=["spam","scam","winner","prize","free money","bank account","verify your account","admin","official account","نصب","احتيال","جائزة مالية","حوّل فلوس","حساب بنكي","كلمة السر","otp","رمز التحقق"];
+function clean(s,max){return String(s==null?"":s).replace(/[\u0000-\u001f\u007f]/g," ").replace(/\s+/g," ").trim().slice(0,max||500);}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function isHttpsUrl(u){try{const x=new URL(String(u).trim());return x.protocol==="https:"&&!!x.hostname&&!x.username&&!x.password;}catch(e){return false;}}
+function safePhoto(u){u=String(u||"").trim();if(isHttpsUrl(u))return u;if(/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(u)&&u.length<=120000)return u;return "";}
+function waNumber(n){n=String(n||"").replace(/[^\d+]/g,"");if(n.startsWith("+"))n=n.slice(1);if(n.startsWith("00"))n=n.slice(2);if(/^01[0125]\d{8}$/.test(n))n="20"+n.slice(1);return n;}
+function validPhone(n){const w=waNumber(n);return /^20(10|11|12|15)\d{8}$/.test(w)||/^[1-9]\d{7,14}$/.test(w);}
+function hasBlocked(s){const t=String(s||"").toLowerCase();return BLOCKED.some(w=>t.includes(w));}
+function hasLinkOrPhone(s){return /(https?:\/\/|www\.|\.com|\.net|\.org|01[0125]\d{8})/i.test(String(s||""));}
+function cyrb(str,seed){let h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(let i=0,ch;i<str.length;i++){ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677);}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return (h2>>>0).toString(16).padStart(8,"0")+(h1>>>0).toString(16).padStart(8,"0");}
+function canonical(d){return JSON.stringify([d.v,d.groom,d.bride,d.date,d.time,d.venue,d.address,d.maps,d.message,d.theme,d.photo,d.rsvp,d.exp,d.iat]);}
+function sign(d){return cyrb(SALT+"|"+canonical(d),7)+cyrb(canonical(d)+"|"+SALT,13);}
+function encodeData(d){const j=JSON.stringify(d);return btoa(unescape(encodeURIComponent(j))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");}
+function decodeData(s){if(!/^[A-Za-z0-9_-]+$/.test(s)||s.length>200000)throw new Error("bad");s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";return JSON.parse(decodeURIComponent(escape(atob(s))));}
+function normalize(raw){
+  raw=raw||{};
+  return {v:2,groom:clean(raw.groom,40),bride:clean(raw.bride,40),date:clean(raw.date,10),time:clean(raw.time,5),
+  venue:clean(raw.venue,80),address:clean(raw.address,140),maps:clean(raw.maps,500),message:clean(raw.message,300),
+  theme:THEMES.includes(raw.theme)?raw.theme:"gold",photo:String(raw.photo||"").trim().slice(0,120000),
+  rsvp:waNumber(raw.rsvp),exp:Number(raw.exp)||0,iat:Number(raw.iat)||0,sig:clean(raw.sig,64)};
 }
-function countdownHTML(dt){
-  if(!dt)return "";
-  return '<div class="count" data-countdown="'+dt.getTime()+'">'
-    +["يوم","ساعة","دقيقة","ثانية"].map(u=>'<div><b>–</b><span>'+u+'</span></div>').join("")+"</div>";
+function eventTime(d){const t=new Date(d.date+"T"+(d.time||"20:00")+":00");return isNaN(t)?null:t;}
+function validate(d,now){
+  now=now||Date.now();const e=[];
+  const nameOk=n=>n.length>=2&&n.length<=40&&/^[\p{L}\p{M} .'-]+$/u.test(n)&&!hasBlocked(n);
+  if(!nameOk(d.groom))e.push("اسم العريس لازم يكون اسم حقيقي من حرفين لـ40 حرف، من غير أرقام أو روابط.");
+  if(!nameOk(d.bride))e.push("اسم العروسة لازم يكون اسم حقيقي من حرفين لـ40 حرف، من غير أرقام أو روابط.");
+  if(d.groom&&d.groom===d.bride)e.push("اسم العريس والعروسة متطابقين، راجعهم.");
+  const dt=eventTime(d);
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(d.date)||!/^\d{2}:\d{2}$/.test(d.time)||!dt)e.push("اختار تاريخ ووقت صحيحين.");
+  else{
+    if(dt.getTime()<now-6*36e5)e.push("تاريخ الفرح لازم يكون في المستقبل.");
+    if(dt.getTime()>now+3*365*864e5)e.push("تاريخ الفرح بعيد زيادة عن 3 سنين.");
+  }
+  if(d.venue.length<3||hasBlocked(d.venue)||hasLinkOrPhone(d.venue))e.push("اسم القاعة مطلوب (3 حروف على الأقل) ومن غير روابط أو أرقام.");
+  if(d.address.length<5||hasBlocked(d.address))e.push("العنوان مطلوب بالتفصيل عشان الضيوف يوصلوا.");
+  if(d.maps&&!isHttpsUrl(d.maps))e.push("رابط الخريطة لازم يكون رابط https صحيح.");
+  if(d.photo&&!safePhoto(d.photo))e.push("الصورة لازم تكون رابط https أو صورة مرفوعة صغيرة الحجم.");
+  if(d.message&&(hasBlocked(d.message)||hasLinkOrPhone(d.message)))e.push("رسالة الترحيب فيها محتوى غير مسموح أو روابط/أرقام.");
+  if(!validPhone(d.rsvp))e.push("رقم واتساب تأكيد الحضور مطلوب ولازم يكون رقم موبايل صحيح.");
+  if(d.exp&&dt&&d.exp<dt.getTime())e.push("صلاحية الرابط بتنتهي قبل الفرح، راجع الاختيار.");
+  return e;
 }
-function inviteHTML(d,guest){
-  const dt=eventDate(d);
-  const photo=safeUrl(d.photo);
-  const maps=safeUrl(d.maps)||("https://www.google.com/maps/search/"+encodeURIComponent((d.venue+" "+d.address).trim()));
+function verifyPayload(raw,now){
+  now=now||Date.now();
+  const d=normalize(raw);
+  if(d.v!==2||!d.sig||d.sig!==sign(d))return {ok:false,reason:"tampered",data:d};
+  if(d.exp&&now>d.exp)return {ok:false,reason:"expired",data:d};
+  const errs=validate(d,now-30*864e5); /* allow viewing shortly after event */
+  if(errs.length)return {ok:false,reason:"invalid",data:d,errors:errs};
+  return {ok:true,data:d};
+}
+if(typeof module!=="undefined"&&module.exports){module.exports={clean,esc,isHttpsUrl,safePhoto,waNumber,validPhone,sign,encodeData,decodeData,normalize,validate,verifyPayload};}
+</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const FIELDS=["groom","bride","date","time","venue","address","maps","message","photo","rsvp"];
+let theme="gold",photoData="",countdownTimer=null,pendingData=null;
+const loadedAt=Date.now();
+
+function readForm(){
+  const raw={theme};FIELDS.forEach(f=>raw[f]=$(f).value);
+  if(photoData)raw.photo=photoData;
+  const d=normalize(raw);
+  const dt=eventTime(d);
+  d.iat=Date.now();
+  d.exp=dt?dt.getTime()+Number($("expiry").value)*864e5:0;
+  return d;
+}
+function fmtDate(dt){try{return new Intl.DateTimeFormat("ar-EG",{weekday:"long",day:"numeric",month:"long",year:"numeric",hour:"numeric",minute:"2-digit"}).format(dt);}catch(e){return dt.toLocaleString();}}
+function inviteHTML(d,guest,guestName){
+  const dt=eventTime(d),photo=safePhoto(d.photo);
+  const maps=isHttpsUrl(d.maps)?d.maps:("https://www.google.com/maps/search/"+encodeURIComponent((d.venue+" "+d.address).trim()));
   let h='<div class="bism">بسم الله الرحمن الرحيم</div>';
+  if(guestName)h+='<div class="guest">أهلًا يا '+esc(clean(guestName,40))+' 🌸</div>';
   h+='<div>يتشرف العروسان بدعوتكم لحضور حفل زفاف</div>';
-  if(photo)h+='<img class="photo" style="display:block" src="'+esc(photo)+'" alt="صورة العروسين">';
+  if(photo)h+='<img class="photo" src="'+esc(photo)+'" alt="صورة العروسين" loading="lazy" referrerpolicy="no-referrer">';
   h+='<div class="names">'+esc(d.groom||"العريس")+' <span class="amp">و</span> '+esc(d.bride||"العروسة")+'</div>';
   if(d.message)h+='<p class="msg">'+esc(d.message)+'</p>';
   if(dt)h+='<div class="when">🗓️ '+esc(fmtDate(dt))+'</div>';
-  h+=countdownHTML(dt);
+  if(dt)h+='<div class="count" data-countdown="'+dt.getTime()+'" aria-label="العد التنازلي">'+["يوم","ساعة","دقيقة","ثانية"].map(u=>'<div><b>–</b><span>'+u+'</span></div>').join("")+'</div>';
   if(d.venue||d.address)h+='<div class="where">📍 '+esc(d.venue)+(d.address?"<br>"+esc(d.address):"")+'</div>';
   if(guest){
+    h+='<div><span class="seal">🛡️ رابط سليم — البيانات غير معدّلة</span></div>';
     h+='<div class="guest-actions">';
-    h+='<a class="btn btn-ghost" target="_blank" rel="noopener" href="'+esc(maps)+'">فتح الخريطة</a>';
+    h+='<a class="btn btn-ghost" target="_blank" rel="noopener noreferrer" href="'+esc(maps)+'">فتح الخريطة</a>';
     if(dt)h+='<button class="btn btn-ghost" type="button" id="icsBtn">أضف للتقويم</button>';
-    const num=waNumber(d.rsvp);
-    if(num){
-      const txt=encodeURIComponent("أهلًا، أنا جاي فرح "+(d.groom||"")+" و"+(d.bride||"")+" إن شاء الله 🎉");
-      h+='<a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/'+num+'?text='+txt+'">أكّد حضورك واتساب</a>';
+    h+='<button class="btn btn-ghost" type="button" id="printGuest">طباعة / PDF</button>';
+    if(validPhone(d.rsvp)){
+      const txt=encodeURIComponent("أهلًا، أنا جاي فرح "+d.groom+" و"+d.bride+" إن شاء الله 🎉"+(guestName?" — "+clean(guestName,40):""));
+      h+='<a class="btn btn-wa" id="rsvpYes" target="_blank" rel="noopener noreferrer" href="https://wa.me/'+d.rsvp+'?text='+txt+'">أكّد حضورك واتساب</a>';
+      const no=encodeURIComponent("أهلًا، للأسف مش هقدر أحضر فرح "+d.groom+" و"+d.bride+". ألف مبروك مقدمًا 🌸");
+      h+='<a class="btn btn-ghost" id="rsvpNo" target="_blank" rel="noopener noreferrer" href="https://wa.me/'+d.rsvp+'?text='+no+'">اعتذار عن الحضور</a>';
     }
-    h+='</div>';
+    h+='</div><p class="hint" id="rsvpState" aria-live="polite"></p>';
   }
   return h;
 }
 function startCountdown(root){
   clearInterval(countdownTimer);
-  const el=root.querySelector("[data-countdown]");
-  if(!el)return;
-  const target=+el.dataset.countdown, cells=el.querySelectorAll("b");
-  function tick(){
-    let diff=Math.max(0,target-Date.now());
-    const vals=[Math.floor(diff/864e5),Math.floor(diff/36e5)%24,Math.floor(diff/6e4)%60,Math.floor(diff/1e3)%60];
-    vals.forEach((v,i)=>cells[i].textContent=v);
-  }
+  const el=root.querySelector("[data-countdown]");if(!el)return;
+  const target=+el.dataset.countdown,cells=el.querySelectorAll("b");
+  const tick=()=>{const diff=Math.max(0,target-Date.now());
+    [Math.floor(diff/864e5),Math.floor(diff/36e5)%24,Math.floor(diff/6e4)%60,Math.floor(diff/1e3)%60]
+    .forEach((v,i)=>cells[i].textContent=v);};
   tick();countdownTimer=setInterval(tick,1000);
 }
-function renderPreview(){
-  const d=readForm(),p=$("preview");
-  p.className="invite theme-"+(d.theme||"gold");
-  p.innerHTML=inviteHTML(d,false);
-  startCountdown(p);
+function renderPreview(){const d=readForm(),p=$("preview");p.className="invite theme-"+theme;p.innerHTML=inviteHTML(d,false,"");startCountdown(p);}
+function showErr(box,msgs){box.innerHTML=msgs.map(esc).join("<br>");box.classList.toggle("show",msgs.length>0);}
+function rateLimited(){
+  try{
+    const now=Date.now();let arr=JSON.parse(localStorage.getItem("wi-gen")||"[]").filter(t=>now-t<864e5);
+    if(arr.filter(t=>now-t<36e5).length>=5||arr.length>=20)return true;
+    arr.push(now);localStorage.setItem("wi-gen",JSON.stringify(arr));return false;
+  }catch(e){return false;}
 }
-function encodeData(d){
-  const json=JSON.stringify(d);
-  return btoa(unescape(encodeURIComponent(json))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
-}
-function decodeData(s){
-  s=s.replace(/-/g,"+").replace(/_/g,"/");
-  while(s.length%4)s+="=";
-  return JSON.parse(decodeURIComponent(escape(atob(s))));
-}
-function makeLink(d){return location.origin+location.pathname+"#"+encodeData(d);}
 function icsContent(d){
-  const dt=eventDate(d);if(!dt)return "";
-  const end=new Date(dt.getTime()+3*36e5);
+  const dt=eventTime(d);if(!dt)return "";
   const f=x=>x.toISOString().replace(/[-:]/g,"").split(".")[0]+"Z";
+  const cleanIcs=s=>String(s||"").replace(/[\r\n,;\\]/g," ");
   return ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//wedding-invitation//AR","BEGIN:VEVENT",
-    "UID:"+Date.now()+"@wedding-invitation","DTSTAMP:"+f(new Date()),"DTSTART:"+f(dt),"DTEND:"+f(end),
-    "SUMMARY:فرح "+(d.groom||"")+" و"+(d.bride||""),
-    "LOCATION:"+((d.venue||"")+" "+(d.address||"")).trim(),
-    "DESCRIPTION:"+(d.message||""),"END:VEVENT","END:VCALENDAR"].join("\r\n");
+  "UID:"+d.sig+"@wedding-invitation","DTSTAMP:"+f(new Date()),"DTSTART:"+f(dt),"DTEND:"+f(new Date(dt.getTime()+3*36e5)),
+  "SUMMARY:فرح "+cleanIcs(d.groom)+" و"+cleanIcs(d.bride),
+  "LOCATION:"+cleanIcs(d.venue+" "+d.address),"DESCRIPTION:"+cleanIcs(d.message),
+  "END:VEVENT","END:VCALENDAR"].join("\r\n");
 }
-
-function initGuest(d){
-  $("builderView").style.display="none";
-  $("guestView").style.display="block";
+function initGuest(raw){
+  $("builderView").style.display="none";$("guestView").style.display="block";
   const g=$("guestInvite");
-  g.className="invite theme-"+(d.theme||"gold");
-  g.innerHTML=inviteHTML(d,true);
-  document.title="دعوة فرح "+(d.groom||"")+" و"+(d.bride||"");
+  const res=verifyPayload(raw);
+  const guestName=new URLSearchParams(location.search).get("to")||"";
+  if(!res.ok){
+    g.className="invite theme-gold";
+    const msg=res.reason==="expired"?"انتهت صلاحية رابط الدعوة ده. تواصل مع العروسين لو محتاج التفاصيل."
+      :"رابط الدعوة ده غير سليم أو تم تعديل بياناته، فمش هنعرضه. اطلب الرابط الأصلي من العروسين مباشرة.";
+    g.innerHTML='<div class="names">⚠️ دعوة غير متاحة</div><p class="msg">'+esc(msg)+'</p>';
+    document.title="دعوة غير متاحة";
+    return;
+  }
+  const d=res.data;
+  g.className="invite theme-"+d.theme;
+  g.innerHTML=inviteHTML(d,true,guestName);
+  document.title="دعوة فرح "+d.groom+" و"+d.bride;
   startCountdown(g);
-  const btn=$("icsBtn");
-  if(btn)btn.addEventListener("click",()=>{
-    const blob=new Blob([icsContent(d)],{type:"text/calendar"});
-    const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="wedding.ics";a.click();
-    setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  const ics=$("icsBtn");
+  if(ics)ics.addEventListener("click",()=>{
+    const a=document.createElement("a");
+    a.href=URL.createObjectURL(new Blob([icsContent(d)],{type:"text/calendar"}));
+    a.download="wedding.ics";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
   });
-  $("makeOwn").addEventListener("click",e=>{e.preventDefault();location.hash="";location.reload();});
+  const pr=$("printGuest");if(pr)pr.addEventListener("click",()=>window.print());
+  const key="wi-rsvp-"+d.sig;
+  const state=$("rsvpState");
+  const showState=()=>{try{const v=localStorage.getItem(key);if(v&&state)state.textContent=v==="yes"?"سجلنا على جهازك إنك أكدت الحضور ✓":"سجلنا على جهازك اعتذارك، نتمنى نشوفك في مناسبة تانية 🌸";}catch(e){}};
+  const yes=$("rsvpYes"),no=$("rsvpNo");
+  if(yes)yes.addEventListener("click",()=>{try{localStorage.setItem(key,"yes");}catch(e){}showState();});
+  if(no)no.addEventListener("click",()=>{try{localStorage.setItem(key,"no");}catch(e){}showState();});
+  showState();
+  $("reportLink").href="mailto:abuse@example.com?subject="+encodeURIComponent("بلاغ عن دعوة فرح")+"&body="+encodeURIComponent("رابط الدعوة: "+location.href+"\nسبب البلاغ: ");
+}
+function generate(d){
+  d.sig=sign(d);
+  const guest=clean($("guestName").value,40);
+  const link=location.origin+location.pathname+(guest?"?to="+encodeURIComponent(guest):"")+"#"+encodeData(d);
+  if(link.length>8000){showErr($("formErr"),["الرابط طويل زيادة بسبب الصورة. استخدم رابط صورة خارجي أو صورة أصغر."]);return;}
+  const box=$("shareLink");box.style.display="block";box.textContent=link;
+  $("shareActions").style.display="flex";
+  const ok=$("shareOk");
+  ok.textContent="اتعمل الرابط ببصمة سلامة ✓"+(link.length>4000?" تنبيه: الرابط طويل، بعض التطبيقات ممكن تقصه.":"");
+  ok.classList.add("show");
+  const text="دعوة فرح "+d.groom+" و"+d.bride+" 💌\n"+link;
+  $("waBtn").href="https://wa.me/?text="+encodeURIComponent(text);
+  $("tgBtn").href="https://t.me/share/url?url="+encodeURIComponent(link)+"&text="+encodeURIComponent("دعوة فرح "+d.groom+" و"+d.bride+" 💌");
+  $("copyBtn").onclick=async()=>{
+    try{await navigator.clipboard.writeText(link);}catch(e){
+      const r=document.createRange();r.selectNodeContents(box);const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand("copy");
+    }
+    $("copyBtn").textContent="اتنسخ ✓";setTimeout(()=>$("copyBtn").textContent="نسخ الرابط",2000);
+  };
+  box.scrollIntoView({behavior:"smooth",block:"center"});
 }
 function initBuilder(){
-  const in30=new Date(Date.now()+30*864e5);
-  $("date").value=in30.toISOString().slice(0,10);
-  FIELDS.forEach(f=>$(f).addEventListener("input",renderPreview));
-  renderPreview();
-  $("genBtn").addEventListener("click",()=>{
-    const d=readForm(),link=makeLink(d);
-    const box=$("shareLink");box.style.display="block";box.textContent=link;
-    $("shareActions").style.display="flex";
-    $("waBtn").href="https://wa.me/?text="+encodeURIComponent("دعوة فرح "+d.groom+" و"+d.bride+" 💌\n"+link);
-    $("copyBtn").onclick=async()=>{
-      try{await navigator.clipboard.writeText(link);$("copyBtn").textContent="اتنسخ ✓";}
-      catch(e){const r=document.createRange();r.selectNodeContents(box);const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand("copy");$("copyBtn").textContent="اتنسخ ✓";}
-      setTimeout(()=>$("copyBtn").textContent="نسخ الرابط",2000);
+  $("date").value=new Date(Date.now()+30*864e5).toISOString().slice(0,10);
+  $("date").min=new Date().toISOString().slice(0,10);
+  FIELDS.forEach(f=>$(f).addEventListener("input",()=>{if(f==="photo")photoData="";renderPreview();}));
+  $("expiry").addEventListener("change",renderPreview);
+  document.querySelectorAll(".themes button").forEach(b=>b.addEventListener("click",()=>{
+    theme=b.dataset.theme;
+    document.querySelectorAll(".themes button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));
+    renderPreview();
+  }));
+  $("photoFile").addEventListener("change",()=>{
+    const file=$("photoFile").files[0];if(!file)return;
+    if(!file.type.startsWith("image/")||file.size>8*1024*1024){showErr($("formErr"),["اختار صورة صحيحة أقل من 8 ميجا."]);return;}
+    const img=new Image();
+    img.onload=()=>{
+      const scale=Math.min(1,600/Math.max(img.width,img.height));
+      const c=document.createElement("canvas");
+      c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);
+      c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+      photoData=c.toDataURL("image/jpeg",0.72);
+      URL.revokeObjectURL(img.src);
+      if(photoData.length>90000){photoData="";showErr($("formErr"),["الصورة بعد التصغير لسه كبيرة على الرابط. استخدم رابط صورة خارجي."]);}
+      else showErr($("formErr"),[]);
+      renderPreview();
     };
+    img.onerror=()=>showErr($("formErr"),["مش قادرين نقرأ الصورة دي."]);
+    img.src=URL.createObjectURL(file);
+  });
+  renderPreview();
+  $("printBtn").addEventListener("click",()=>window.print());
+  $("form").addEventListener("submit",ev=>{
+    ev.preventDefault();
+    if($("website").value)return; /* honeypot: silently drop bots */
+    if(Date.now()-loadedAt<3000){showErr($("formErr"),["استنى ثواني وراجع البيانات قبل إنشاء الرابط."]);return;}
+    const d=readForm(),errs=validate(d);
+    showErr($("formErr"),errs);
+    if(errs.length){$("formErr").scrollIntoView({behavior:"smooth",block:"center"});return;}
+    pendingData=d;
+    const dt=eventTime(d);
+    $("confirmSummary").innerHTML=
+      "<b>العروسان:</b> "+esc(d.groom)+" و"+esc(d.bride)+"<br>"+
+      "<b>الموعد:</b> "+esc(fmtDate(dt))+"<br>"+
+      "<b>المكان:</b> "+esc(d.venue)+" — "+esc(d.address)+"<br>"+
+      "<b>واتساب التأكيد:</b> <span dir='ltr'>+"+esc(d.rsvp)+"</span>";
+    $("confirmCheck").checked=false;showErr($("confirmErr"),[]);
+    const dlg=$("confirmDlg");
+    if(dlg.showModal)dlg.showModal();else generate(d);
+  });
+  $("cancelBtn").addEventListener("click",()=>$("confirmDlg").close());
+  $("confirmBtn").addEventListener("click",()=>{
+    if(!$("confirmCheck").checked){showErr($("confirmErr"),["لازم تأكد إن البيانات صحيحة وإنك مفوض من العروسين."]);return;}
+    if(rateLimited()){showErr($("confirmErr"),["عملت روابط كتير في وقت قصير. استنى ساعة وحاول تاني."]);return;}
+    $("confirmDlg").close();
+    if(pendingData)generate(pendingData);
   });
 }
 (function boot(){
+  if("serviceWorker" in navigator&&location.protocol==="https:"){
+    navigator.serviceWorker.register("sw.js").catch(()=>{});
+  }
   if(location.hash.length>1){
-    try{const d=decodeData(location.hash.slice(1));if(d&&(d.groom||d.bride)){initGuest(d);return;}}catch(e){}
+    try{initGuest(decodeData(location.hash.slice(1)));return;}
+    catch(e){initGuest(null);return;}
   }
   initBuilder();
 })();
