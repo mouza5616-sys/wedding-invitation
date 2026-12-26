@@ -1,0 +1,41 @@
+// Node tests: extract first <script> (pure core) from index.html and exercise it.
+const fs=require("fs"),path=require("path"),assert=require("assert");
+const html=fs.readFileSync(path.join(__dirname,"..","index.html"),"utf8");
+const core=html.match(/<script>\n"use strict";([\s\S]*?)<\/script>/)[1];
+const m={exports:{}};new Function("module","exports",core)(m,m.exports);
+const C=m.exports;let n=0;const ok=(c,name)=>{assert(c,name);n++;console.log("ok -",name);};
+const future=Date.now()+30*864e5, d0=new Date(future);
+const base={groom:"أحمد",bride:"سارة",date:d0.toISOString().slice(0,10),time:"20:00",venue:"قاعة اللؤلؤة",
+ address:"شارع التسعين، التجمع الخامس",maps:"",message:"أهلًا بيكم",theme:"gold",photo:"",
+ rsvp:"01012345678",exp:future+7*864e5,iat:Date.now()};
+let d=C.normalize(base);d.sig=C.sign(d);
+ok(C.verifyPayload(d).ok,"valid invitation verifies");
+ok(C.verifyPayload({...d,venue:"قاعة تانية"}).reason==="tampered","tampered venue rejected");
+ok(C.verifyPayload({...d,exp:Date.now()-1000}).ok===false,"expired/tampered rejected");
+let exp=C.normalize({...base,exp:Date.now()-1000});exp.sig=C.sign(exp);
+ok(C.verifyPayload(exp).reason==="expired","expired link rejected");
+ok(C.esc('<img onerror="x">').includes("&lt;img"),"XSS escaped");
+ok(!C.isHttpsUrl("javascript:alert(1)")&&!C.isHttpsUrl("data:text/html,x"),"dangerous URLs blocked");
+ok(C.isMapsUrl("https://maps.app.goo.gl/abc")&&C.isMapsUrl("https://www.google.com/maps/place/x"),"google maps allowed");
+ok(!C.isMapsUrl("https://evil.example.com/maps"),"non-maps host blocked for maps field");
+ok(C.validPhone("01012345678")&&C.waNumber("01012345678")==="201012345678","egyptian phone normalized");
+ok(!C.validPhone("123"),"short phone rejected");
+ok(C.validate(C.normalize({...base,message:"حوّل فلوس على حساب بنكي"})).length>0,"scam message blocked");
+ok(C.validate(C.normalize({...base,groom:"أحمد123"})).length>0,"name with digits blocked");
+ok(C.validate(C.normalize({...base,date:"2020-01-01"})).length>0,"past date blocked");
+// occasion + signed guest, and backward compatibility with pre-update links
+let occ=C.normalize({...base,occ:"engagement",guest:"عائلة محمد"});occ.sig=C.sign(occ);
+ok(C.verifyPayload(occ).ok&&C.verifyPayload(occ).data.occ==="engagement","engagement + signed guest verifies");
+ok(C.verifyPayload({...occ,guest:"حد تاني"}).reason==="tampered","guest name tampering detected");
+let old=C.normalize(base);delete old.occ;delete old.guest;old.sig=C.sign(old);
+ok(C.verifyPayload(old).ok,"old-style link (no occ/guest) still verifies");
+// encode/decode roundtrip with arabic + photo data url
+let enc=C.encodeData(occ),dec=C.decodeData(enc);
+ok(dec.groom==="أحمد"&&dec.guest==="عائلة محمد","arabic encode/decode roundtrip");
+assert.throws(()=>C.decodeData("!!!bad!!!"));n++;console.log("ok - garbage hash throws");
+ok(!C.adsConfigured(),"no fake publisher id configured");
+ok(C.adsConfigured({publisherId:"ca-pub-1234567890123456"}),"real-shaped publisher id detected");
+ok(!html.includes("abuse@example.com"),"no placeholder abuse email in page");
+const guestSection=html.split('id="guestView"')[1].split("</div>")[0];
+ok(!/adBanner|adsbygoogle/.test(guestSection),"no ads in guest view markup");
+console.log(`\n${n}/${n} tests passed`);

@@ -10,16 +10,28 @@
 <meta property="og:title" content="دعوة فرح — رابط دعوة زفاف أنيق">
 <meta property="og:description" content="دعوة زفاف رقمية بالعربي تتبعت واتساب في ثواني، مع عد تنازلي وخريطة وتأكيد حضور.">
 <meta property="og:locale" content="ar_EG">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://mouza5616-sys.github.io/wedding-invitation/">
+<meta property="og:image" content="https://mouza5616-sys.github.io/wedding-invitation/og.svg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="دعوة فرح — رابط دعوة زفاف أنيق">
+<meta name="twitter:image" content="https://mouza5616-sys.github.io/wedding-invitation/og.svg">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="دعوة فرح">
 <link rel="canonical" href="https://mouza5616-sys.github.io/wedding-invitation/">
 <meta name="robots" content="index,follow">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"دعوة فرح","applicationCategory":"LifestyleApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"هل رابط دعوة فرح يثبت هوية العروسين؟","acceptedAnswer":{"@type":"Answer","text":"لا، بصمة السلامة تكشف تعديل البيانات بعد إنشاء الرابط لكنها لا تتحقق من هوية من أنشأه."}},{"@type":"Question","name":"هل دعوة فرح مجانية؟","acceptedAnswer":{"@type":"Answer","text":"نعم، إنشاء رابط الدعوة مجاني ومن غير حساب، وصفحة الضيوف من غير إعلانات."}}]}</script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://www.googletagmanager.com; frame-src https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://www.google.com; connect-src 'self' https://pagead2.googlesyndication.com https://www.google-analytics.com https://region1.google-analytics.com; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'self'; object-src 'none'">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
 :root{--navy:#0c2340;--gold:#c9a227;--gold2:#e8cf7a;--cream:#faf7f0;--ink:#1d2430;--muted:#667085;--line:#e7dfd0;--ok:#137547;--bad:#b42318;--card:#fff;--radius:18px;--shadow:0 18px 45px rgba(12,35,64,.12)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -137,7 +149,12 @@ body{padding-bottom:86px}
 .consent{position:fixed;inset-inline:12px;bottom:96px;z-index:31;background:var(--navy);color:#fff;border-radius:14px;padding:14px 16px;display:none;gap:12px;align-items:center;box-shadow:var(--shadow)}
 .consent.show{display:flex}.consent button{border:0;border-radius:10px;padding:8px 16px;font-weight:800;cursor:pointer}
 @media print{.ad-banner,.consent{display:none!important}body{padding-bottom:0}}
-@media print{header.top,.hero,#builderPanel,.features,.faq,footer,.guest-actions,.no-print{display:none!important}body{background:#fff}.invite{box-shadow:none;min-height:auto}#guestView{display:block!important}}
+body.guest{padding-bottom:0}
+.ad-close{min-width:44px;min-height:44px}
+.jump-preview{display:none}
+@media(max-width:900px){.jump-preview{display:inline-flex;margin-top:14px}}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media print{header.top,.hero,#builderPanel,.features,.faq,footer,.guest-actions,.no-print,.jump-preview{display:none!important}body{background:#fff;padding-bottom:0}.invite{box-shadow:none;min-height:auto;break-inside:avoid}body:not(.guest) #guestView{display:none!important}}
 </style>
 </head>
 <body>
@@ -157,11 +174,14 @@ body{padding-bottom:86px}
 <main class="wrap" id="main">
 <div class="grid" id="builder">
 <section class="panel" id="builderPanel" aria-label="بيانات الدعوة">
-<h2>بيانات الدعوة <span class="demo">البيانات الحالية مثال تجريبي</span></h2>
+<h2>بيانات الدعوة <span class="demo" id="demoBadge">البيانات الحالية مثال تجريبي</span></h2>
+<p class="hint" id="draftHint" aria-live="polite"></p>
 <form id="form" novalidate autocomplete="off">
+<label for="occasion">نوع المناسبة</label>
+<select id="occasion"><option value="wedding">فرح / زفاف</option><option value="engagement">خطوبة</option><option value="katb">كتب كتاب</option><option value="henna">حنة</option></select>
 <div class="row">
-<div><label for="groom">اسم العريس <span class="req">*</span></label><input id="groom" maxlength="40" value="أحمد"></div>
-<div><label for="bride">اسم العروسة <span class="req">*</span></label><input id="bride" maxlength="40" value="سارة"></div>
+<div><label for="groom">اسم العريس <span class="req">*</span></label><input id="groom" maxlength="40" value="أحمد" required autocomplete="off"></div>
+<div><label for="bride">اسم العروسة <span class="req">*</span></label><input id="bride" maxlength="40" value="سارة" required autocomplete="off"></div>
 </div>
 <div class="row">
 <div><label for="date">تاريخ الفرح <span class="req">*</span></label><input id="date" type="date"></div>
@@ -176,8 +196,8 @@ body{padding-bottom:86px}
 <p class="hint">اختياري، لازم يبدأ بـ https. لو سيبته فاضي هنعمل بحث خرائط من اسم القاعة والعنوان.</p>
 <label for="message">رسالة ترحيب</label>
 <textarea id="message" maxlength="300">بكل الحب والفرحة، ندعوكم لمشاركتنا أجمل ليلة في حياتنا. حضوركم هيكمل فرحتنا.</textarea>
-<label>التصميم</label>
-<div class="themes" role="group" aria-label="اختيار التصميم">
+<label id="themeLabel">التصميم</label>
+<div class="themes" role="group" aria-labelledby="themeLabel">
 <button type="button" class="t-gold" data-theme="gold" aria-pressed="true">ذهبي</button>
 <button type="button" class="t-rose" data-theme="rose" aria-pressed="false">وردي</button>
 <button type="button" class="t-emerald" data-theme="emerald" aria-pressed="false">زمردي</button>
@@ -190,8 +210,8 @@ body{padding-bottom:86px}
 </div>
 <p class="hint">الصورة المرفوعة بتتصغر وتتحط جوه الرابط نفسه، فلو كبرت الرابط زيادة هننبهك.</p>
 <label for="rsvp">رقم واتساب تأكيد الحضور <span class="req">*</span></label>
-<input id="rsvp" maxlength="20" placeholder="01xxxxxxxxx" dir="ltr" inputmode="tel">
-<p class="hint">مطلوب عشان الضيوف يأكدوا حضورهم، وبيقلل الدعوات الوهمية.</p>
+<input id="rsvp" maxlength="20" placeholder="01xxxxxxxxx" dir="ltr" inputmode="tel" autocomplete="tel" required aria-describedby="rsvpHint">
+<p class="hint" id="rsvpHint">مطلوب عشان الضيوف يأكدوا حضورهم، وبيقلل الدعوات الوهمية.</p>
 <div class="row">
 <div><label for="guestName">اسم ضيف مخصص (اختياري)</label><input id="guestName" maxlength="40" placeholder="مثال: عائلة محمد"></div>
 <div><label for="expiry">صلاحية الرابط</label>
@@ -200,10 +220,12 @@ body{padding-bottom:86px}
 <label class="hp" aria-hidden="true">اترك هذا الحقل فارغًا<input id="website" tabindex="-1" autocomplete="off"></label>
 <div class="err" id="formErr" role="alert"></div>
 <button class="btn btn-main" id="genBtn" type="submit">✨ راجع واصنع رابط الدعوة</button>
+<div class="actions"><a class="btn btn-ghost jump-preview" href="#preview">شوف المعاينة ↓</a><button class="btn btn-ghost" id="clearBtn" type="button">ابدأ من الصفر</button></div>
 <div id="shareLink" aria-live="polite"></div>
 <div class="okbox" id="shareOk"></div>
 <div class="actions" id="shareActions" style="display:none">
 <button class="btn btn-ghost" id="copyBtn" type="button">نسخ الرابط</button>
+<button class="btn btn-ghost" id="nativeShareBtn" type="button">مشاركة…</button>
 <a class="btn btn-wa" id="waBtn" target="_blank" rel="noopener noreferrer">واتساب</a>
 <a class="btn btn-tg" id="tgBtn" target="_blank" rel="noopener noreferrer">تيليجرام</a>
 <button class="btn btn-ghost" id="printBtn" type="button">طباعة / PDF</button>
@@ -288,17 +310,22 @@ function analyticsConfigured(c){c=c||ANALYTICS_CONFIG;return /^G-[A-Z0-9]{6,}$/.
 /* ===== Core (pure, testable) ===== */
 const SALT="wedding-invitation-v2::moaz::2026";
 const THEMES=["gold","rose","emerald","lavender","sand"];
+const OCCASIONS={wedding:"حفل زفاف",engagement:"حفل خطوبة",katb:"كتب كتاب",henna:"ليلة حنة"};
 const BLOCKED=["spam","scam","winner","prize","free money","bank account","verify your account","admin","official account","نصب","احتيال","جائزة مالية","حوّل فلوس","حساب بنكي","كلمة السر","otp","رمز التحقق"];
 function clean(s,max){return String(s==null?"":s).replace(/[\u0000-\u001f\u007f]/g," ").replace(/\s+/g," ").trim().slice(0,max||500);}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function isHttpsUrl(u){try{const x=new URL(String(u).trim());return x.protocol==="https:"&&!!x.hostname&&!x.username&&!x.password;}catch(e){return false;}}
+function isMapsUrl(u){if(!isHttpsUrl(u))return false;try{const h=new URL(u).hostname.toLowerCase();return h==="maps.app.goo.gl"||h==="goo.gl"||h==="maps.google.com"||h==="www.google.com"||h==="google.com"||h.endsWith(".google.com")||h==="maps.apple.com"||h==="www.openstreetmap.org"||h==="openstreetmap.org";}catch(e){return false;}}
 function safePhoto(u){u=String(u||"").trim();if(isHttpsUrl(u))return u;if(/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(u)&&u.length<=120000)return u;return "";}
 function waNumber(n){n=String(n||"").replace(/[^\d+]/g,"");if(n.startsWith("+"))n=n.slice(1);if(n.startsWith("00"))n=n.slice(2);if(/^01[0125]\d{8}$/.test(n))n="20"+n.slice(1);return n;}
 function validPhone(n){const w=waNumber(n);return /^20(10|11|12|15)\d{8}$/.test(w)||/^[1-9]\d{7,14}$/.test(w);}
 function hasBlocked(s){const t=String(s||"").toLowerCase();return BLOCKED.some(w=>t.includes(w));}
 function hasLinkOrPhone(s){return /(https?:\/\/|www\.|\.com|\.net|\.org|01[0125]\d{8})/i.test(String(s||""));}
 function cyrb(str,seed){let h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(let i=0,ch;i<str.length;i++){ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677);}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return (h2>>>0).toString(16).padStart(8,"0")+(h1>>>0).toString(16).padStart(8,"0");}
-function canonical(d){return JSON.stringify([d.v,d.groom,d.bride,d.date,d.time,d.venue,d.address,d.maps,d.message,d.theme,d.photo,d.rsvp,d.exp,d.iat]);}
+function canonical(d){const base=[d.v,d.groom,d.bride,d.date,d.time,d.venue,d.address,d.maps,d.message,d.theme,d.photo,d.rsvp,d.exp,d.iat];
+  /* occasion/guest appended only when set, so links created before this update still verify */
+  if((d.occ&&d.occ!=="wedding")||d.guest)base.push(d.occ||"wedding",d.guest||"");
+  return JSON.stringify(base);}
 function sign(d){return cyrb(SALT+"|"+canonical(d),7)+cyrb(canonical(d)+"|"+SALT,13);}
 function encodeData(d){const j=JSON.stringify(d);return btoa(unescape(encodeURIComponent(j))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");}
 function decodeData(s){if(!/^[A-Za-z0-9_-]+$/.test(s)||s.length>200000)throw new Error("bad");s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";return JSON.parse(decodeURIComponent(escape(atob(s))));}
@@ -307,7 +334,8 @@ function normalize(raw){
   return {v:2,groom:clean(raw.groom,40),bride:clean(raw.bride,40),date:clean(raw.date,10),time:clean(raw.time,5),
   venue:clean(raw.venue,80),address:clean(raw.address,140),maps:clean(raw.maps,500),message:clean(raw.message,300),
   theme:THEMES.includes(raw.theme)?raw.theme:"gold",photo:String(raw.photo||"").trim().slice(0,120000),
-  rsvp:waNumber(raw.rsvp),exp:Number(raw.exp)||0,iat:Number(raw.iat)||0,sig:clean(raw.sig,64)};
+  rsvp:waNumber(raw.rsvp),exp:Number(raw.exp)||0,iat:Number(raw.iat)||0,sig:clean(raw.sig,64),
+  occ:OCCASIONS[raw.occ]?raw.occ:"wedding",guest:clean(raw.guest,40)};
 }
 function eventTime(d){const t=new Date(d.date+"T"+(d.time||"20:00")+":00");return isNaN(t)?null:t;}
 function validate(d,now){
@@ -324,7 +352,7 @@ function validate(d,now){
   }
   if(d.venue.length<3||hasBlocked(d.venue)||hasLinkOrPhone(d.venue))e.push("اسم القاعة مطلوب (3 حروف على الأقل) ومن غير روابط أو أرقام.");
   if(d.address.length<5||hasBlocked(d.address))e.push("العنوان مطلوب بالتفصيل عشان الضيوف يوصلوا.");
-  if(d.maps&&!isHttpsUrl(d.maps))e.push("رابط الخريطة لازم يكون رابط https صحيح.");
+  if(d.maps&&!isMapsUrl(d.maps))e.push("رابط الخريطة لازم يكون من خرائط Google أو Apple أو OpenStreetMap.");
   if(d.photo&&!safePhoto(d.photo))e.push("الصورة لازم تكون رابط https أو صورة مرفوعة صغيرة الحجم.");
   if(d.message&&(hasBlocked(d.message)||hasLinkOrPhone(d.message)))e.push("رسالة الترحيب فيها محتوى غير مسموح أو روابط/أرقام.");
   if(!validPhone(d.rsvp))e.push("رقم واتساب تأكيد الحضور مطلوب ولازم يكون رقم موبايل صحيح.");
@@ -340,7 +368,7 @@ function verifyPayload(raw,now){
   if(errs.length)return {ok:false,reason:"invalid",data:d,errors:errs};
   return {ok:true,data:d};
 }
-if(typeof module!=="undefined"&&module.exports){module.exports={ADS_CONFIG,ANALYTICS_CONFIG,HOUSE_ADS,adsConfigured,analyticsConfigured,clean,esc,isHttpsUrl,safePhoto,waNumber,validPhone,sign,encodeData,decodeData,normalize,validate,verifyPayload};}
+if(typeof module!=="undefined"&&module.exports){module.exports={ADS_CONFIG,ANALYTICS_CONFIG,HOUSE_ADS,OCCASIONS,adsConfigured,analyticsConfigured,clean,esc,isHttpsUrl,isMapsUrl,safePhoto,waNumber,validPhone,sign,encodeData,decodeData,normalize,validate,verifyPayload,eventTime};}
 </script>
 <script>
 "use strict";
@@ -350,7 +378,7 @@ let theme="gold",photoData="",countdownTimer=null,pendingData=null;
 const loadedAt=Date.now();
 
 function readForm(){
-  const raw={theme};FIELDS.forEach(f=>raw[f]=$(f).value);
+  const raw={theme,occ:$("occasion").value,guest:$("guestName").value};FIELDS.forEach(f=>raw[f]=$(f).value);
   if(photoData)raw.photo=photoData;
   const d=normalize(raw);
   const dt=eventTime(d);
@@ -361,10 +389,10 @@ function readForm(){
 function fmtDate(dt){try{return new Intl.DateTimeFormat("ar-EG",{weekday:"long",day:"numeric",month:"long",year:"numeric",hour:"numeric",minute:"2-digit"}).format(dt);}catch(e){return dt.toLocaleString();}}
 function inviteHTML(d,guest,guestName){
   const dt=eventTime(d),photo=safePhoto(d.photo);
-  const maps=isHttpsUrl(d.maps)?d.maps:("https://www.google.com/maps/search/"+encodeURIComponent((d.venue+" "+d.address).trim()));
+  const maps=isMapsUrl(d.maps)?d.maps:("https://www.google.com/maps/search/"+encodeURIComponent((d.venue+" "+d.address).trim()));
   let h='<div class="bism">بسم الله الرحمن الرحيم</div>';
   if(guestName)h+='<div class="guest">أهلًا يا '+esc(clean(guestName,40))+' 🌸</div>';
-  h+='<div>يتشرف العروسان بدعوتكم لحضور حفل زفاف</div>';
+  h+='<div>يتشرف العروسان بدعوتكم لحضور '+(OCCASIONS[d.occ]||OCCASIONS.wedding)+'</div>';
   if(photo)h+='<img class="photo" src="'+esc(photo)+'" alt="صورة العروسين" loading="lazy" referrerpolicy="no-referrer">';
   h+='<div class="names">'+esc(d.groom||"العريس")+' <span class="amp">و</span> '+esc(d.bride||"العروسة")+'</div>';
   if(d.message)h+='<p class="msg">'+esc(d.message)+'</p>';
@@ -375,9 +403,13 @@ function inviteHTML(d,guest,guestName){
     h+='<div><span class="seal">🛡️ رابط سليم — البيانات غير معدّلة</span></div>';
     h+='<div class="guest-actions">';
     h+='<a class="btn btn-ghost" target="_blank" rel="noopener noreferrer" href="'+esc(maps)+'">فتح الخريطة</a>';
-    if(dt)h+='<button class="btn btn-ghost" type="button" id="icsBtn">أضف للتقويم</button>';
+    if(dt){h+='<button class="btn btn-ghost" type="button" id="icsBtn">أضف للتقويم</button>';
+      const gf=x=>x.toISOString().replace(/[-:]/g,"").split(".")[0]+"Z";
+      h+='<a class="btn btn-ghost" target="_blank" rel="noopener noreferrer" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent("فرح "+d.groom+" و"+d.bride)+"&dates="+gf(dt)+"/"+gf(new Date(dt.getTime()+3*36e5))+"&location="+encodeURIComponent(d.venue+" "+d.address)+'">تقويم Google</a>';}
+    h+='<button class="btn btn-ghost" type="button" id="guestShareBtn">شارك الدعوة</button>';
     h+='<button class="btn btn-ghost" type="button" id="printGuest">طباعة / PDF</button>';
     if(validPhone(d.rsvp)){
+      h+='<label class="sr-only" for="guestCount">عدد الحاضرين معك</label><select id="guestCount" style="flex:1;min-width:138px"><option value="1">أنا لوحدي</option><option value="2">إحنا 2</option><option value="3">إحنا 3</option><option value="4">إحنا 4</option><option value="5">إحنا 5 أو أكتر</option></select>';
       const txt=encodeURIComponent("أهلًا، أنا جاي فرح "+d.groom+" و"+d.bride+" إن شاء الله 🎉"+(guestName?" — "+clean(guestName,40):""));
       h+='<a class="btn btn-wa" id="rsvpYes" target="_blank" rel="noopener noreferrer" href="https://wa.me/'+d.rsvp+'?text='+txt+'">أكّد حضورك واتساب</a>';
       const no=encodeURIComponent("أهلًا، للأسف مش هقدر أحضر فرح "+d.groom+" و"+d.bride+". ألف مبروك مقدمًا 🌸");
@@ -392,6 +424,7 @@ function startCountdown(root){
   const el=root.querySelector("[data-countdown]");if(!el)return;
   const target=+el.dataset.countdown,cells=el.querySelectorAll("b");
   const tick=()=>{const diff=Math.max(0,target-Date.now());
+    if(diff===0){el.innerHTML='<div style="min-width:auto;padding:8px 18px"><b>🎉</b><span>الفرح النهاردة أو عدّى — ألف مبروك</span></div>';clearInterval(countdownTimer);return;}
     [Math.floor(diff/864e5),Math.floor(diff/36e5)%24,Math.floor(diff/6e4)%60,Math.floor(diff/1e3)%60]
     .forEach((v,i)=>cells[i].textContent=v);};
   tick();countdownTimer=setInterval(tick,1000);
@@ -412,14 +445,14 @@ function icsContent(d){
   return ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//wedding-invitation//AR","BEGIN:VEVENT",
   "UID:"+d.sig+"@wedding-invitation","DTSTAMP:"+f(new Date()),"DTSTART:"+f(dt),"DTEND:"+f(new Date(dt.getTime()+3*36e5)),
   "SUMMARY:فرح "+cleanIcs(d.groom)+" و"+cleanIcs(d.bride),
-  "LOCATION:"+cleanIcs(d.venue+" "+d.address),"DESCRIPTION:"+cleanIcs(d.message),
+  "LOCATION:"+cleanIcs(d.venue+" "+d.address),"DESCRIPTION:"+cleanIcs(d.message),"BEGIN:VALARM","TRIGGER:-P1D","ACTION:DISPLAY","DESCRIPTION:فرح بكرة","END:VALARM",
   "END:VEVENT","END:VCALENDAR"].join("\r\n");
 }
 function initGuest(raw){
-  $("builderView").style.display="none";$("guestView").style.display="block";
+  document.body.classList.add("guest");$("builderView").style.display="none";$("guestView").style.display="block";
   const g=$("guestInvite");
   const res=verifyPayload(raw);
-  const guestName=new URLSearchParams(location.search).get("to")||"";
+  const guestName=(res.ok&&res.data.guest)?res.data.guest:(new URLSearchParams(location.search).get("to")||"");
   if(!res.ok){
     g.className="invite theme-gold";
     const msg=res.reason==="expired"?"انتهت صلاحية رابط الدعوة ده. تواصل مع العروسين لو محتاج التفاصيل."
@@ -447,12 +480,19 @@ function initGuest(raw){
   if(yes)yes.addEventListener("click",()=>{try{localStorage.setItem(key,"yes");}catch(e){}showState();});
   if(no)no.addEventListener("click",()=>{try{localStorage.setItem(key,"no");}catch(e){}showState();});
   showState();
-  $("reportLink").href="mailto:abuse@example.com?subject="+encodeURIComponent("بلاغ عن دعوة فرح")+"&body="+encodeURIComponent("رابط الدعوة: "+location.href+"\nسبب البلاغ: ");
+  const gs=$("guestShareBtn");
+  if(gs)gs.addEventListener("click",async()=>{const shareData={title:document.title,text:"دعوة فرح "+d.groom+" و"+d.bride+" 💌",url:location.href};
+    if(navigator.share){try{await navigator.share(shareData);}catch(e){}}
+    else{try{await navigator.clipboard.writeText(location.href);gs.textContent="اتنسخ الرابط ✓";}catch(e){}}});
+  const gc=$("guestCount");
+  if(gc&&yes)gc.addEventListener("change",()=>{const n=gc.value;
+    const t="أهلًا، أنا جاي فرح "+d.groom+" و"+d.bride+" إن شاء الله 🎉"+(guestName?" — "+clean(guestName,40):"")+(n!=="1"?" (عددنا "+n+")":"");
+    yes.href="https://wa.me/"+d.rsvp+"?text="+encodeURIComponent(t);});
+  $("reportLink").href="https://github.com/mouza5616-sys/wedding-invitation/issues/new?title="+encodeURIComponent("بلاغ عن دعوة مسيئة أو منتحلة")+"&body="+encodeURIComponent("رابط الدعوة: "+location.href+"\nسبب البلاغ: ");$("reportLink").target="_blank";$("reportLink").rel="noopener noreferrer";
 }
 function generate(d){
   d.sig=sign(d);
-  const guest=clean($("guestName").value,40);
-  const link=location.origin+location.pathname+(guest?"?to="+encodeURIComponent(guest):"")+"#"+encodeData(d);
+  const link=location.origin+location.pathname+"#"+encodeData(d);
   if(link.length>8000){showErr($("formErr"),["الرابط طويل زيادة بسبب الصورة. استخدم رابط صورة خارجي أو صورة أصغر."]);return;}
   const box=$("shareLink");box.style.display="block";box.textContent=link;
   $("shareActions").style.display="flex";
@@ -462,6 +502,9 @@ function generate(d){
   const text="دعوة فرح "+d.groom+" و"+d.bride+" 💌\n"+link;
   $("waBtn").href="https://wa.me/?text="+encodeURIComponent(text);
   $("tgBtn").href="https://t.me/share/url?url="+encodeURIComponent(link)+"&text="+encodeURIComponent("دعوة فرح "+d.groom+" و"+d.bride+" 💌");
+  $("nativeShareBtn").onclick=async()=>{const sd={title:"دعوة فرح "+d.groom+" و"+d.bride,text:text,url:link};
+    if(navigator.share){try{await navigator.share(sd);}catch(e){}}
+    else{try{await navigator.clipboard.writeText(link);$("nativeShareBtn").textContent="اتنسخ ✓";setTimeout(()=>$("nativeShareBtn").textContent="مشاركة…",2000);}catch(e){}}};
   $("copyBtn").onclick=async()=>{
     try{await navigator.clipboard.writeText(link);}catch(e){
       const r=document.createRange();r.selectNodeContents(box);const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand("copy");
@@ -490,16 +533,16 @@ function renderHouseAd(el){
 async function initAds(){
   const banner=$("adBanner"),slot=$("adBannerSlot");if(!banner||!slot)return;
   $("adClose").addEventListener("click",()=>{banner.style.display="none";document.body.style.paddingBottom="0";});
-  if(adsConfigured()){
+  let consent="";try{consent=localStorage.getItem("wi-ad-consent")||"";}catch(e){}
+  if(adsConfigured()&&!consent){$("consentBar").classList.add("show");if(ADS_CONFIG.houseAds)renderHouseAd(slot);}
+  else if(adsConfigured()){
     try{await loadAdsense();
       slot.innerHTML='<ins class="adsbygoogle" style="display:block" data-ad-client="'+ADS_CONFIG.publisherId+'" data-ad-slot="'+esc(ADS_CONFIG.adSlotBanner)+'" data-ad-format="auto" data-full-width-responsive="true"></ins>';
       (window.adsbygoogle=window.adsbygoogle||[]).push({});
-      let consent="";try{consent=localStorage.getItem("wi-ad-consent")||"";}catch(e){}
-      if(!consent)$("consentBar").classList.add("show");
     }catch(e){renderHouseAd(slot);}
-  }else if(ADS_CONFIG.houseAds){renderHouseAd(slot);setInterval(()=>{if(banner.style.display!=="none")renderHouseAd(slot);},20000);}
+  }else if(ADS_CONFIG.houseAds){renderHouseAd(slot);setInterval(()=>{if(banner.style.display!=="none"&&!document.hidden)renderHouseAd(slot);},20000);}
   else banner.style.display="none";
-  const ok=$("consentOk");if(ok)ok.addEventListener("click",()=>{try{localStorage.setItem("wi-ad-consent","1");}catch(e){}$("consentBar").classList.remove("show");});
+  const ok=$("consentOk");if(ok)ok.addEventListener("click",()=>{try{localStorage.setItem("wi-ad-consent","1");}catch(e){}$("consentBar").classList.remove("show");initAds();});
 }
 async function initAnalytics(){
   if(!analyticsConfigured())return;
@@ -539,11 +582,23 @@ function showRewardedThen(cb){
       if(left<=0){clearInterval(rewardTimer);rewardTimer=null;done.disabled=false;done.textContent="اظهر رابط الدعوة ✓";}},1000);
   }
 }
+const DEMO={groom:"أحمد",bride:"سارة",venue:"قاعة اللؤلؤة",address:"شارع التسعين، التجمع الخامس، القاهرة"};
+function saveDraft(){try{const o={theme};FIELDS.concat(["guestName","occasion","expiry"]).forEach(f=>o[f]=$(f).value);
+  localStorage.setItem("wi-draft",JSON.stringify(o));}catch(e){}}
+function loadDraft(){try{const o=JSON.parse(localStorage.getItem("wi-draft")||"null");if(!o)return false;
+  FIELDS.concat(["guestName","occasion","expiry"]).forEach(f=>{if(o[f]!=null)$(f).value=o[f];});
+  if(THEMES.includes(o.theme)){theme=o.theme;document.querySelectorAll(".themes button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.theme===theme?"true":"false"));}
+  return true;}catch(e){return false;}}
+function localDateStr(t){const d=new Date(t);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
 function initBuilder(){
-  $("date").value=new Date(Date.now()+30*864e5).toISOString().slice(0,10);
-  $("date").min=new Date().toISOString().slice(0,10);
-  FIELDS.forEach(f=>$(f).addEventListener("input",()=>{if(f==="photo")photoData="";renderPreview();}));
-  $("expiry").addEventListener("change",renderPreview);
+  $("date").value=localDateStr(Date.now()+30*864e5);
+  $("date").min=localDateStr(Date.now());
+  if(loadDraft()){$("demoBadge").textContent="مسودتك المحفوظة على جهازك";$("draftHint").textContent="رجعنا آخر بيانات كتبتها على الجهاز ده.";}
+  FIELDS.concat(["guestName"]).forEach(f=>$(f).addEventListener("input",()=>{if(f==="photo")photoData="";
+    if(DEMO[f]&&$(f).value!==DEMO[f])$("demoBadge").style.display="none";
+    $(f).removeAttribute("aria-invalid");saveDraft();renderPreview();}));
+  $("occasion").addEventListener("change",()=>{saveDraft();renderPreview();});
+  $("expiry").addEventListener("change",()=>{saveDraft();renderPreview();});
   document.querySelectorAll(".themes button").forEach(b=>b.addEventListener("click",()=>{
     theme=b.dataset.theme;
     document.querySelectorAll(".themes button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));
@@ -553,11 +608,12 @@ function initBuilder(){
     const file=$("photoFile").files[0];if(!file)return;
     if(!file.type.startsWith("image/")||file.size>8*1024*1024){showErr($("formErr"),["اختار صورة صحيحة أقل من 8 ميجا."]);return;}
     const img=new Image();
-    img.onload=()=>{
+    img.onload=async()=>{
       const scale=Math.min(1,600/Math.max(img.width,img.height));
       const c=document.createElement("canvas");
       c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);
-      c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+      let src=img;try{if(window.createImageBitmap)src=await createImageBitmap(file,{imageOrientation:"from-image"});}catch(e){}
+      c.getContext("2d").drawImage(src,0,0,c.width,c.height);
       photoData=c.toDataURL("image/jpeg",0.72);
       URL.revokeObjectURL(img.src);
       if(photoData.length>90000){photoData="";showErr($("formErr"),["الصورة بعد التصغير لسه كبيرة على الرابط. استخدم رابط صورة خارجي."]);}
@@ -568,6 +624,9 @@ function initBuilder(){
     img.src=URL.createObjectURL(file);
   });
   renderPreview();
+  $("clearBtn").addEventListener("click",()=>{try{localStorage.removeItem("wi-draft");}catch(e){}
+    FIELDS.concat(["guestName"]).forEach(f=>{if(f!=="time")$(f).value="";});photoData="";
+    $("date").value=localDateStr(Date.now()+30*864e5);$("demoBadge").style.display="none";renderPreview();$("groom").focus();});
   $("printBtn").addEventListener("click",()=>window.print());
   $("form").addEventListener("submit",ev=>{
     ev.preventDefault();
@@ -575,6 +634,8 @@ function initBuilder(){
     if(Date.now()-loadedAt<3000){showErr($("formErr"),["استنى ثواني وراجع البيانات قبل إنشاء الرابط."]);return;}
     const d=readForm(),errs=validate(d);
     showErr($("formErr"),errs);
+    const checks={groom:d.groom.length>=2,bride:d.bride.length>=2,venue:d.venue.length>=3,address:d.address.length>=5,rsvp:validPhone(d.rsvp),maps:!d.maps||isMapsUrl(d.maps),photo:!d.photo||!!safePhoto(d.photo)};
+    Object.entries(checks).forEach(([f,ok])=>{if(ok)$(f).removeAttribute("aria-invalid");else $(f).setAttribute("aria-invalid","true");});
     if(errs.length){$("formErr").scrollIntoView({behavior:"smooth",block:"center"});return;}
     pendingData=d;
     const dt=eventTime(d);
