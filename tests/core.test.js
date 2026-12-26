@@ -38,4 +38,20 @@ ok(C.adsConfigured({publisherId:"ca-pub-1234567890123456"}),"real-shaped publish
 ok(!html.includes("abuse@example.com"),"no placeholder abuse email in page");
 const guestSection=html.split('id="guestView"')[1].split("</div>")[0];
 ok(!/adBanner|adsbygoogle/.test(guestSection),"no ads in guest view markup");
+
+// optional extras: story/hosts/gallery/program/dress, signed
+let ex=C.normalize({...base,hosts:"عائلة أحمد وعائلة سارة",story:"اتقابلنا في الجامعة",storyYear:"2020",
+ dress:"ملابس سهرة",gallery:["https://example.com/a.jpg","https://example.com/b.jpg"],
+ program:[{t:"19:00",label:"استقبال الضيوف"},{t:"20:00",label:"الزفة"}]});ex.sig=C.sign(ex);
+ok(C.verifyPayload(ex).ok&&C.hasExtras(ex),"extras invitation verifies");
+ok(C.verifyPayload({...ex,story:"قصة تانية"}).reason==="tampered","story tampering detected");
+ok(C.verifyPayload({...ex,gallery:["https://evil.example.com/x.jpg"]}).reason==="tampered","gallery tampering detected");
+ok(C.verifyPayload({...ex,program:[{t:"19:00",label:"حاجة تانية"}]}).reason==="tampered","program tampering detected");
+ok(C.validate(C.normalize({...base,gallery:["javascript:alert(1)"]})).length>0,"dangerous gallery URL blocked");
+ok(C.validate(C.normalize({...base,storyYear:"2999"})).length>0,"future story year blocked");
+ok(C.validate(C.normalize({...base,hosts:"كلمنا 01012345678"})).length>0,"phone in hosts blocked");
+ok(C.normalize({...base,gallery:Array(9).fill("https://example.com/a.jpg")}).gallery.length===6,"gallery capped at 6");
+let exEnc=C.encodeData(ex),exDec=C.decodeData(exEnc);
+ok(exDec.storyYear==="2020"&&exDec.program[1].label==="الزفة","extras encode/decode roundtrip");
+ok(!C.hasExtras(C.normalize(base)),"no extras by default (old links unaffected)");
 console.log(`\n${n}/${n} tests passed`);
