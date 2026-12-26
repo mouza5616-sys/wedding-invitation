@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>دعوة فرح | رابط دعوة زفاف أنيق وآمن</title>
-<meta name="description" content="اصنع رابط دعوة زفاف عربي أنيق: 5 تصميمات، عد تنازلي، خريطة، تأكيد حضور واتساب، إضافة للتقويم، وبصمة سلامة تكشف أي تعديل في الرابط.">
+<meta name="description" content="اصنع رابط دعوة زفاف عربي أنيق: 6 تصميمات، عد تنازلي، خريطة، تأكيد حضور واتساب، إضافة للتقويم، وبصمة سلامة تكشف أي تعديل في الرابط.">
 <meta name="theme-color" content="#0c2340">
 <meta property="og:type" content="website">
 <meta property="og:title" content="دعوة فرح — رابط دعوة زفاف أنيق">
@@ -84,6 +84,8 @@ textarea{min-height:76px;resize:vertical}
 .t-gold{background:linear-gradient(150deg,#0c2340,#1d4e79)}.t-rose{background:linear-gradient(150deg,#b84a63,#e79cae)}
 .t-emerald{background:linear-gradient(150deg,#06382b,#12805c)}.t-lavender{background:linear-gradient(150deg,#3d2c63,#7c63b8)}
 .t-sand{background:linear-gradient(150deg,#8a6d3b,#d9bd8a);color:#3d2f14!important}
+.t-burgundy{background:linear-gradient(150deg,#4a0e18,#8e2438)}
+.themes{grid-template-columns:repeat(auto-fit,minmax(76px,1fr))}
 /* Invitation */
 .invite-wrap{position:sticky;top:86px}
 @media(max-width:900px){.invite-wrap{position:static}}
@@ -97,6 +99,24 @@ textarea{min-height:76px;resize:vertical}
 .theme-emerald{background:linear-gradient(165deg,#052e22,#0b5a44);color:#e8f5ec}
 .theme-lavender{background:linear-gradient(165deg,#2c1e4d,#5b4396);color:#efe9ff}
 .theme-sand{background:linear-gradient(165deg,#fbf3df,#efdcb4);color:#5a4517}
+.theme-burgundy{background:linear-gradient(165deg,#380a12,#701c2c);color:#f7e3c8}
+.theme-burgundy .count div{background:rgba(255,255,255,.14)}
+.invite .verse{font-family:Amiri,serif;font-size:1.15rem;max-width:500px;margin:6px auto}
+.cal{max-width:340px;margin:10px auto 0}
+.cal h3{font-family:Amiri,serif;margin:.2em 0}
+.cal table{width:100%;border-collapse:collapse;direction:rtl}
+.cal th,.cal td{padding:5px 0;font-size:.85rem;text-align:center}
+.cal td.day{position:relative;font-weight:900}
+.cal td.day span{background:rgba(255,255,255,.22);border:1.5px solid currentColor;border-radius:50%;display:inline-flex;width:34px;height:34px;align-items:center;justify-content:center}
+.guide{text-align:start;max-width:420px;margin:8px auto 0;padding:0;list-style:none}
+.guide li{padding:5px 0;border-bottom:1px dashed currentColor}
+.cover{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px;cursor:pointer}
+.cover .names{font-family:Amiri,serif;font-size:clamp(2.2rem,8vw,3.2rem);font-weight:700}
+.cover .open-hint{border:1.5px solid currentColor;border-radius:999px;padding:10px 28px;font-weight:900;animation:pulse 1.8s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+.petal{position:fixed;top:-24px;z-index:55;pointer-events:none;animation:fall linear forwards;opacity:.85}
+@keyframes fall{to{transform:translateY(110vh) rotate(320deg)}}
+@media(prefers-reduced-motion:reduce){.cover .open-hint{animation:none}.petal{display:none}}
 .invite .bism{font-family:Amiri,serif;font-size:1.2rem}
 .invite .guest{font-weight:800}
 .invite .names{font-family:Amiri,serif;font-size:clamp(2.1rem,7vw,3rem);font-weight:700;line-height:1.35}
@@ -178,7 +198,7 @@ body.guest{padding-bottom:0}
 <section class="hero">
 <h1>دعوة زفافك… في رابط واحد أنيق</h1>
 <p>املأ البيانات، اختر التصميم، وابعت الرابط واتساب. عد تنازلي وخريطة وتأكيد حضور، مع بصمة سلامة تكشف أي تعديل في بيانات الدعوة.</p>
-<div class="badges"><span>✓ من غير حساب</span><span>✓ 5 تصميمات</span><span>✓ بصمة ضد التعديل</span><span>✓ يعمل على الموبايل</span></div>
+<div class="badges"><span>✓ من غير حساب</span><span>✓ 6 تصميمات</span><span>✓ بصمة ضد التعديل</span><span>✓ يعمل على الموبايل</span></div>
 </section>
 
 <main class="wrap" id="main">
@@ -221,6 +241,22 @@ body.guest{padding-bottom:0}
 <textarea id="galleryUrls" maxlength="3000" placeholder="https://..." dir="ltr"></textarea>
 <label for="galleryFiles">أو ارفع صور للمعرض (حتى 4، بتتصغر جدًا عشان الرابط)</label>
 <input id="galleryFiles" type="file" accept="image/*" multiple>
+<div class="row">
+<div><label for="doors">فتح الأبواب (اختياري)</label><input id="doors" type="time"></div>
+<div><label for="endTime">نهاية الحفل (اختياري)</label><input id="endTime" type="time"></div>
+</div>
+<div class="row">
+<div><label for="kids">الأطفال</label><select id="kids"><option value="">من غير تحديد</option><option value="welcome">الأطفال مرحب بيهم</option><option value="adults">الحفل للكبار فقط</option></select></div>
+<div><label for="parking">الركنة / المواصلات</label><input id="parking" maxlength="80" placeholder="مثال: جراج القاعة مجاني"></div>
+</div>
+<label for="verse">آية قرآنية (اختيارية، من قائمة ثابتة)</label>
+<select id="verse"><option value="">من غير آية</option><option value="rum21">الروم 21 — مودة ورحمة</option><option value="furqan74">الفرقان 74 — قرة أعين</option><option value="araf189">الأعراف 189 — ليسكن إليها</option></select>
+<label for="music">الموسيقى الخلفية</label>
+<select id="music"><option value="">من غير موسيقى (الافتراضي)</option><option value="tone">نغمة هادية مولّدة داخل المتصفح (من غير ملفات)</option></select>
+<p class="hint">الموسيقى اختيار صريح بس، والضيف يقدر يوقفها في أي وقت. لو اخترت آية، هننبه الضيف يوقف الموسيقى قبل قراءتها.</p>
+<label class="check"><input type="checkbox" id="cover"><span>غلاف «اضغط للفتح» قبل ظهور الدعوة</span></label>
+<label class="check"><input type="checkbox" id="showCal"><span>تقويم شهري بصري بيوم الفرح مميز بقلب</span></label>
+<label class="check"><input type="checkbox" id="petals"><span>بتلات ورد متساقطة عند فتح الدعوة</span></label>
 <p class="hint">كل الإضافات اختيارية، وتظهر للضيف بس لو اتملت. الصور المرفوعة بتكبر الرابط، ولو كبر زيادة هننبهك تستخدم روابط.</p>
 </details>
 <label id="themeLabel">التصميم</label>
@@ -230,6 +266,7 @@ body.guest{padding-bottom:0}
 <button type="button" class="t-emerald" data-theme="emerald" aria-pressed="false">زمردي</button>
 <button type="button" class="t-lavender" data-theme="lavender" aria-pressed="false">لافندر</button>
 <button type="button" class="t-sand" data-theme="sand" aria-pressed="false">رملي</button>
+<button type="button" class="t-burgundy" data-theme="burgundy" aria-pressed="false">عنابي</button>
 </div>
 <div class="row">
 <div><label for="photo">رابط صورة العروسين</label><input id="photo" maxlength="500" placeholder="https://..." dir="ltr"></div>
@@ -271,7 +308,7 @@ body.guest{padding-bottom:0}
 
 
 <section aria-label="الخطط والأسعار"><h2>الخطط</h2><div class="pricing">
-<article class="plan hot"><h3>المجانية</h3><div class="price">0 جنيه</div><ul><li>رابط دعوة كامل بـ5 تصميمات</li><li>عد تنازلي وخريطة وتأكيد حضور</li><li>بصمة سلامة ضد تعديل الرابط</li><li>إعلان قصير قبل إنشاء الرابط لدعم الخدمة</li></ul></article>
+<article class="plan hot"><h3>المجانية</h3><div class="price">0 جنيه</div><ul><li>رابط دعوة كامل بـ6 تصميمات</li><li>عد تنازلي وخريطة وتأكيد حضور</li><li>بصمة سلامة ضد تعديل الرابط</li><li>إعلان قصير قبل إنشاء الرابط لدعم الخدمة</li></ul></article>
 <article class="plan"><h3>بريميوم (قريبًا)</h3><div class="price">قريبًا</div><ul><li>من غير إعلانات</li><li>تصميمات وصور أكثر وQR</li><li>رابط قصير قابل للإلغاء</li><li>إحصائيات تأكيد الحضور</li></ul><p class="hint">لسه مش متاحة للشراء، دي خطة مستقبلية.</p></article>
 </div></section>
 <section class="faq" id="faq" aria-label="الأسئلة الشائعة">
@@ -336,7 +373,11 @@ function analyticsConfigured(c){c=c||ANALYTICS_CONFIG;return /^G-[A-Z0-9]{6,}$/.
 
 /* ===== Core (pure, testable) ===== */
 const SALT="wedding-invitation-v2::moaz::2026";
-const THEMES=["gold","rose","emerald","lavender","sand"];
+const THEMES=["gold","rose","emerald","lavender","sand","burgundy"];
+const VERSES={
+ rum21:{ref:"سورة الروم — الآية 21",text:"وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ۚ إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِّقَوْمٍ يَتَفَكَّرُونَ"},
+ furqan74:{ref:"سورة الفرقان — الآية 74",text:"رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا"},
+ araf189:{ref:"سورة الأعراف — الآية 189",text:"هُوَ الَّذِي خَلَقَكُم مِّن نَّفْسٍ وَاحِدَةٍ وَجَعَلَ مِنْهَا زَوْجَهَا لِيَسْكُنَ إِلَيْهَا"}};
 const OCCASIONS={wedding:"حفل زفاف",engagement:"حفل خطوبة",katb:"كتب كتاب",henna:"ليلة حنة"};
 const BLOCKED=["spam","scam","winner","prize","free money","bank account","verify your account","admin","official account","نصب","احتيال","جائزة مالية","حوّل فلوس","حساب بنكي","كلمة السر","otp","رمز التحقق"];
 function clean(s,max){return String(s==null?"":s).replace(/[\u0000-\u001f\u007f]/g," ").replace(/\s+/g," ").trim().slice(0,max||500);}
@@ -354,9 +395,13 @@ function extrasOf(d){return {hosts:d.hosts||"",story:d.story||"",storyYear:d.sto
 function hasExtras(d){const x=extrasOf(d);return !!(x.hosts||x.story||x.storyYear||x.dress||x.gallery.length||x.program.length);}
 function canonical(d){const base=[d.v,d.groom,d.bride,d.date,d.time,d.venue,d.address,d.maps,d.message,d.theme,d.photo,d.rsvp,d.exp,d.iat];
   /* appended only when set, so links created before these updates still verify */
-  if((d.occ&&d.occ!=="wedding")||d.guest||hasExtras(d))base.push(d.occ||"wedding",d.guest||"");
+  if((d.occ&&d.occ!=="wedding")||d.guest||hasExtras(d)||hasExtras2(d))base.push(d.occ||"wedding",d.guest||"");
   if(hasExtras(d))base.push(extrasOf(d));
+  if(hasExtras2(d))base.push(extras2Of(d));
   return JSON.stringify(base);}
+function extras2Of(d){return {cover:!!d.cover,showCal:!!d.showCal,petals:!!d.petals,verse:d.verse||"",
+  music:d.music||"",doors:d.doors||"",endTime:d.endTime||"",kids:d.kids||"",parking:d.parking||""};}
+function hasExtras2(d){const x=extras2Of(d);return !!(x.cover||x.showCal||x.petals||x.verse||x.music||x.doors||x.endTime||x.kids||x.parking);}
 function sign(d){return cyrb(SALT+"|"+canonical(d),7)+cyrb(canonical(d)+"|"+SALT,13);}
 function encodeData(d){const j=JSON.stringify(d);return btoa(unescape(encodeURIComponent(j))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");}
 function decodeData(s){if(!/^[A-Za-z0-9_-]+$/.test(s)||s.length>200000)throw new Error("bad");s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";return JSON.parse(decodeURIComponent(escape(atob(s))));}
@@ -373,7 +418,12 @@ function normalize(raw){
   gallery:(Array.isArray(raw.gallery)?raw.gallery:[]).slice(0,6).map(u=>String(u||"").trim().slice(0,60000)),
   program:(Array.isArray(raw.program)?raw.program:[]).slice(0,8).map(it=>({
     t:/^\d{2}:\d{2}$/.test(clean(it&&it.t,5))?clean(it.t,5):"",label:clean(it&&it.label,60)}))
-    .filter(it=>it.label)};
+    .filter(it=>it.label),
+  cover:!!raw.cover,showCal:!!raw.showCal,petals:!!raw.petals,
+  verse:VERSES[raw.verse]?raw.verse:"",music:raw.music==="tone"?"tone":"",
+  doors:/^\d{2}:\d{2}$/.test(clean(raw.doors,5))?clean(raw.doors,5):"",
+  endTime:/^\d{2}:\d{2}$/.test(clean(raw.endTime,5))?clean(raw.endTime,5):"",
+  kids:["welcome","adults"].includes(raw.kids)?raw.kids:"",parking:clean(raw.parking,80)};
 }
 function eventTime(d){const t=new Date(d.date+"T"+(d.time||"20:00")+":00");return isNaN(t)?null:t;}
 function validate(d,now){
@@ -402,6 +452,7 @@ function validate(d,now){
   if(d.gallery.some(u=>!safePhoto(u)))e.push("صور المعرض لازم تكون روابط https أو صور مرفوعة صغيرة.");
   if(d.gallery.reduce((a,u)=>a+u.length,0)>150000)e.push("صور المعرض كبيرة زيادة على الرابط، استخدم روابط صور.");
   if(d.program.some(it=>hasBlocked(it.label)||hasLinkOrPhone(it.label)))e.push("برنامج اليوم فيه محتوى غير مسموح أو روابط/أرقام.");
+  if(d.parking&&(hasBlocked(d.parking)||hasLinkOrPhone(d.parking)))e.push("ملحوظة الركنة فيها محتوى غير مسموح أو روابط/أرقام.");
   return e;
 }
 function verifyPayload(raw,now){
@@ -413,7 +464,7 @@ function verifyPayload(raw,now){
   if(errs.length)return {ok:false,reason:"invalid",data:d,errors:errs};
   return {ok:true,data:d};
 }
-if(typeof module!=="undefined"&&module.exports){module.exports={ADS_CONFIG,ANALYTICS_CONFIG,HOUSE_ADS,OCCASIONS,adsConfigured,analyticsConfigured,clean,esc,isHttpsUrl,isMapsUrl,safePhoto,waNumber,validPhone,sign,encodeData,decodeData,normalize,validate,verifyPayload,eventTime,extrasOf,hasExtras};}
+if(typeof module!=="undefined"&&module.exports){module.exports={ADS_CONFIG,ANALYTICS_CONFIG,HOUSE_ADS,OCCASIONS,adsConfigured,analyticsConfigured,clean,esc,isHttpsUrl,isMapsUrl,safePhoto,waNumber,validPhone,sign,encodeData,decodeData,normalize,validate,verifyPayload,eventTime,extrasOf,hasExtras,extras2Of,hasExtras2,VERSES,THEMES};}
 </script>
 <script>
 "use strict";
@@ -426,6 +477,9 @@ function readForm(){
   const raw={theme,occ:$("occasion").value,guest:$("guestName").value,
     hosts:$("hosts").value,story:$("story").value,storyYear:$("storyYear").value,dress:$("dress").value,
     gallery:$("galleryUrls").value.split(/\n+/).map(u=>u.trim()).filter(Boolean).concat(galleryData),
+    cover:$("cover").checked,showCal:$("showCal").checked,petals:$("petals").checked,
+    verse:$("verse").value,music:$("music").value,doors:$("doors").value,endTime:$("endTime").value,
+    kids:$("kids").value,parking:$("parking").value,
     program:$("program").value.split(/\n+/).map(l=>l.trim()).filter(Boolean).map(l=>{
       const m=l.match(/^(\d{1,2}:\d{2})\s+(.+)$/);
       return m?{t:m[1].padStart(5,"0"),label:m[2]}:{t:"",label:l};})};
@@ -460,6 +514,17 @@ function inviteHTML(d,guest,guestName){
     +gal.map(u=>'<img src="'+esc(u)+'" alt="صورة من ذكريات العروسين" loading="lazy" referrerpolicy="no-referrer">').join("")+'</div></section>';
   if(d.program&&d.program.length)h+='<section class="section"><h3>برنامج اليوم 🗓️</h3><ul class="program">'
     +d.program.map(it=>'<li>'+(it.t?'<time>'+esc(it.t)+'</time>':"")+'<span>'+esc(it.label)+'</span></li>').join("")+'</ul></section>';
+  if(d.verse&&VERSES[d.verse])h+='<div class="verse">﴿'+esc(VERSES[d.verse].text)+'﴾<div class="hint" style="color:inherit;opacity:.8">'+esc(VERSES[d.verse].ref)+'</div>'
+    +(d.music?'<div class="hint" style="color:inherit">🔇 أوقف الموسيقى قبل قراءة الآية</div>':"")+'</div>';
+  if(d.showCal&&dt)h+=calendarHTML(dt);
+  const guide=[];
+  if(d.doors)guide.push("🚪 فتح الأبواب: "+d.doors);
+  if(d.endTime)guide.push("🌙 نهاية الحفل: "+d.endTime);
+  if(d.kids==="welcome")guide.push("👶 الأطفال مرحب بيهم");
+  if(d.kids==="adults")guide.push("🤍 الحفل للكبار فقط، شكرًا لتفهمكم");
+  if(d.parking)guide.push("🚗 "+d.parking);
+  if(guide.length)h+='<section class="section"><h3>إرشادات الحضور</h3><ul class="guide">'
+    +guide.map(g=>"<li>"+esc(g)+"</li>").join("")+"</ul></section>";
   if(guest){
     h+='<div><span class="seal">🛡️ رابط سليم — البيانات غير معدّلة</span></div>';
     h+='<div class="guest-actions">';
@@ -479,6 +544,41 @@ function inviteHTML(d,guest,guestName){
     h+='</div><p class="hint" id="rsvpState" aria-live="polite"></p>';
   }
   return h;
+}
+function calendarHTML(dt){
+  const y=dt.getFullYear(),m=dt.getMonth(),first=new Date(y,m,1),days=new Date(y,m+1,0).getDate();
+  const monthName=new Intl.DateTimeFormat("ar-EG",{month:"long",year:"numeric"}).format(dt);
+  const cells=[],start=(first.getDay()+1)%7; /* week starts Saturday */
+  for(let i=0;i<start;i++)cells.push("<td></td>");
+  for(let d=1;d<=days;d++)cells.push(d===dt.getDate()?'<td class="day"><span>'+d+' ❤️</span></td>':"<td>"+d+"</td>");
+  let rows="";for(let i=0;i<cells.length;i+=7)rows+="<tr>"+cells.slice(i,i+7).join("")+"</tr>";
+  return '<section class="section cal"><h3>احفظوا التاريخ 💌</h3><div>'+esc(monthName)+'</div><table><tr>'
+    +["السبت","الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة"].map(x=>"<th>"+x.slice(0,3)+"</th>").join("")
+    +"</tr>"+rows+"</table></section>";
+}
+let audioCtx=null,musicTimer=null,musicOn=false;
+function toggleMusic(btn){
+  if(musicOn){clearInterval(musicTimer);musicTimer=null;musicOn=false;if(btn)btn.textContent="🎵 شغّل الموسيقى";return;}
+  try{
+    audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==="suspended")audioCtx.resume();
+    const notes=[523.25,587.33,659.25,783.99,659.25,587.33];let i=0;
+    const play=()=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+      o.type="sine";o.frequency.value=notes[i++%notes.length];
+      g.gain.setValueAtTime(0.0001,audioCtx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.06,audioCtx.currentTime+0.15);
+      g.gain.exponentialRampToValueAtTime(0.0001,audioCtx.currentTime+1.6);
+      o.connect(g).connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+1.7);};
+    play();musicTimer=setInterval(play,1700);musicOn=true;
+    if(btn)btn.textContent="🔇 أوقف الموسيقى";
+  }catch(e){}
+}
+function dropPetals(){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  for(let i=0;i<26;i++){const p=document.createElement("div");p.className="petal";p.textContent="🌸";
+    p.style.insetInlineStart=(Math.random()*96)+"vw";p.style.fontSize=(14+Math.random()*16)+"px";
+    p.style.animationDuration=(4+Math.random()*4)+"s";p.style.animationDelay=(Math.random()*1.5)+"s";
+    document.body.appendChild(p);setTimeout(()=>p.remove(),9500);}
 }
 function startCountdown(root){
   clearInterval(countdownTimer);
@@ -527,6 +627,22 @@ function initGuest(raw){
   g.innerHTML=inviteHTML(d,true,guestName);
   document.title="دعوة فرح "+d.groom+" و"+d.bride;
   startCountdown(g);
+  let musicBtn=null;
+  if(d.music){musicBtn=document.createElement("button");musicBtn.className="btn btn-ghost no-print";
+    musicBtn.textContent="🎵 شغّل الموسيقى";musicBtn.style.marginTop="14px";
+    musicBtn.addEventListener("click",()=>toggleMusic(musicBtn));
+    g.after(musicBtn);}
+  const celebrate=()=>{if(d.petals)dropPetals();if(d.music&&musicBtn&&!musicOn)toggleMusic(musicBtn);};
+  if(d.cover){
+    const cov=document.createElement("div");cov.className="cover theme-"+d.theme;
+    cov.setAttribute("role","button");cov.setAttribute("tabindex","0");cov.setAttribute("aria-label","افتح الدعوة");
+    cov.innerHTML='<div>💌 دعوة '+(OCCASIONS[d.occ]||OCCASIONS.wedding)+'</div><div class="names">'
+      +esc(d.groom)+" و"+esc(d.bride)+'</div><div class="open-hint">اضغط للفتح ✨</div>';
+    const open=()=>{cov.remove();celebrate();};
+    cov.addEventListener("click",open);
+    cov.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open();}});
+    document.body.appendChild(cov);
+  }else if(d.petals)dropPetals();
   const ics=$("icsBtn");
   if(ics)ics.addEventListener("click",()=>{
     const a=document.createElement("a");
@@ -644,10 +760,10 @@ function showRewardedThen(cb){
   }
 }
 const DEMO={groom:"أحمد",bride:"سارة",venue:"قاعة اللؤلؤة",address:"شارع التسعين، التجمع الخامس، القاهرة"};
-function saveDraft(){try{const o={theme};FIELDS.concat(["guestName","occasion","expiry","hosts","story","storyYear","dress","program","galleryUrls"]).forEach(f=>o[f]=$(f).value);
+function saveDraft(){try{const o={theme};FIELDS.concat(["guestName","occasion","expiry","hosts","story","storyYear","dress","program","galleryUrls","doors","endTime","kids","parking","verse","music"]).forEach(f=>o[f]=$(f).value);
   localStorage.setItem("wi-draft",JSON.stringify(o));}catch(e){}}
 function loadDraft(){try{const o=JSON.parse(localStorage.getItem("wi-draft")||"null");if(!o)return false;
-  FIELDS.concat(["guestName","occasion","expiry","hosts","story","storyYear","dress","program","galleryUrls"]).forEach(f=>{if(o[f]!=null)$(f).value=o[f];});
+  FIELDS.concat(["guestName","occasion","expiry","hosts","story","storyYear","dress","program","galleryUrls","doors","endTime","kids","parking","verse","music"]).forEach(f=>{if(o[f]!=null)$(f).value=o[f];});
   if(THEMES.includes(o.theme)){theme=o.theme;document.querySelectorAll(".themes button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.theme===theme?"true":"false"));}
   return true;}catch(e){return false;}}
 function localDateStr(t){const d=new Date(t);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
@@ -655,10 +771,12 @@ function initBuilder(){
   $("date").value=localDateStr(Date.now()+30*864e5);
   $("date").min=localDateStr(Date.now());
   if(loadDraft()){$("demoBadge").textContent="مسودتك المحفوظة على جهازك";$("draftHint").textContent="رجعنا آخر بيانات كتبتها على الجهاز ده.";}
-  FIELDS.concat(["guestName","hosts","story","storyYear","dress","program","galleryUrls"]).forEach(f=>$(f).addEventListener("input",()=>{if(f==="photo")photoData="";
+  FIELDS.concat(["guestName","hosts","story","storyYear","dress","program","galleryUrls","doors","endTime","kids","parking","verse","music"]).forEach(f=>$(f).addEventListener("input",()=>{if(f==="photo")photoData="";
     if(DEMO[f]&&$(f).value!==DEMO[f])$("demoBadge").style.display="none";
     $(f).removeAttribute("aria-invalid");saveDraft();renderPreview();}));
   $("occasion").addEventListener("change",()=>{saveDraft();renderPreview();});
+  ["kids","verse","music"].forEach(f=>$(f).addEventListener("change",()=>{saveDraft();renderPreview();}));
+  ["cover","showCal","petals"].forEach(f=>$(f).addEventListener("change",renderPreview));
   $("expiry").addEventListener("change",()=>{saveDraft();renderPreview();});
   document.querySelectorAll(".themes button").forEach(b=>b.addEventListener("click",()=>{
     theme=b.dataset.theme;
@@ -703,7 +821,7 @@ function initBuilder(){
   });
   renderPreview();
   $("clearBtn").addEventListener("click",()=>{try{localStorage.removeItem("wi-draft");}catch(e){}
-    FIELDS.concat(["guestName","hosts","story","storyYear","dress","program","galleryUrls"]).forEach(f=>{if(f!=="time")$(f).value="";});photoData="";galleryData=[];$("galleryFiles").value="";
+    FIELDS.concat(["guestName","hosts","story","storyYear","dress","program","galleryUrls","doors","endTime","kids","parking","verse","music"]).forEach(f=>{if(f!=="time")$(f).value="";});photoData="";galleryData=[];$("galleryFiles").value="";["cover","showCal","petals"].forEach(f=>$(f).checked=false);
     $("date").value=localDateStr(Date.now()+30*864e5);$("demoBadge").style.display="none";renderPreview();$("groom").focus();});
   $("printBtn").addEventListener("click",()=>window.print());
   $("form").addEventListener("submit",ev=>{

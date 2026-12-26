@@ -54,4 +54,18 @@ ok(C.normalize({...base,gallery:Array(9).fill("https://example.com/a.jpg")}).gal
 let exEnc=C.encodeData(ex),exDec=C.decodeData(exEnc);
 ok(exDec.storyYear==="2020"&&exDec.program[1].label==="الزفة","extras encode/decode roundtrip");
 ok(!C.hasExtras(C.normalize(base)),"no extras by default (old links unaffected)");
+
+// competitor-inspired extras2: cover/burgundy/calendar/guidelines/verse/music
+let e2=C.normalize({...base,theme:"burgundy",cover:true,showCal:true,petals:true,verse:"rum21",
+ music:"tone",doors:"18:30",endTime:"23:00",kids:"adults",parking:"جراج القاعة مجاني"});e2.sig=C.sign(e2);
+ok(C.verifyPayload(e2).ok&&C.hasExtras2(e2),"extras2 invitation verifies (burgundy/cover/verse)");
+ok(C.verifyPayload({...e2,verse:"furqan74"}).reason==="tampered","verse tampering detected");
+ok(C.verifyPayload({...e2,doors:"17:00"}).reason==="tampered","doors time tampering detected");
+ok(C.normalize({...base,verse:"free text verse"}).verse==="","free-text verse rejected, fixed list only");
+ok(C.VERSES.rum21.text.includes("مَّوَدَّةً وَرَحْمَةً"),"rum21 text present from fixed list");
+ok(C.normalize(base).music===""&&C.normalize({...base,music:"http://x.mp3"}).music==="","music off by default, external files rejected");
+ok(C.normalize({...base,kids:"whatever"}).kids==="","kids value whitelist");
+ok(C.validate(C.normalize({...base,parking:"اتصل 01012345678"})).length>0,"phone in parking blocked");
+// old extras link (pre-extras2) still verifies
+ok(C.verifyPayload(ex).ok,"pre-extras2 extras link still verifies");
 console.log(`\n${n}/${n} tests passed`);

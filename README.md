@@ -3,11 +3,12 @@
 Arabic RTL wedding invitation maker, professional PWA. Live: https://mouza5616-sys.github.io/wedding-invitation/
 
 ## Features
-- Landing + builder + guest view, 5 themes, live preview, countdown, maps, add-to-calendar (.ics), WhatsApp RSVP (attend/decline), Telegram share, copy link, print/PDF
+- Landing + builder + guest view, 6 themes (incl. burgundy), live preview, countdown, maps, add-to-calendar (.ics), WhatsApp RSVP (attend/decline), Telegram share, copy link, print/PDF
 - Occasions: wedding / engagement / katb ketab / henna; guest personalization signed into the payload (legacy `?to=Name` links still work), link expiry (1 week / 1 month / 3 months after the event)
 - Draft autosave on-device, native share sheet, Google Calendar + .ics with day-before reminder, guest-count in WhatsApp RSVP, custom 404 page
 - Photo by https URL or upload (compressed in-browser, embedded in link with length guard)
 - Optional extras (shown to guests only when filled, all signed into the seal): hosts/parents names, "our story" text + start year, photo gallery (up to 6 https URLs or up to 4 heavily compressed uploads), day program timeline, dress-code note
+- Optional extras2 (signed): tap-to-open cover, visual month calendar with heart on the day, attendance guidelines (doors/end times, kids welcome/adults-only, parking), Qur'an verse from a fixed verified list only (no free text; guests are told to pause music before reading), falling petals, and explicit-opt-in background music generated in-browser with WebAudio (no audio files, off by default, guest can stop anytime)
 - Installable PWA: `manifest.webmanifest`, `sw.js`, `icon.svg` (PNG icons `icon-*.png` + `og.png` kept locally for store submission; the GitHub connector cannot upload binaries, so the live site references SVG)
 
 ## Security & anti-fake (honest limits)
@@ -22,7 +23,7 @@ Arabic RTL wedding invitation maker, professional PWA. Live: https://mouza5616-s
 Invitation data + checksum are encoded in the URL hash. Nothing is stored on a server; anyone with the link can view it, so do not put private details in it.
 
 ## Tests
-Run `node tests/core.test.js` — 32/32 passing (tamper detection incl. guest name, expiry, XSS, dangerous/maps URLs, phone, spam, occasions, old-link compatibility, Arabic round-trip, no ads on guest view).
+Run `node tests/core.test.js` — 41/41 passing (tamper detection incl. guest name, expiry, XSS, dangerous/maps URLs, phone, spam, occasions, old-link compatibility, Arabic round-trip, no ads on guest view).
 
 ## Deploy / stores
 Static hosting as-is (GitHub Pages / Vercel / Netlify). Google Play via TWA/Bubblewrap and App Store via Capacitor: see `STORE.md` (developer accounts/fees are the owner's).
