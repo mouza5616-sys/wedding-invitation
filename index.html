@@ -25,7 +25,7 @@
 <meta name="robots" content="index,follow">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"دعوة فرح","applicationCategory":"LifestyleApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"هل رابط دعوة فرح يثبت هوية العروسين؟","acceptedAnswer":{"@type":"Answer","text":"لا، بصمة السلامة تكشف تعديل البيانات بعد إنشاء الرابط لكنها لا تتحقق من هوية من أنشأه."}},{"@type":"Question","name":"هل دعوة فرح مجانية؟","acceptedAnswer":{"@type":"Answer","text":"نعم، إنشاء رابط الدعوة مجاني ومن غير حساب، وصفحة الضيوف من غير إعلانات."}}]}</script>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://www.googletagmanager.com; frame-src https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://www.google.com; connect-src 'self' https://pagead2.googlesyndication.com https://www.google-analytics.com https://region1.google-analytics.com; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://www.googletagmanager.com; frame-src https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://www.google.com https://www.youtube-nocookie.com; connect-src 'self' https://pagead2.googlesyndication.com https://www.google-analytics.com https://region1.google-analytics.com; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'self'; object-src 'none'">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
 <link rel="manifest" href="manifest.webmanifest">
@@ -196,6 +196,15 @@ body.guest{padding-bottom:0}
 .qr-box{display:none;text-align:center;margin-top:14px}.qr-box canvas,.qr-box svg{max-width:240px;width:100%;height:auto;background:#fff;padding:10px;border-radius:14px;border:1px solid var(--line)}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:8px;margin:12px 0}.stats div{background:#fbf6e9;border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}.stats b{display:block;font-size:1.25rem}
 .wishes{margin-top:14px;text-align:right}.wishes textarea{width:100%}
+.embed{width:100%;aspect-ratio:16/9;border:0;border-radius:16px;margin-top:8px;background:#000}
+.map-embed{aspect-ratio:4/3}
+.invite .faq-item{text-align:start;background:rgba(255,255,255,.14);border:1px solid currentColor;border-radius:14px;padding:10px 14px;margin:8px 0}
+.invite .faq-item summary{font-weight:900}
+.invite.font-classic .names,.invite.font-classic h3{font-family:Georgia,serif}
+.invite.font-modern{font-family:system-ui,-apple-system,sans-serif}
+.invite.font-modern .names{font-family:system-ui,-apple-system,sans-serif;letter-spacing:.01em}
+.invite[dir="ltr"] .program,.invite[dir="ltr"] .guide{text-align:left}
+.accent-bar{height:5px;border-radius:99px;background:var(--accent,#c9a227);max-width:180px;margin:4px auto}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media print{header.top,.hero,#builderPanel,.features,.faq,footer,.guest-actions,.no-print,.jump-preview{display:none!important}body{background:#fff;padding-bottom:0}.invite{box-shadow:none;min-height:auto;break-inside:avoid}body:not(.guest) #guestView{display:none!important}}
 </style>
@@ -267,6 +276,27 @@ body.guest{padding-bottom:0}
 <label for="music">الموسيقى الخلفية</label>
 <select id="music"><option value="">من غير موسيقى (الافتراضي)</option><option value="tone">نغمة هادية مولّدة داخل المتصفح (من غير ملفات)</option></select>
 <p class="hint">الموسيقى اختيار صريح بس، والضيف يقدر يوقفها في أي وقت. لو اخترت آية، هننبه الضيف يوقف الموسيقى قبل قراءتها.</p>
+<label for="video">فيديو يوتيوب اختياري (رابط أو كود الفيديو)</label>
+<input id="video" maxlength="200" placeholder="https://www.youtube.com/watch?v=..." dir="ltr">
+<div class="row">
+<div><label for="giftText">قائمة الهدايا / الأمنيات</label><input id="giftText" maxlength="160" placeholder="مثال: وجودكم أجمل هدية، أو قائمتنا في المتجر الفلاني"></div>
+<div><label for="giftLink">رابط قائمة الهدايا (https)</label><input id="giftLink" maxlength="500" placeholder="https://..." dir="ltr"></div>
+</div>
+<label for="guestFaq">أسئلة شائعة للضيوف (سطر لكل سؤال: السؤال | الإجابة، حتى 5)</label>
+<textarea id="guestFaq" maxlength="1200" placeholder="أوصل إزاي؟ | أقرب محطة مترو هي…&#10;فيه ركنة؟ | أيوه، جراج القاعة"></textarea>
+<div class="row">
+<div><label for="contactName">شخص للتواصل يوم الفرح</label><input id="contactName" maxlength="40" placeholder="مثال: أخو العريس محمد"></div>
+<div><label for="contactPhone">رقم التواصل (واتساب)</label><input id="contactPhone" maxlength="20" placeholder="01xxxxxxxxx" dir="ltr" inputmode="tel"></div>
+</div>
+<div class="row">
+<div><label for="lang">لغة الدعوة للضيف</label><select id="lang"><option value="ar">العربية</option><option value="en">English</option></select></div>
+<div><label for="font">خط الدعوة</label><select id="font"><option value="">الخط الافتراضي</option><option value="classic">كلاسيكي</option><option value="modern">عصري بسيط</option></select></div>
+</div>
+<div class="row">
+<div><label for="accent">لون مميز مخصص (اختياري)</label><input id="accent" type="color" value="#c9a227"></div>
+<div><label class="check"><input type="checkbox" id="useAccent"><span>استخدم اللون المميز المخصص</span></label></div>
+</div>
+<label class="check"><input type="checkbox" id="embedMap"><span>خريطة مضمنة جوه الدعوة (Google Maps)</span></label>
 <label class="check"><input type="checkbox" id="cover"><span>غلاف «اضغط للفتح» قبل ظهور الدعوة</span></label>
 <label class="check"><input type="checkbox" id="showCal"><span>تقويم شهري بصري بيوم الفرح مميز بقلب</span></label>
 <label class="check"><input type="checkbox" id="petals"><span>بتلات ورد متساقطة عند فتح الدعوة</span></label>
@@ -362,6 +392,7 @@ body.guest{padding-bottom:0}
 <article class="feature"><div class="ic">🛡️</div><h3>بصمة سلامة</h3><p>كل رابط له بصمة حسابية؛ لو حد عدّل الاسم أو التاريخ أو المكان، الدعوة مش هتفتح وهيظهر تحذير واضح.</p></article>
 <article class="feature"><div class="ic">💬</div><h3>تأكيد حضور واتساب</h3><p>الضيف يدوس زرار واحد ويبعت تأكيده لرقمك، مع خريطة وإضافة للتقويم وعد تنازلي.</p></article>
 <article class="feature"><div class="ic">📋</div><h3>دعوات شخصية للضيوف</h3><p>قائمة ضيوف على جهازك: رابط شخصي لكل ضيف، تتبع تأكيد الحضور، بحث واستيراد وتصدير CSV، ونسخة احتياطية.</p></article>
+<article class="feature"><div class="ic">🎬</div><h3>فيديو وخريطة وهدايا</h3><p>فيديو يوتيوب، خريطة مضمنة، قائمة هدايا، أسئلة ضيوف، لغة عربي أو إنجليزي، ولون وخط مخصصين — كلها اختيارية.</p></article>
 <article class="feature"><div class="ic">📷</div><h3>QR وبطاقة صورة</h3><p>كود QR وبطاقة دعوة كصورة يتعملوا على جهازك على طول، من غير ما رابطك يتبعت لأي خدمة خارجية.</p></article>
 </section>
 
@@ -457,10 +488,24 @@ function canonical(d){const base=[d.v,d.groom,d.bride,d.date,d.time,d.venue,d.ad
   if((d.occ&&d.occ!=="wedding")||d.guest||hasExtras(d)||hasExtras2(d))base.push(d.occ||"wedding",d.guest||"");
   if(hasExtras(d))base.push(extrasOf(d));
   if(hasExtras2(d))base.push(extras2Of(d));
+  if(hasExtras3(d))base.push(extras3Of(d));
   return JSON.stringify(base);}
 function extras2Of(d){return {cover:!!d.cover,showCal:!!d.showCal,petals:!!d.petals,verse:d.verse||"",
   music:d.music||"",doors:d.doors||"",endTime:d.endTime||"",kids:d.kids||"",parking:d.parking||""};}
 function hasExtras2(d){const x=extras2Of(d);return !!(x.cover||x.showCal||x.petals||x.verse||x.music||x.doors||x.endTime||x.kids||x.parking);}
+function extras3Of(d){return {video:d.video||"",giftText:d.giftText||"",giftLink:d.giftLink||"",
+  faq:Array.isArray(d.faq)?d.faq:[],contactName:d.contactName||"",contactPhone:d.contactPhone||"",
+  lang:d.lang==="en"?"en":"ar",font:d.font||"",accent:d.accent||"",embedMap:!!d.embedMap};}
+function hasExtras3(d){const x=extras3Of(d);return !!(x.video||x.giftText||x.giftLink||x.faq.length||
+  x.contactName||x.contactPhone||x.lang==="en"||x.font||x.accent||x.embedMap);}
+function youtubeId(u){u=String(u||"").trim();
+  if(/^[A-Za-z0-9_-]{11}$/.test(u))return u;
+  try{const x=new URL(u);const h=x.hostname.toLowerCase();
+    if(h==="youtu.be")return /^[A-Za-z0-9_-]{11}$/.test(x.pathname.slice(1))?x.pathname.slice(1):"";
+    if(["www.youtube.com","youtube.com","m.youtube.com","www.youtube-nocookie.com"].includes(h)){
+      const v=x.searchParams.get("v")||x.pathname.split("/").filter(Boolean).pop()||"";
+      return /^[A-Za-z0-9_-]{11}$/.test(v)?v:"";}}catch(e){}
+  return "";}
 function sign(d){return cyrb(SALT+"|"+canonical(d),7)+cyrb(canonical(d)+"|"+SALT,13);}
 function encodeData(d){const j=JSON.stringify(d);return btoa(unescape(encodeURIComponent(j))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");}
 function decodeData(s){if(!/^[A-Za-z0-9_-]+$/.test(s)||s.length>200000)throw new Error("bad");s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";return JSON.parse(decodeURIComponent(escape(atob(s))));}
@@ -482,7 +527,13 @@ function normalize(raw){
   verse:VERSES[raw.verse]?raw.verse:"",music:raw.music==="tone"?"tone":"",
   doors:/^\d{2}:\d{2}$/.test(clean(raw.doors,5))?clean(raw.doors,5):"",
   endTime:/^\d{2}:\d{2}$/.test(clean(raw.endTime,5))?clean(raw.endTime,5):"",
-  kids:["welcome","adults"].includes(raw.kids)?raw.kids:"",parking:clean(raw.parking,80)};
+  kids:["welcome","adults"].includes(raw.kids)?raw.kids:"",parking:clean(raw.parking,80),
+  video:youtubeId(raw.video),giftText:clean(raw.giftText,160),giftLink:clean(raw.giftLink,500),
+  faq:(Array.isArray(raw.faq)?raw.faq:[]).slice(0,5).map(it=>({q:clean(it&&it.q,100),a:clean(it&&it.a,240)})).filter(it=>it.q&&it.a),
+  contactName:clean(raw.contactName,40),contactPhone:waNumber(raw.contactPhone),
+  lang:raw.lang==="en"?"en":"ar",font:["classic","modern"].includes(raw.font)?raw.font:"",
+  accent:/^#[0-9a-fA-F]{6}$/.test(clean(raw.accent,7))?clean(raw.accent,7).toLowerCase():"",
+  embedMap:!!raw.embedMap};
 }
 function eventTime(d){const t=new Date(d.date+"T"+(d.time||"20:00")+":00");return isNaN(t)?null:t;}
 function validate(d,now){
@@ -512,6 +563,11 @@ function validate(d,now){
   if(d.gallery.reduce((a,u)=>a+u.length,0)>150000)e.push("صور المعرض كبيرة زيادة على الرابط، استخدم روابط صور.");
   if(d.program.some(it=>hasBlocked(it.label)||hasLinkOrPhone(it.label)))e.push("برنامج اليوم فيه محتوى غير مسموح أو روابط/أرقام.");
   if(d.parking&&(hasBlocked(d.parking)||hasLinkOrPhone(d.parking)))e.push("ملحوظة الركنة فيها محتوى غير مسموح أو روابط/أرقام.");
+  if(d.giftLink&&!isHttpsUrl(d.giftLink))e.push("رابط قائمة الهدايا لازم يبدأ بـ https.");
+  if(d.giftText&&(hasBlocked(d.giftText)))e.push("نص الهدايا فيه محتوى غير مسموح.");
+  if(d.faq.some(it=>hasBlocked(it.q+" "+it.a)||hasLinkOrPhone(it.q+" "+it.a)))e.push("الأسئلة الشائعة فيها محتوى غير مسموح أو روابط/أرقام.");
+  if(d.contactName&&(hasBlocked(d.contactName)||hasLinkOrPhone(d.contactName)))e.push("اسم شخص التواصل فيه محتوى غير مسموح.");
+  if(d.contactPhone&&!validPhone(d.contactPhone))e.push("رقم التواصل غير صحيح.");
   return e;
 }
 function verifyPayload(raw,now){
@@ -633,7 +689,7 @@ function parseBackup(text){
   if(!o||o.app!=="dawatfarah"||o.v!==1)return null;
   return makeBackup(o);
 }
-if(typeof module!=="undefined"&&module.exports){module.exports={ADS_CONFIG,ANALYTICS_CONFIG,HOUSE_ADS,OCCASIONS,adsConfigured,analyticsConfigured,clean,esc,isHttpsUrl,isMapsUrl,safePhoto,waNumber,validPhone,sign,encodeData,decodeData,normalize,validate,verifyPayload,eventTime,extrasOf,hasExtras,extras2Of,hasExtras2,VERSES,THEMES,PRESETS,guestData,inviteText,reminderText,cleanGuest,guestsCsv,addSaved,RSVP_LABELS,guestStats,filterGuests,parseCsvRows,parseGuestsCsv,wishText,makeBackup,parseBackup};}
+if(typeof module!=="undefined"&&module.exports){module.exports={ADS_CONFIG,ANALYTICS_CONFIG,HOUSE_ADS,OCCASIONS,adsConfigured,analyticsConfigured,clean,esc,isHttpsUrl,isMapsUrl,safePhoto,waNumber,validPhone,sign,encodeData,decodeData,normalize,validate,verifyPayload,eventTime,extrasOf,hasExtras,extras2Of,hasExtras2,extras3Of,hasExtras3,youtubeId,VERSES,THEMES,PRESETS,guestData,inviteText,reminderText,cleanGuest,guestsCsv,addSaved,RSVP_LABELS,guestStats,filterGuests,parseCsvRows,parseGuestsCsv,wishText,makeBackup,parseBackup};}
 </script>
 <script>
 "use strict";
@@ -649,6 +705,12 @@ function readForm(){
     cover:$("cover").checked,showCal:$("showCal").checked,petals:$("petals").checked,
     verse:$("verse").value,music:$("music").value,doors:$("doors").value,endTime:$("endTime").value,
     kids:$("kids").value,parking:$("parking").value,
+    video:$("video").value,giftText:$("giftText").value,giftLink:$("giftLink").value,
+    faq:$("guestFaq").value.split(/\n+/).map(l=>l.trim()).filter(Boolean).map(l=>{const i=l.indexOf("|");
+      return i>0?{q:l.slice(0,i).trim(),a:l.slice(i+1).trim()}:{q:l,a:""};}),
+    contactName:$("contactName").value,contactPhone:$("contactPhone").value,
+    lang:$("lang").value,font:$("font").value,
+    accent:$("useAccent").checked?$("accent").value:"",embedMap:$("embedMap").checked,
     program:$("program").value.split(/\n+/).map(l=>l.trim()).filter(Boolean).map(l=>{
       const m=l.match(/^(\d{1,2}:\d{2})\s+(.+)$/);
       return m?{t:m[1].padStart(5,"0"),label:m[2]}:{t:"",label:l};})};
@@ -694,6 +756,21 @@ function inviteHTML(d,guest,guestName){
   if(d.parking)guide.push("🚗 "+d.parking);
   if(guide.length)h+='<section class="section"><h3>إرشادات الحضور</h3><ul class="guide">'
     +guide.map(g=>"<li>"+esc(g)+"</li>").join("")+"</ul></section>";
+  const en=d.lang==="en";
+  if(d.accent)h+='<div class="accent-bar" style="background:'+esc(d.accent)+'"></div>';
+  if(d.video)h+='<section class="section"><h3>'+(en?"Our video 🎬":"فيديو العروسين 🎬")+'</h3>'
+    +'<iframe class="embed" loading="lazy" title="YouTube video" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/'+esc(d.video)+'"></iframe></section>';
+  if(d.embedMap&&(d.venue||d.address))h+='<section class="section"><h3>'+(en?"Location map 📍":"خريطة المكان 📍")+'</h3>'
+    +'<iframe class="embed map-embed" loading="lazy" title="Google Map" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q='+encodeURIComponent((d.venue+" "+d.address).trim())+'&output=embed"></iframe></section>';
+  if(d.giftText||d.giftLink)h+='<section class="section"><h3>'+(en?"Gifts 🎁":"الهدايا 🎁")+'</h3>'
+    +(d.giftText?'<p class="msg">'+esc(d.giftText)+'</p>':"")
+    +(d.giftLink&&isHttpsUrl(d.giftLink)?'<div class="guest-actions"><a class="btn btn-ghost" target="_blank" rel="noopener noreferrer" href="'+esc(d.giftLink)+'">'+(en?"Open gift list":"افتح قائمة الهدايا")+'</a></div>':"")+'</section>';
+  if(d.faq&&d.faq.length)h+='<section class="section"><h3>'+(en?"Guest questions ❓":"أسئلة الضيوف ❓")+'</h3>'
+    +d.faq.map(it=>'<details class="faq-item"><summary>'+esc(it.q)+'</summary><p class="msg">'+esc(it.a)+'</p></details>').join("")+'</section>';
+  if(d.contactName||validPhone(d.contactPhone))h+='<section class="section"><h3>'+(en?"Need help? 📞":"محتاج مساعدة؟ 📞")+'</h3>'
+    +(d.contactName?'<p class="msg">'+esc(d.contactName)+'</p>':"")
+    +(validPhone(d.contactPhone)?'<div class="guest-actions"><a class="btn btn-ghost" href="tel:+'+esc(d.contactPhone)+'">'+(en?"Call":"اتصال")+'</a>'
+      +'<a class="btn btn-wa" target="_blank" rel="noopener noreferrer" href="https://wa.me/'+esc(d.contactPhone)+'">WhatsApp</a></div>':"")+'</section>';
   if(guest){
     h+='<div><span class="seal">🛡️ رابط سليم — البيانات غير معدّلة</span></div>';
     h+='<div class="guest-actions">';
@@ -764,7 +841,10 @@ function startCountdown(root){
     .forEach((v,i)=>cells[i].textContent=v);};
   tick();countdownTimer=setInterval(tick,1000);
 }
-function renderPreview(){const d=readForm(),p=$("preview");p.className="invite theme-"+theme;p.innerHTML=inviteHTML(d,false,"");startCountdown(p);}
+function applyInviteStyle(el,d){el.className="invite theme-"+d.theme+(d.font?" font-"+d.font:"");
+  el.setAttribute("dir",d.lang==="en"?"ltr":"rtl");
+  if(d.accent)el.style.setProperty("--accent",d.accent);else el.style.removeProperty("--accent");}
+function renderPreview(){const d=readForm(),p=$("preview");applyInviteStyle(p,d);p.innerHTML=inviteHTML(d,false,"");startCountdown(p);}
 function showErr(box,msgs){box.innerHTML=msgs.map(esc).join("<br>");box.classList.toggle("show",msgs.length>0);}
 function rateLimited(){
   try{
@@ -780,7 +860,7 @@ function icsContent(d){
   return ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//wedding-invitation//AR","BEGIN:VEVENT",
   "UID:"+d.sig+"@wedding-invitation","DTSTAMP:"+f(new Date()),"DTSTART:"+f(dt),"DTEND:"+f(new Date(dt.getTime()+3*36e5)),
   "SUMMARY:فرح "+cleanIcs(d.groom)+" و"+cleanIcs(d.bride),
-  "LOCATION:"+cleanIcs(d.venue+" "+d.address),"DESCRIPTION:"+cleanIcs(d.message),"BEGIN:VALARM","TRIGGER:-P1D","ACTION:DISPLAY","DESCRIPTION:فرح بكرة","END:VALARM",
+  "LOCATION:"+cleanIcs(d.venue+" "+d.address),"DESCRIPTION:"+cleanIcs(d.message),"BEGIN:VALARM","TRIGGER:-P1D","ACTION:DISPLAY","DESCRIPTION:فرح بكرة","END:VALARM","BEGIN:VALARM","TRIGGER:-P7D","ACTION:DISPLAY","DESCRIPTION:فرح كمان أسبوع","END:VALARM",
   "END:VEVENT","END:VCALENDAR"].join("\r\n");
 }
 function initGuest(raw){
@@ -797,7 +877,7 @@ function initGuest(raw){
     return;
   }
   const d=res.data;
-  g.className="invite theme-"+d.theme;
+  applyInviteStyle(g,d);
   g.innerHTML=inviteHTML(d,true,guestName);
   document.title="دعوة فرح "+d.groom+" و"+d.bride;
   startCountdown(g);
@@ -1018,11 +1098,11 @@ function showRewardedThen(cb){
   }
 }
 const DEMO={groom:"أحمد",bride:"سارة",venue:"قاعة اللؤلؤة",address:"شارع التسعين، التجمع الخامس، القاهرة"};
-function saveDraft(){try{const o={theme,cover:$("cover").checked,showCal:$("showCal").checked,petals:$("petals").checked};FIELDS.concat(["guestName","occasion","expiry","hosts","story","storyYear","dress","program","galleryUrls","doors","endTime","kids","parking","verse","music"]).forEach(f=>o[f]=$(f).value);
+function saveDraft(){try{const o={theme,cover:$("cover").checked,showCal:$("showCal").checked,petals:$("petals").checked,embedMap:$("embedMap").checked,useAccent:$("useAccent").checked};FIELDS.concat(["guestName","occasion","expiry","hosts","story","storyYear","dress","program","galleryUrls","doors","endTime","kids","parking","verse","music","video","giftText","giftLink","guestFaq","contactName","contactPhone","lang","font","accent"]).forEach(f=>o[f]=$(f).value);
   localStorage.setItem("wi-draft",JSON.stringify(o));}catch(e){}}
 function loadDraft(){try{const o=JSON.parse(localStorage.getItem("wi-draft")||"null");if(!o)return false;
-  FIELDS.concat(["guestName","occasion","expiry","hosts","story","storyYear","dress","program","galleryUrls","doors","endTime","kids","parking","verse","music"]).forEach(f=>{if(o[f]!=null)$(f).value=o[f];});
-  ["cover","showCal","petals"].forEach(f=>{if(typeof o[f]==="boolean")$(f).checked=o[f];});
+  FIELDS.concat(["guestName","occasion","expiry","hosts","story","storyYear","dress","program","galleryUrls","doors","endTime","kids","parking","verse","music","video","giftText","giftLink","guestFaq","contactName","contactPhone","lang","font","accent"]).forEach(f=>{if(o[f]!=null)$(f).value=o[f];});
+  ["cover","showCal","petals","embedMap","useAccent"].forEach(f=>{if(typeof o[f]==="boolean")$(f).checked=o[f];});
   if(THEMES.includes(o.theme)){theme=o.theme;document.querySelectorAll(".themes button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.theme===theme?"true":"false"));}
   return true;}catch(e){return false;}}
 function localDateStr(t){const d=new Date(t);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
@@ -1170,12 +1250,12 @@ function initBuilder(){
   $("date").value=localDateStr(Date.now()+30*864e5);
   $("date").min=localDateStr(Date.now());
   if(loadDraft()){$("demoBadge").textContent="مسودتك المحفوظة على جهازك";$("draftHint").textContent="رجعنا آخر بيانات كتبتها على الجهاز ده.";}
-  FIELDS.concat(["guestName","hosts","story","storyYear","dress","program","galleryUrls","doors","endTime","kids","parking","verse","music"]).forEach(f=>$(f).addEventListener("input",()=>{if(f==="photo")photoData="";
+  FIELDS.concat(["guestName","hosts","story","storyYear","dress","program","galleryUrls","doors","endTime","kids","parking","verse","music","video","giftText","giftLink","guestFaq","contactName","contactPhone","accent"]).forEach(f=>$(f).addEventListener("input",()=>{if(f==="photo")photoData="";
     if(DEMO[f]&&$(f).value!==DEMO[f])$("demoBadge").style.display="none";
     $(f).removeAttribute("aria-invalid");saveDraft();renderPreview();}));
   $("occasion").addEventListener("change",()=>{saveDraft();renderPreview();});
-  ["kids","verse","music"].forEach(f=>$(f).addEventListener("change",()=>{saveDraft();renderPreview();}));
-  ["cover","showCal","petals"].forEach(f=>$(f).addEventListener("change",()=>{saveDraft();renderPreview();}));
+  ["kids","verse","music","lang","font"].forEach(f=>$(f).addEventListener("change",()=>{saveDraft();renderPreview();}));
+  ["cover","showCal","petals","embedMap","useAccent"].forEach(f=>$(f).addEventListener("change",()=>{saveDraft();renderPreview();}));
   $("expiry").addEventListener("change",()=>{saveDraft();renderPreview();});
   document.querySelectorAll(".themes button").forEach(b=>b.addEventListener("click",()=>{
     theme=b.dataset.theme;
@@ -1220,7 +1300,7 @@ function initBuilder(){
   });
   renderPreview();
   $("clearBtn").addEventListener("click",()=>{try{localStorage.removeItem("wi-draft");}catch(e){}
-    FIELDS.concat(["guestName","hosts","story","storyYear","dress","program","galleryUrls","doors","endTime","kids","parking","verse","music"]).forEach(f=>{if(f!=="time")$(f).value="";});photoData="";galleryData=[];$("galleryFiles").value="";["cover","showCal","petals"].forEach(f=>$(f).checked=false);
+    FIELDS.concat(["guestName","hosts","story","storyYear","dress","program","galleryUrls","doors","endTime","kids","parking","verse","music","video","giftText","giftLink","guestFaq","contactName","contactPhone"]).forEach(f=>{if(f!=="time")$(f).value="";});$("lang").value="ar";$("font").value="";photoData="";galleryData=[];$("galleryFiles").value="";["cover","showCal","petals","embedMap","useAccent"].forEach(f=>$(f).checked=false);
     $("date").value=localDateStr(Date.now()+30*864e5);$("demoBadge").style.display="none";renderPreview();$("groom").focus();});
   $("printBtn").addEventListener("click",()=>window.print());
   $("form").addEventListener("submit",ev=>{

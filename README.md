@@ -13,6 +13,7 @@ Arabic RTL wedding invitation maker, professional PWA. Live: https://mouza5616-s
 - **My invitations + guest list (on-device only, no server):** generated invitations saved locally (max 20, copy/WhatsApp reminder/delete); guest list (max 300) with per-guest signed personalized links, send-by-WhatsApp with sent tracking, reminder message, manual RSVP status per guest (confirmed/declined/waiting) with live stats, guest search + filtering, CSV export/import (UTF-8 BOM for Excel, round-trip keeps RSVP), and full local backup/restore as JSON (saved invitations + guests + draft). Personalized links are derived from the main generated invitation, so the ad/confirmation flow is unchanged
 - **QR + share card (fully local):** QR code generated on-device with the bundled MIT `qr.js` (qrcode-generator by Kazuhiko Arase, lazy-loaded, no external QR service ever sees the link) with PNG download; shareable invitation card image (1080×1350 canvas PNG, theme-colored, names/date/venue + QR)
 - **Wishes book:** guests write a congratulation on the invitation page and send it to the couple via WhatsApp (validated: no links/phones/spam words; saved on the guest's device)
+- Optional extras3 (signed, competitor-inspired): YouTube video embed (youtube-nocookie, ID whitelist), embedded Google map, gift list text + https registry link, guest FAQ (up to 5 Q|A), day-of contact person with call/WhatsApp buttons, invitation language Arabic/English, font choice (classic/modern), custom accent color; .ics now carries week-before + day-before reminder alarms
 - Installable PWA: `manifest.webmanifest`, `sw.js`, `icon.svg` (PNG icons `icon-*.png` + `og.png` kept locally for store submission; the GitHub connector cannot upload binaries, so the live site references SVG)
 
 ## Security & anti-fake (honest limits)
@@ -27,7 +28,7 @@ Arabic RTL wedding invitation maker, professional PWA. Live: https://mouza5616-s
 Invitation data + checksum are encoded in the URL hash. Nothing is stored on a server; anyone with the link can view it, so do not put private details in it.
 
 ## Tests
-Run `node tests/core.test.js` — 62/62 passing (tamper detection incl. guest name, expiry, XSS, dangerous/maps URLs, phone, spam, occasions, old-link compatibility, Arabic round-trip, no ads on guest view, presets, personalized guest links, guest CSV export, saved invitations, QR matrix, wishes, RSVP stats/search, CSV import round-trip, backup JSON).
+Run `node tests/core.test.js` — 72/72 passing (tamper detection incl. guest name, expiry, XSS, dangerous/maps URLs, phone, spam, occasions, old-link compatibility, Arabic round-trip, no ads on guest view, presets, personalized guest links, guest CSV export, saved invitations, QR matrix, wishes, RSVP stats/search, CSV import round-trip, backup JSON, extras3 video/gifts/faq/contact/lang/font/accent).
 
 ## Deploy / stores
 Static hosting as-is (GitHub Pages / Vercel / Netlify). Google Play via TWA/Bubblewrap and App Store via Capacitor: see `STORE.md` (developer accounts/fees are the owner's).

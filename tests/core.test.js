@@ -119,3 +119,23 @@ const bk2=C.parseBackup(JSON.stringify(bk));
 ok(bk2&&bk2.guests.length===3&&bk2.draft.groom==="أحمد"&&C.parseBackup("{}")===null&&C.parseBackup("garbage")===null,"backup JSON roundtrip + invalid rejected");
 ok(!/adBanner|adsbygoogle/.test(html.split('id="guestView"')[1].split('id="confirmDlg"')[0]),"still no ads in guest view");
 console.log(`\n${n}/${n} tests passed (with QR/card/wishes/rsvp/import/backup)`);
+
+// competitor round: video/embed map/gifts/faq/contact/lang/font/accent
+let e3=C.normalize({...base,video:"https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+ giftText:"وجودكم أجمل هدية",giftLink:"https://example.com/registry",
+ faq:[{q:"فيه ركنة؟",a:"أيوه جراج القاعة"}],
+ contactName:"أخو العريس",contactPhone:"01112345678",
+ lang:"en",font:"modern",accent:"#A1B2C3",embedMap:true});e3.sig=C.sign(e3);
+ok(C.verifyPayload(e3).ok&&C.hasExtras3(e3)&&e3.video==="dQw4w9WgXcQ"&&e3.accent==="#a1b2c3","extras3 verifies, youtube id + accent normalized");
+ok(C.verifyPayload({...e3,giftLink:"https://evil.example.com"}).reason==="tampered","gift link tampering detected");
+ok(C.verifyPayload({...e3,faq:[{q:"سؤال تاني؟",a:"إجابة"}]}).reason==="tampered","faq tampering detected");
+ok(C.youtubeId("https://youtu.be/dQw4w9WgXcQ")==="dQw4w9WgXcQ"&&C.youtubeId("https://evil.example.com/watch?v=dQw4w9WgXcQ")===""
+  &&C.youtubeId("javascript:alert(1)")==="","youtube id whitelist (youtube hosts only)");
+ok(C.validate(C.normalize({...base,giftLink:"javascript:alert(1)"})).length>0,"dangerous gift link blocked");
+ok(C.validate(C.normalize({...base,contactPhone:"123"})).length>0,"bad contact phone blocked");
+ok(C.normalize({...base,lang:"fr",font:"comic",accent:"red"}).lang==="ar"
+  &&C.normalize({...base,font:"comic"}).font===""&&C.normalize({...base,accent:"red"}).accent==="","lang/font/accent whitelists");
+ok(!C.hasExtras3(C.normalize(base))&&C.verifyPayload(ex).ok&&C.verifyPayload(e2).ok,"old links unaffected by extras3");
+ok(html.includes("youtube-nocookie.com/embed/")&&html.includes("output=embed")&&html.includes('id="embedMap"'),"video + embedded map markup present");
+ok(!/adBanner|adsbygoogle/.test(html.split('id="guestView"')[1].split('id="confirmDlg"')[0]),"no ads in guest view after extras3");
+console.log(`\n${n}/${n} tests passed (with competitor extras3)`);
