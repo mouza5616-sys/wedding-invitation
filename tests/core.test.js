@@ -69,3 +69,27 @@ ok(C.validate(C.normalize({...base,parking:"اتصل 01012345678"})).length>0,"p
 // old extras link (pre-extras2) still verifies
 ok(C.verifyPayload(ex).ok,"pre-extras2 extras link still verifies");
 console.log(`\n${n}/${n} tests passed`);
+
+// presets + personalized guest links + guest list CSV + saved invitations
+ok(Object.keys(C.PRESETS).length===4&&Object.values(C.PRESETS).every(p=>C.THEMES.includes(p.theme)&&(!p.verse||C.VERSES[p.verse])&&p.music===""),
+  "4 presets with valid themes/verses and music off");
+let gd=C.guestData({...base,occ:"wedding",guest:""}, "عائلة محمد");
+ok(C.verifyPayload(gd).ok&&C.verifyPayload(gd).data.guest==="عائلة محمد","personalized guest link verifies");
+ok(C.verifyPayload({...gd,guest:"حد تاني"}).reason==="tampered","personalized guest name is signed");
+ok(C.inviteText(gd,"https://x.example/#abc","عائلة محمد").includes("عائلة محمد")&&C.inviteText(gd,"https://x.example/#abc","").includes("#abc"),
+  "invite text has guest name and link");
+ok(C.reminderText(gd,"https://x.example/#abc","عائلة محمد").includes("تذكير")&&C.reminderText(gd,"https://x.example/#abc","").includes("قاعة اللؤلؤة"),
+  "reminder text has venue and link");
+ok(C.cleanGuest({name:"  أحمد  ",phone:"01012345678",count:99,status:"x"}).count===5
+  &&C.cleanGuest({name:"أحمد",phone:"01012345678"}).phone==="201012345678","guest cleaned and count capped");
+const csv=C.guestsCsv([{name:'عائلة "محمد", الكبيرة',phone:"01012345678",count:3,status:"sent",link:"https://x.example/#a"},
+  {name:"سارة",phone:"",count:1,status:"pending",link:""}]);
+ok(csv.charCodeAt(0)===0xfeff&&csv.includes('"عائلة ""محمد"", الكبيرة"')&&csv.includes("اتبعتت")&&csv.includes("+201012345678"),
+  "guests CSV escaped with BOM for Excel");
+let saved=C.addSaved([],{title:"فرح أحمد وسارة",date:"2027-01-01",link:"https://x.example/#1",ts:1});
+saved=C.addSaved(saved,{title:"فرح أحمد وسارة",date:"2027-01-01",link:"https://x.example/#1",ts:2});
+ok(saved.length===1&&saved[0].ts===2,"saved invitations deduped by link");
+let many=[];for(let i=0;i<25;i++)many=C.addSaved(many,{title:"دعوة "+i,link:"https://x.example/#"+i,ts:i});
+ok(many.length===20&&many[0].title==="دعوة 24","saved invitations capped at 20, newest first");
+ok(!/adBanner|adsbygoogle/.test(html.split('id="managePanel"')[1].split('id="features"')[0]),"no ads in manage panel markup");
+console.log(`\n${n}/${n} tests passed (with presets/guests)`);

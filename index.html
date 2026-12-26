@@ -183,6 +183,15 @@ body.guest{padding-bottom:0}
 .ad-close{min-width:44px;min-height:44px}
 .jump-preview{display:none}
 @media(max-width:900px){.jump-preview{display:inline-flex;margin-top:14px}}
+.presets{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:6px}
+.presets button{border:1.5px solid var(--line);background:#fff;border-radius:13px;padding:12px 8px;cursor:pointer;font-weight:900;text-align:center}
+.presets button small{display:block;color:var(--muted);font-weight:600;font-size:.75rem}
+.presets button[aria-pressed="true"]{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold2)}
+.saved-item,.guest-item{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0;background:#fff}
+.saved-item .grow,.guest-item .grow{flex:1;min-width:160px}
+.saved-item .btn,.guest-item .btn{padding:9px 14px;min-height:44px;font-size:.9rem}
+.pill{display:inline-block;border-radius:999px;padding:1px 10px;font-size:.76rem;font-weight:900;background:#fff3cd;color:#7a5b00}
+.pill.sent{background:#ecfdf3;color:var(--ok)}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media print{header.top,.hero,#builderPanel,.features,.faq,footer,.guest-actions,.no-print,.jump-preview{display:none!important}body{background:#fff;padding-bottom:0}.invite{box-shadow:none;min-height:auto;break-inside:avoid}body:not(.guest) #guestView{display:none!important}}
 </style>
@@ -259,6 +268,14 @@ body.guest{padding-bottom:0}
 <label class="check"><input type="checkbox" id="petals"><span>بتلات ورد متساقطة عند فتح الدعوة</span></label>
 <p class="hint">كل الإضافات اختيارية، وتظهر للضيف بس لو اتملت. الصور المرفوعة بتكبر الرابط، ولو كبر زيادة هننبهك تستخدم روابط.</p>
 </details>
+<label id="presetLabel">قوالب جاهزة بنقرة واحدة 🎨</label>
+<div class="presets" role="group" aria-labelledby="presetLabel">
+<button type="button" data-preset="classic" aria-pressed="false">👑 كلاسيك ذهبي<small>غلاف + تقويم + آية</small></button>
+<button type="button" data-preset="romantic" aria-pressed="false">🌸 رومانسي وردي<small>بتلات + قصتنا</small></button>
+<button type="button" data-preset="royal" aria-pressed="false">🍷 ملكي عنابي<small>غلاف + بتلات + برنامج</small></button>
+<button type="button" data-preset="simple" aria-pressed="false">🤍 بسيط وأنيق<small>من غير إضافات</small></button>
+</div>
+<p class="hint">القالب بيظبط التصميم والإضافات بس، ومش بيغير الأسماء أو التاريخ أو المكان.</p>
 <label id="themeLabel">التصميم</label>
 <div class="themes" role="group" aria-labelledby="themeLabel">
 <button type="button" class="t-gold" data-theme="gold" aria-pressed="true">ذهبي</button>
@@ -300,10 +317,33 @@ body.guest{padding-bottom:0}
 <section class="invite-wrap" aria-label="معاينة الدعوة"><div class="invite theme-gold" id="preview"></div></section>
 </div>
 
+<section class="panel" id="managePanel" aria-label="دعواتي وقائمة الضيوف" style="margin-top:22px">
+<h2>دعواتي وقائمة الضيوف 📋</h2>
+<p class="hint">كل ده محفوظ على جهازك بس (من غير حساب ولا سيرفر). اعمل رابط الدعوة الأساسي الأول، وبعدها اعمل رابط شخصي باسم كل ضيف وابعه واتساب على طول.</p>
+<h3>دعواتي المحفوظة</h3>
+<div id="savedList"><p class="hint">لسه ما عملتش دعوة على الجهاز ده.</p></div>
+<h3>قائمة الضيوف</h3>
+<div class="row">
+<div><label for="gName">اسم الضيف</label><input id="gName" maxlength="40" placeholder="مثال: عائلة محمد"></div>
+<div><label for="gPhone">رقم واتساب الضيف (اختياري)</label><input id="gPhone" maxlength="20" placeholder="01xxxxxxxxx" dir="ltr" inputmode="tel"></div>
+</div>
+<div class="row">
+<div><label for="gCount">عدد الأفراد</label><select id="gCount"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5 أو أكتر</option></select></div>
+<div style="display:flex;align-items:flex-end"><button class="btn btn-ghost" id="addGuestBtn" type="button" style="flex:1">➕ ضيف للقائمة</button></div>
+</div>
+<div class="err" id="guestErr" role="alert"></div>
+<div id="guestList"><p class="hint">القائمة فاضية. ضيف ضيوفك عشان تعمل لكل واحد رابط شخصي باسمه.</p></div>
+<div class="actions">
+<button class="btn btn-ghost" id="exportCsvBtn" type="button">⬇️ تصدير القائمة CSV</button>
+<button class="btn btn-ghost" id="clearGuestsBtn" type="button">مسح القائمة</button>
+</div>
+<p class="hint" id="guestSummary" aria-live="polite"></p>
+</section>
+
 <section class="features" id="features" aria-label="المميزات">
 <article class="feature"><div class="ic">🛡️</div><h3>بصمة سلامة</h3><p>كل رابط له بصمة حسابية؛ لو حد عدّل الاسم أو التاريخ أو المكان، الدعوة مش هتفتح وهيظهر تحذير واضح.</p></article>
 <article class="feature"><div class="ic">💬</div><h3>تأكيد حضور واتساب</h3><p>الضيف يدوس زرار واحد ويبعت تأكيده لرقمك، مع خريطة وإضافة للتقويم وعد تنازلي.</p></article>
-<article class="feature"><div class="ic">📱</div><h3>قابل للتثبيت</h3><p>الموقع PWA يشتغل على الموبايل والكمبيوتر، ويتثبت كتطبيق من المتصفح.</p></article>
+<article class="feature"><div class="ic">📋</div><h3>دعوات شخصية للضيوف</h3><p>قائمة ضيوف محفوظة على جهازك، رابط شخصي باسم كل ضيف يتبعت واتساب، تذكير جاهز، وتصدير CSV.</p></article>
 </section>
 
 
@@ -464,7 +504,51 @@ function verifyPayload(raw,now){
   if(errs.length)return {ok:false,reason:"invalid",data:d,errors:errs};
   return {ok:true,data:d};
 }
-if(typeof module!=="undefined"&&module.exports){module.exports={ADS_CONFIG,ANALYTICS_CONFIG,HOUSE_ADS,OCCASIONS,adsConfigured,analyticsConfigured,clean,esc,isHttpsUrl,isMapsUrl,safePhoto,waNumber,validPhone,sign,encodeData,decodeData,normalize,validate,verifyPayload,eventTime,extrasOf,hasExtras,extras2Of,hasExtras2,VERSES,THEMES};}
+/* ===== Presets, guests, saved invitations (pure, testable) ===== */
+const PRESETS={
+ classic:{theme:"gold",cover:true,showCal:true,petals:false,verse:"rum21",music:"",
+   message:"بكل الحب والفرحة، ندعوكم لمشاركتنا أجمل ليلة في حياتنا. حضوركم هيكمل فرحتنا.",program:"",dress:"ملابس سهرة أنيقة"},
+ romantic:{theme:"rose",cover:false,showCal:true,petals:true,verse:"",music:"",
+   message:"حكايتنا بتكمل بيكم… مستنيينكم تشاركونا أول صفحة في عمرنا الجديد 🌸",program:"",dress:""},
+ royal:{theme:"burgundy",cover:true,showCal:true,petals:true,verse:"rum21",music:"",
+   message:"ليلة ملكية تجمعنا بمن نحب، وحضوركم تاج الفرحة.",program:"19:00 استقبال الضيوف\n20:00 الزفة\n21:00 العشاء\n23:00 التورتة والختام",dress:"ملابس سهرة"},
+ simple:{theme:"sand",cover:false,showCal:false,petals:false,verse:"",music:"",
+   message:"ندعوكم لمشاركتنا فرحتنا. حضوركم يسعدنا.",program:"",dress:""}};
+function guestData(base,guestName){
+  const d=normalize(Object.assign({},base,{guest:clean(guestName,40)}));
+  d.sig=sign(d);return d;
+}
+function inviteText(d,link,guestName){
+  return (guestName?"أهلًا يا "+clean(guestName,40)+" 🌸\n":"")
+    +"دعوة "+(OCCASIONS[d.occ]||OCCASIONS.wedding)+" "+d.groom+" و"+d.bride+" 💌\n"+link;
+}
+function reminderText(d,link,guestName){
+  const dt=eventTime(d);
+  const when=dt?dt.toLocaleDateString("ar-EG",{weekday:"long",day:"numeric",month:"long"}):d.date;
+  return (guestName?"أهلًا يا "+clean(guestName,40)+" 🌸\n":"")
+    +"تذكير صغير 💌 فرح "+d.groom+" و"+d.bride+" يوم "+when
+    +(d.venue?" في "+d.venue:"")+". مستنيينكم تنورونا!\n"+link;
+}
+function cleanGuest(g){
+  g=g||{};
+  return {name:clean(g.name,40),phone:waNumber(g.phone),
+    count:Math.min(5,Math.max(1,Number(g.count)||1)),
+    status:g.status==="sent"?"sent":"pending",link:String(g.link||"").slice(0,9000)};
+}
+function csvCell(v){v=String(v==null?"":v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}
+function guestsCsv(guests){
+  const rows=[["الاسم","واتساب","العدد","الحالة","رابط الدعوة الشخصي"]];
+  (guests||[]).map(cleanGuest).forEach(g=>rows.push([g.name,g.phone?"+"+g.phone:"",g.count,
+    g.status==="sent"?"اتبعتت":"لسه",g.link]));
+  return "\ufeff"+rows.map(r=>r.map(csvCell).join(",")).join("\r\n");
+}
+function addSaved(list,entry){
+  const out=(Array.isArray(list)?list:[]).filter(x=>x&&x.link!==entry.link);
+  out.unshift({title:clean(entry.title,80),date:clean(entry.date,10),
+    link:String(entry.link||"").slice(0,9000),ts:Number(entry.ts)||Date.now()});
+  return out.slice(0,20);
+}
+if(typeof module!=="undefined"&&module.exports){module.exports={ADS_CONFIG,ANALYTICS_CONFIG,HOUSE_ADS,OCCASIONS,adsConfigured,analyticsConfigured,clean,esc,isHttpsUrl,isMapsUrl,safePhoto,waNumber,validPhone,sign,encodeData,decodeData,normalize,validate,verifyPayload,eventTime,extrasOf,hasExtras,extras2Of,hasExtras2,VERSES,THEMES,PRESETS,guestData,inviteText,reminderText,cleanGuest,guestsCsv,addSaved};}
 </script>
 <script>
 "use strict";
@@ -667,8 +751,9 @@ function initGuest(raw){
     yes.href="https://wa.me/"+d.rsvp+"?text="+encodeURIComponent(t);});
   $("reportLink").href="https://github.com/mouza5616-sys/wedding-invitation/issues/new?title="+encodeURIComponent("بلاغ عن دعوة مسيئة أو منتحلة")+"&body="+encodeURIComponent("رابط الدعوة: "+location.href+"\nسبب البلاغ: ");$("reportLink").target="_blank";$("reportLink").rel="noopener noreferrer";
 }
+let lastGenerated=null;
 function generate(d){
-  d.sig=sign(d);
+  d.sig=sign(d);lastGenerated=d;
   const link=location.origin+location.pathname+"#"+encodeData(d);
   if(link.length>8000){showErr($("formErr"),["الرابط طويل زيادة بسبب الصورة. استخدم رابط صورة خارجي أو صورة أصغر."]);return;}
   const box=$("shareLink");box.style.display="block";box.textContent=link;
@@ -688,6 +773,10 @@ function generate(d){
     }
     $("copyBtn").textContent="اتنسخ ✓";setTimeout(()=>$("copyBtn").textContent="نسخ الرابط",2000);
   };
+  try{const saved=addSaved(JSON.parse(localStorage.getItem("wi-saved")||"[]"),
+    {title:"فرح "+d.groom+" و"+d.bride,date:d.date,link,ts:Date.now()});
+    localStorage.setItem("wi-saved",JSON.stringify(saved));}catch(e){}
+  renderSaved();renderGuests();
   box.scrollIntoView({behavior:"smooth",block:"center"});
 }
 
@@ -760,13 +849,104 @@ function showRewardedThen(cb){
   }
 }
 const DEMO={groom:"أحمد",bride:"سارة",venue:"قاعة اللؤلؤة",address:"شارع التسعين، التجمع الخامس، القاهرة"};
-function saveDraft(){try{const o={theme};FIELDS.concat(["guestName","occasion","expiry","hosts","story","storyYear","dress","program","galleryUrls","doors","endTime","kids","parking","verse","music"]).forEach(f=>o[f]=$(f).value);
+function saveDraft(){try{const o={theme,cover:$("cover").checked,showCal:$("showCal").checked,petals:$("petals").checked};FIELDS.concat(["guestName","occasion","expiry","hosts","story","storyYear","dress","program","galleryUrls","doors","endTime","kids","parking","verse","music"]).forEach(f=>o[f]=$(f).value);
   localStorage.setItem("wi-draft",JSON.stringify(o));}catch(e){}}
 function loadDraft(){try{const o=JSON.parse(localStorage.getItem("wi-draft")||"null");if(!o)return false;
   FIELDS.concat(["guestName","occasion","expiry","hosts","story","storyYear","dress","program","galleryUrls","doors","endTime","kids","parking","verse","music"]).forEach(f=>{if(o[f]!=null)$(f).value=o[f];});
+  ["cover","showCal","petals"].forEach(f=>{if(typeof o[f]==="boolean")$(f).checked=o[f];});
   if(THEMES.includes(o.theme)){theme=o.theme;document.querySelectorAll(".themes button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.theme===theme?"true":"false"));}
   return true;}catch(e){return false;}}
 function localDateStr(t){const d=new Date(t);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function loadJson(key,fallback){try{const v=JSON.parse(localStorage.getItem(key)||"null");return v==null?fallback:v;}catch(e){return fallback;}}
+function storeJson(key,v){try{localStorage.setItem(key,JSON.stringify(v));}catch(e){}}
+async function copyText(t,btn,label){try{await navigator.clipboard.writeText(t);}catch(e){}
+  if(btn){const old=btn.textContent;btn.textContent="اتنسخ ✓";setTimeout(()=>btn.textContent=label||old,1800);}}
+function renderSaved(){
+  const el=$("savedList");if(!el)return;
+  const list=loadJson("wi-saved",[]);
+  if(!list.length){el.innerHTML='<p class="hint">لسه ما عملتش دعوة على الجهاز ده.</p>';return;}
+  el.innerHTML=list.map((x,i)=>'<div class="saved-item"><div class="grow"><b>'+esc(x.title)+'</b>'
+    +(x.date?'<div class="hint">🗓️ '+esc(x.date)+'</div>':"")+'</div>'
+    +'<button class="btn btn-ghost" type="button" data-saved-copy="'+i+'">نسخ الرابط</button>'
+    +'<a class="btn btn-wa" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text='+encodeURIComponent("تذكير 💌 "+x.title+"\n"+x.link)+'">تذكير واتساب</a>'
+    +'<button class="btn btn-ghost" type="button" data-saved-del="'+i+'" aria-label="حذف الدعوة المحفوظة">🗑️</button></div>').join("");
+  el.querySelectorAll("[data-saved-copy]").forEach(b=>b.addEventListener("click",()=>copyText(list[+b.dataset.savedCopy].link,b,"نسخ الرابط")));
+  el.querySelectorAll("[data-saved-del]").forEach(b=>b.addEventListener("click",()=>{
+    storeJson("wi-saved",list.filter((_,i)=>i!==+b.dataset.savedDel));renderSaved();}));
+}
+function guestLinkFor(g){
+  if(!lastGenerated)return "";
+  const d=guestData(lastGenerated,g.name);
+  return location.origin+location.pathname+"#"+encodeData(d);
+}
+function renderGuests(){
+  const el=$("guestList");if(!el)return;
+  const list=loadJson("wi-guests",[]).map(cleanGuest);
+  const sum=$("guestSummary");
+  if(sum)sum.textContent=list.length?("إجمالي الضيوف: "+list.length+" دعوة · "+list.reduce((a,g)=>a+g.count,0)+" فرد · اتبعت "+list.filter(g=>g.status==="sent").length):"";
+  if(!list.length){el.innerHTML='<p class="hint">القائمة فاضية. ضيف ضيوفك عشان تعمل لكل واحد رابط شخصي باسمه.</p>';return;}
+  el.innerHTML=list.map((g,i)=>{
+    const link=g.link||guestLinkFor(g);
+    const wa=g.phone&&link?'<a class="btn btn-wa" target="_blank" rel="noopener noreferrer" data-guest-send="'+i+'" href="https://wa.me/'+g.phone+'?text='+encodeURIComponent(inviteText(lastGenerated||{groom:"",bride:""},link,g.name))+'">ابعت واتساب</a>':"";
+    const remind=g.phone&&link&&lastGenerated?'<a class="btn btn-ghost" target="_blank" rel="noopener noreferrer" href="https://wa.me/'+g.phone+'?text='+encodeURIComponent(reminderText(lastGenerated,link,g.name))+'">تذكير</a>':"";
+    return '<div class="guest-item"><div class="grow"><b>'+esc(g.name)+'</b> <span class="pill'+(g.status==="sent"?" sent":"")+'">'
+      +(g.status==="sent"?"اتبعتت ✓":"لسه")+'</span><div class="hint">'
+      +(g.phone?'<span dir="ltr">+'+esc(g.phone)+'</span> · ':"")+"العدد: "+g.count
+      +(link?"":" · اعمل رابط الدعوة الأساسي الأول عشان يظهر الرابط الشخصي")+'</div></div>'
+      +(link?'<button class="btn btn-ghost" type="button" data-guest-copy="'+i+'">نسخ رابطه</button>':"")
+      +wa+remind
+      +'<button class="btn btn-ghost" type="button" data-guest-del="'+i+'" aria-label="حذف الضيف">🗑️</button></div>';}).join("");
+  el.querySelectorAll("[data-guest-copy]").forEach(b=>b.addEventListener("click",()=>{
+    const g=list[+b.dataset.guestCopy];copyText(g.link||guestLinkFor(g),b,"نسخ رابطه");}));
+  el.querySelectorAll("[data-guest-send]").forEach(a=>a.addEventListener("click",()=>{
+    const i=+a.dataset.guestSend;list[i].status="sent";list[i].link=list[i].link||guestLinkFor(list[i]);
+    storeJson("wi-guests",list);setTimeout(renderGuests,400);}));
+  el.querySelectorAll("[data-guest-del]").forEach(b=>b.addEventListener("click",()=>{
+    storeJson("wi-guests",list.filter((_,i)=>i!==+b.dataset.guestDel));renderGuests();}));
+}
+function applyPreset(key){
+  const pr=PRESETS[key];if(!pr)return;
+  theme=pr.theme;
+  document.querySelectorAll(".themes button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.theme===theme?"true":"false"));
+  document.querySelectorAll("[data-preset]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.preset===key?"true":"false"));
+  $("cover").checked=pr.cover;$("showCal").checked=pr.showCal;$("petals").checked=pr.petals;
+  $("verse").value=pr.verse;$("music").value=pr.music;
+  if(pr.message)$("message").value=pr.message;
+  if(pr.program&&!$("program").value.trim())$("program").value=pr.program;
+  if(pr.dress&&!$("dress").value.trim())$("dress").value=pr.dress;
+  saveDraft();renderPreview();
+  $("preview").scrollIntoView({behavior:"smooth",block:"center"});
+}
+function initManage(){
+  document.querySelectorAll("[data-preset]").forEach(b=>b.addEventListener("click",()=>applyPreset(b.dataset.preset)));
+  renderSaved();renderGuests();
+  $("addGuestBtn").addEventListener("click",()=>{
+    const g=cleanGuest({name:$("gName").value,phone:$("gPhone").value,count:$("gCount").value});
+    const errs=[];
+    if(g.name.length<2)errs.push("اكتب اسم الضيف (حرفين على الأقل).");
+    if($("gPhone").value.trim()&&!validPhone(g.phone))errs.push("رقم واتساب الضيف غير صحيح.");
+    if(hasBlocked(g.name))errs.push("اسم الضيف فيه محتوى غير مسموح.");
+    showErr($("guestErr"),errs);if(errs.length)return;
+    const list=loadJson("wi-guests",[]).map(cleanGuest);
+    if(list.length>=300){showErr($("guestErr"),["القائمة وصلت للحد الأقصى (300 ضيف) على الجهاز ده."]);return;}
+    g.link=guestLinkFor(g);
+    list.push(g);storeJson("wi-guests",list);
+    $("gName").value="";$("gPhone").value="";$("gName").focus();
+    renderGuests();
+  });
+  $("exportCsvBtn").addEventListener("click",()=>{
+    const list=loadJson("wi-guests",[]).map(g=>{const c=cleanGuest(g);if(!c.link)c.link=guestLinkFor(c);return c;});
+    if(!list.length){showErr($("guestErr"),["القائمة فاضية، ضيف ضيوف الأول."]);return;}
+    showErr($("guestErr"),[]);
+    const a=document.createElement("a");
+    a.href=URL.createObjectURL(new Blob([guestsCsv(list)],{type:"text/csv;charset=utf-8"}));
+    a.download="wedding-guests.csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  });
+  $("clearGuestsBtn").addEventListener("click",()=>{
+    if(!confirm("تمسح قائمة الضيوف كلها من الجهاز ده؟"))return;
+    storeJson("wi-guests",[]);renderGuests();
+  });
+}
 function initBuilder(){
   $("date").value=localDateStr(Date.now()+30*864e5);
   $("date").min=localDateStr(Date.now());
@@ -776,12 +956,12 @@ function initBuilder(){
     $(f).removeAttribute("aria-invalid");saveDraft();renderPreview();}));
   $("occasion").addEventListener("change",()=>{saveDraft();renderPreview();});
   ["kids","verse","music"].forEach(f=>$(f).addEventListener("change",()=>{saveDraft();renderPreview();}));
-  ["cover","showCal","petals"].forEach(f=>$(f).addEventListener("change",renderPreview));
+  ["cover","showCal","petals"].forEach(f=>$(f).addEventListener("change",()=>{saveDraft();renderPreview();}));
   $("expiry").addEventListener("change",()=>{saveDraft();renderPreview();});
   document.querySelectorAll(".themes button").forEach(b=>b.addEventListener("click",()=>{
     theme=b.dataset.theme;
     document.querySelectorAll(".themes button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));
-    renderPreview();
+    saveDraft();renderPreview();
   }));
   $("photoFile").addEventListener("change",()=>{
     const file=$("photoFile").files[0];if(!file)return;
@@ -861,7 +1041,7 @@ function initBuilder(){
     try{initGuest(decodeData(location.hash.slice(1)));return;}
     catch(e){initGuest(null);return;}
   }
-  initBuilder();initAds();initAnalytics();
+  initBuilder();initManage();initAds();initAnalytics();
   $("rewardDone").addEventListener("click",finishReward);
   $("rewardCancel").addEventListener("click",()=>{clearInterval(rewardTimer);rewardTimer=null;rewardCallback=null;$("rewardDlg").close();});
 })();
