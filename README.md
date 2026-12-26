@@ -10,7 +10,9 @@ Arabic RTL wedding invitation maker, professional PWA. Live: https://mouza5616-s
 - Optional extras (shown to guests only when filled, all signed into the seal): hosts/parents names, "our story" text + start year, photo gallery (up to 6 https URLs or up to 4 heavily compressed uploads), day program timeline, dress-code note
 - Optional extras2 (signed): tap-to-open cover, visual month calendar with heart on the day, attendance guidelines (doors/end times, kids welcome/adults-only, parking), Qur'an verse from a fixed verified list only (no free text; guests are told to pause music before reading), falling petals, and explicit-opt-in background music generated in-browser with WebAudio (no audio files, off by default, guest can stop anytime)
 - One-click design presets (classic gold / romantic rose / royal burgundy / simple): theme + cover/calendar/petals/verse/message/program/dress defaults, never touching names/date/venue
-- **My invitations + guest list (on-device only, no server):** generated invitations saved locally (max 20, copy/WhatsApp reminder/delete); guest list (max 300) with per-guest signed personalized links, send-by-WhatsApp with sent tracking, reminder message, totals, and CSV export (UTF-8 BOM for Excel). Personalized links are derived from the main generated invitation, so the ad/confirmation flow is unchanged
+- **My invitations + guest list (on-device only, no server):** generated invitations saved locally (max 20, copy/WhatsApp reminder/delete); guest list (max 300) with per-guest signed personalized links, send-by-WhatsApp with sent tracking, reminder message, manual RSVP status per guest (confirmed/declined/waiting) with live stats, guest search + filtering, CSV export/import (UTF-8 BOM for Excel, round-trip keeps RSVP), and full local backup/restore as JSON (saved invitations + guests + draft). Personalized links are derived from the main generated invitation, so the ad/confirmation flow is unchanged
+- **QR + share card (fully local):** QR code generated on-device with the bundled MIT `qr.js` (qrcode-generator by Kazuhiko Arase, lazy-loaded, no external QR service ever sees the link) with PNG download; shareable invitation card image (1080×1350 canvas PNG, theme-colored, names/date/venue + QR)
+- **Wishes book:** guests write a congratulation on the invitation page and send it to the couple via WhatsApp (validated: no links/phones/spam words; saved on the guest's device)
 - Installable PWA: `manifest.webmanifest`, `sw.js`, `icon.svg` (PNG icons `icon-*.png` + `og.png` kept locally for store submission; the GitHub connector cannot upload binaries, so the live site references SVG)
 
 ## Security & anti-fake (honest limits)
@@ -19,13 +21,13 @@ Arabic RTL wedding invitation maker, professional PWA. Live: https://mouza5616-s
 - **Tamper-evident seal:** each link carries a salted checksum of its payload; edited links refuse to open with a clear warning, and valid links show a "data unmodified" badge
 - **Limit:** this is fully client-side. The seal does **not** verify the creator's identity; anyone can create an invitation with any names. Real anti-fake needs a backend with phone-OTP accounts, server-stored revocable invitations, per-account limits and abuse handling — plan in `STORE.md`
 - Abuse reports go to GitHub Issues; add an official email before store/commercial launch
-- No QR code yet (avoided external QR services that would leak links)
+- QR codes are generated locally (`qr.js`); the invitation link is never sent to an external QR service
 
 ## How the link works
 Invitation data + checksum are encoded in the URL hash. Nothing is stored on a server; anyone with the link can view it, so do not put private details in it.
 
 ## Tests
-Run `node tests/core.test.js` — 51/51 passing (tamper detection incl. guest name, expiry, XSS, dangerous/maps URLs, phone, spam, occasions, old-link compatibility, Arabic round-trip, no ads on guest view, presets, personalized guest links, guest CSV export, saved invitations).
+Run `node tests/core.test.js` — 62/62 passing (tamper detection incl. guest name, expiry, XSS, dangerous/maps URLs, phone, spam, occasions, old-link compatibility, Arabic round-trip, no ads on guest view, presets, personalized guest links, guest CSV export, saved invitations, QR matrix, wishes, RSVP stats/search, CSV import round-trip, backup JSON).
 
 ## Deploy / stores
 Static hosting as-is (GitHub Pages / Vercel / Netlify). Google Play via TWA/Bubblewrap and App Store via Capacitor: see `STORE.md` (developer accounts/fees are the owner's).

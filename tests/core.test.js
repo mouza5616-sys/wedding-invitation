@@ -93,3 +93,29 @@ let many=[];for(let i=0;i<25;i++)many=C.addSaved(many,{title:"دعوة "+i,link:
 ok(many.length===20&&many[0].title==="دعوة 24","saved invitations capped at 20, newest first");
 ok(!/adBanner|adsbygoogle/.test(html.split('id="managePanel"')[1].split('id="features"')[0]),"no ads in manage panel markup");
 console.log(`\n${n}/${n} tests passed (with presets/guests)`);
+
+// QR/card/wishes/rsvp/import/search/backup round
+ok(html.includes('id="qrBtn"')&&html.includes('id="cardBtn"')&&html.includes("loadScript(\"qr.js\")"),"QR + card buttons load local qr.js only");
+const qrLib=require("fs").readFileSync(path.join(__dirname,"..","qr.js"),"utf8");
+ok(qrLib.includes("Kazuhiko Arase")&&qrLib.includes("MIT"),"qr.js is local MIT library with attribution");
+const qm={exports:{}};new Function("module","exports",qrLib+";module.exports=qrcode;")(qm,qm.exports);
+const qr=qm.exports(0,"M");qr.addData("https://dawatfarah.eu.org/#test");qr.make();
+ok(qr.getModuleCount()>20&&typeof qr.isDark(0,0)==="boolean","QR matrix generated locally");
+ok(html.includes("كتاب التهاني")&&C.wishText({groom:"أحمد",bride:"سارة"},"عائلة محمد","ألف مبروك").includes("عائلة محمد"),"wishes book text");
+let gl=[{name:"أحمد",phone:"01012345678",count:2,status:"sent",rsvp:"yes"},
+        {name:"سارة",phone:"01112345678",count:3,status:"pending",rsvp:"wait"},
+        {name:"محمود",phone:"",count:1,status:"sent",rsvp:"no"}];
+let st=C.guestStats(gl);
+ok(st.total===3&&st.people===6&&st.yes===1&&st.yesPeople===2&&st.no===1&&st.wait===1,"guest RSVP stats");
+ok(C.filterGuests(gl,"أحم","").length===1&&C.filterGuests(gl,"","yes")[0].name==="أحمد"
+  &&C.filterGuests(gl,"0111","").length===1&&C.filterGuests(gl,"","none").length===0,"guest search/filter");
+ok(C.cleanGuest({name:"أحمد",rsvp:"maybe"}).rsvp===""&&C.cleanGuest({name:"أحمد",rsvp:"yes"}).rsvp==="yes","rsvp whitelist");
+const imp=C.parseGuestsCsv("\ufeffالاسم,واتساب,العدد,الحالة,تأكيد الحضور,رابط\r\n\"عائلة محمد, الكبيرة\",01012345678,4,اتبعتت,أكد الحضور,https://x.example/#a\r\nسارة,01112345678,2,لسه,,\r\nx,,1,,,\r\n");
+ok(imp.length===2&&imp[0].name==="عائلة محمد, الكبيرة"&&imp[0].rsvp==="yes"&&imp[0].status==="sent"&&imp[1].phone==="201112345678","CSV import with quotes/header/rsvp");
+const round=C.parseGuestsCsv(C.guestsCsv(gl));
+ok(round.length===3&&round[0].rsvp==="yes"&&round[2].rsvp==="no","CSV export/import roundtrip keeps RSVP");
+const bk=C.makeBackup({saved:[{title:"فرح",link:"https://x/#1"}],guests:gl,draft:{groom:"أحمد"}});
+const bk2=C.parseBackup(JSON.stringify(bk));
+ok(bk2&&bk2.guests.length===3&&bk2.draft.groom==="أحمد"&&C.parseBackup("{}")===null&&C.parseBackup("garbage")===null,"backup JSON roundtrip + invalid rejected");
+ok(!/adBanner|adsbygoogle/.test(html.split('id="guestView"')[1].split('id="confirmDlg"')[0]),"still no ads in guest view");
+console.log(`\n${n}/${n} tests passed (with QR/card/wishes/rsvp/import/backup)`);
