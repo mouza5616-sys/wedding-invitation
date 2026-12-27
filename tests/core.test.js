@@ -149,7 +149,7 @@ let ss=C.seatingStats(as1.tables);ok(ss.tables===1&&ss.cap===8&&ss.seated===4,"s
 let bt=C.budgetTotals([{item:"القاعة",plan:50000,paid:20000},{item:"المصور",plan:10000,paid:10000},{item:"",plan:5,paid:5}]);
 ok(bt.plan===60000&&bt.paid===30000&&bt.left===30000&&bt.rows.length===2,"budget totals");
 let cp=C.checklistProgress(["حجز القاعة","المصور","حاجة غريبة"]);ok(cp.done===2&&cp.total===10&&cp.pct===20,"checklist progress");
-ok(!html.includes('id="photoPreviewFiles"')&&!html.includes("validPreviewPhoto"),"local photo preview removed (clutter audit)");
+ok(html.includes('id="photoPreviewFiles"')&&html.includes("validPreviewPhoto"),"local photo preview restored");
 ok(html.includes('id="plannerPanel"'),"planner markup present");
 ok(html.includes('id="fontPlus"')&&html.includes("prefers-reduced-motion"),"guest font control + reduced motion");
 ok(!/adBanner|adsbygoogle/.test(html.split('id="guestView"')[1].split('id="confirmDlg"')[0]),"no ads in guest view after planner");
@@ -193,8 +193,17 @@ ok(html.indexOf('id="tab-guests"')<html.indexOf('id="managePanel"')&&html.indexO
 ok(html.indexOf('id="tab-planner"')<html.indexOf('id="plannerPanel"')&&html.indexOf('id="plannerPanel"')<html.indexOf('id="features"'),"planner tab holds planner panel");
 ok(html.includes('id="tab-guests" aria-labelledby="tabbtn-guests" tabindex="0" hidden')&&html.includes('id="tab-planner" aria-labelledby="tabbtn-planner" tabindex="0" hidden'),"guests/planner tabs hidden by default");
 ok(html.includes('aria-selected="true" data-tab="builder"')&&html.includes("initTabs()"),"builder tab selected by default + tab logic wired");
-ok(!html.includes("tgBtn")&&!html.includes("تيليجرام"),"telegram share removed");
-ok(!html.includes("بريميوم")&&!html.includes('aria-label="الخطط والأسعار"'),"premium-soon pricing section removed");
+ok(html.includes('id="tgBtn"')&&html.includes("telegramShareUrl"),"telegram share restored as small icon");
+ok(html.includes("بريميوم")&&html.includes('id="premiumSoon"'),"premium-soon restored collapsed");
 ok(!/adBanner|adsbygoogle/.test(html.split('id="guestView"')[1].split('id="confirmDlg"')[0]),"no ads in guest view after tabs");
 ok(!C.adsConfigured()&&html.includes('publisherId:""'),"ADS_CONFIG still empty after tabs");
-console.log(`\n${n}/${n} tests passed (with tabs, clutter removed)`);
+// restored quietly: photo preview in planner details, premium collapsed at bottom, telegram icon
+ok(html.indexOf('id="tab-planner"')<html.indexOf('id="photoPreviewWrap"')&&html.indexOf('id="photoPreviewWrap"')<html.indexOf('id="features"'),"photo preview inside planner tab");
+ok(html.includes('<details class="quiet-details" id="photoPreviewWrap">'),"photo preview collapsed by default");
+ok(html.indexOf('id="faq"')<html.indexOf('id="premiumSoon"')&&html.indexOf('id="premiumSoon"')<html.indexOf('</main>'),"premium-soon collapsed at bottom of main");
+ok(html.includes('<details class="quiet-details" id="premiumSoon"'),"premium-soon collapsed by default");
+ok(html.indexOf('id="shareActions"')<html.indexOf('id="tgBtn"')&&html.indexOf('id="tgBtn"')<html.indexOf('id="qrBox"'),"telegram icon in share row");
+ok(C.telegramShareUrl("دعوة فرح","https://example.com/#x").startsWith("https://t.me/share/url?url="),"telegram share url built");
+ok(C.validPreviewPhoto({type:"image/png",size:1000})&&!C.validPreviewPhoto({type:"application/pdf",size:1000})&&!C.validPreviewPhoto({type:"image/png",size:99*1024*1024}),"preview photo validation");
+ok(html.includes("مش بتترفع لأي سيرفر"),"photo preview local-only stated");
+console.log(`\n${n}/${n} tests passed (with tabs, features restored quietly)`);

@@ -4,7 +4,7 @@ Arabic RTL wedding invitation maker, professional PWA. Live: https://mouza5616-s
 
 ## Features
 - Landing + builder + guest view, 6 themes (incl. burgundy), live preview, countdown, maps, add-to-calendar (.ics), WhatsApp RSVP (attend/decline), copy link, print/PDF
-- **Tabs layout:** main tab = invitation builder only (basic data, templates, live preview, create link); tab 2 «دعواتي والضيوف» (saved invitations + guest list); tab 3 «مخطط الفرح» (seating/budget/checklist/vendors/timeline/thank-you/table cards). Deep link with `?tab=guests` or `?tab=planner` (hash stays reserved for invitation data). Local photo preview, premium-soon pricing section, and Telegram share were removed as clutter.
+- **Tabs layout:** main tab = invitation builder only (basic data, templates, live preview, create link); tab 2 «دعواتي والضيوف» (saved invitations + guest list); tab 3 «مخطط الفرح» (seating/budget/checklist/vendors/timeline/thank-you/table cards). Deep link with `?tab=guests` or `?tab=planner` (hash stays reserved for invitation data). Local photo preview lives collapsed inside the planner tab, premium-soon is a small collapsed section at the bottom, and Telegram share is a small icon in the share row — restored without clutter.
 - Occasions: wedding / engagement / katb ketab / henna; guest personalization signed into the payload (legacy `?to=Name` links still work), link expiry (1 week / 1 month / 3 months after the event)
 - Draft autosave on-device, native share sheet, Google Calendar + .ics with day-before reminder, guest-count in WhatsApp RSVP, custom 404 page
 - Photo by https URL or upload (compressed in-browser, embedded in link with length guard)

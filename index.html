@@ -215,6 +215,7 @@ body.guest{padding-bottom:0}
 .place-card h4{font-family:Amiri,serif;font-size:1.6rem;margin:.1em 0;color:var(--navy)}.place-card ul{list-style:none;padding:0;margin:8px 0}
 @media print{body.printing-cards header.top,body.printing-cards .hero,body.printing-cards #builder,body.printing-cards #managePanel,body.printing-cards .features,body.printing-cards .faq,body.printing-cards footer,body.printing-cards #plannerPanel>*:not(#tableCardsWrap){display:none!important}body.printing-cards #plannerPanel{box-shadow:none;border:0;padding:0}body.printing-cards #tab-planner{display:block!important}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.quiet-details{margin-top:22px;border:1px solid var(--line);border-radius:14px;padding:12px 16px;background:#fffdf7}.quiet-details summary{cursor:pointer;font-weight:800;color:var(--muted)}.photo-preview-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin-top:12px}.photo-preview-grid img{width:100%;height:110px;object-fit:cover;border-radius:12px}.tg-icon{min-width:44px;text-align:center}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:8px;box-shadow:var(--shadow)}
 .tabs [role="tab"]{flex:1;min-width:140px;min-height:52px;border:1.5px solid transparent;background:transparent;border-radius:12px;cursor:pointer;font-weight:900;font-size:1rem;color:var(--muted);padding:10px 12px}
 .tabs [role="tab"] small{display:block;font-weight:600;font-size:.76rem}
@@ -363,6 +364,7 @@ body.guest{padding-bottom:0}
 <button class="btn btn-ghost" id="copyBtn" type="button">نسخ الرابط</button>
 <button class="btn btn-ghost" id="nativeShareBtn" type="button">مشاركة…</button>
 <a class="btn btn-wa" id="waBtn" target="_blank" rel="noopener noreferrer">واتساب</a>
+<a class="btn btn-ghost tg-icon" id="tgBtn" target="_blank" rel="noopener noreferrer" aria-label="مشاركة على تيليجرام" title="تيليجرام">✈️</a>
 <button class="btn btn-ghost" id="printBtn" type="button">طباعة / PDF</button>
 <button class="btn btn-ghost" id="qrBtn" type="button">📷 QR الدعوة</button>
 <button class="btn btn-ghost" id="cardBtn" type="button">🖼️ بطاقة صورة</button>
@@ -468,6 +470,13 @@ body.guest{padding-bottom:0}
 <div class="err" id="thanksErr" role="alert"></div>
 <div class="summary-box" id="thanksOut" aria-live="polite" style="display:none;white-space:pre-line"></div>
 <p class="hint" id="thanksCopyState" aria-live="polite"></p>
+<details class="quiet-details" id="photoPreviewWrap"><summary>📸 معاينة صور محلية (اختياري)</summary>
+<p class="hint">شوف صور من جهازك هنا بس عشان تختار منها. الصور مش بتترفع لأي سيرفر ومش بتروح في الدعوة ولا بتتحفظ بعد قفل الصفحة.</p>
+<div><label for="photoPreviewFiles">اختار صور للمعاينة</label><input id="photoPreviewFiles" type="file" accept="image/*" multiple></div>
+<div class="actions"><button class="btn btn-ghost" id="clearPhotoPreviewBtn" type="button">مسح المعاينة</button></div>
+<p class="hint" id="photoPreviewState" aria-live="polite"></p>
+<div class="photo-preview-grid" id="photoPreviewGrid"></div>
+</details>
 </section>
 </div>
 
@@ -488,6 +497,9 @@ body.guest{padding-bottom:0}
 <details><summary>الرابط بيخلص امتى؟</summary><p>حسب اختيارك: أسبوع أو شهر أو 3 شهور بعد الفرح، وبعدها تظهر رسالة انتهاء بدل الدعوة.</p></details>
 <details><summary>ليه فيه إعلان قبل إنشاء الرابط؟</summary><p>الخدمة مجانية، والإعلان القصير الاختياري بيساعد في استمرارها. صفحة الدعوة اللي بيشوفها الضيوف من غير إعلانات خالص.</p></details>
 </section>
+<details class="quiet-details" id="premiumSoon" aria-label="الخطط والأسعار"><summary>⭐ الخطط: مجانية / بريميوم قريبًا</summary>
+<p class="hint">كل اللي شايفه دلوقتي مجاني. نسخة بريميوم لسه بتتجهز ومش متاحة للشراء حاليًا، ومفيش أي دفع مطلوب لاستخدام الموقع.</p>
+</details>
 </main>
 <div class="ad-banner" id="adBanner" role="complementary" aria-label="إعلان"><div class="ad-label">إعلان · Advertisement</div><div id="adBannerSlot"></div><button class="ad-close" id="adClose" aria-label="إخفاء الإعلان">✕</button></div>
 <div class="consent" id="consentBar"><span>بنستخدم إعلانات Google لدعم الخدمة المجانية، وقد تستخدم ملفات تعريف ارتباط. راجع <a href="privacy.html" style="color:#e8cf7a">الخصوصية</a>.</span><button id="consentOk">موافق</button></div>
@@ -834,9 +846,11 @@ function thankYouText(guest,tone,groom,bride){const g=clean(guest,40),gr=clean(g
  if(tone==="formal")return hi+"\nنتقدم بخالص الشكر والتقدير لحضوركم حفل زفافنا ومشاركتكم فرحتنا. وجودكم كان له أطيب الأثر في قلوبنا، ونسأل الله أن يديم عليكم الأفراح.\nمع خالص المحبة، "+gr+" و"+br+" 💌";
  if(tone==="short")return hi+"\nشكرًا من قلبنا إنكم نورتونا في فرحنا 💌 وجودكم كمّل الفرحة!\n— "+gr+" و"+br;
  return hi+"\nشكرًا من قلبنا على حضوركم فرحنا ومشاركتكم أجمل ليلة في حياتنا. وجودكم حوالينا هو اللي خلّى اليوم ده مميز فعلًا، ونتمنى نشوفكم دايمًا في الأفراح 🌸\nبحب، "+gr+" و"+br+" 💌";}
+function telegramShareUrl(text,url){return "https://t.me/share/url?url="+encodeURIComponent(String(url||""))+"&text="+encodeURIComponent(String(text||""));}
+function validPreviewPhoto(f){return !!f&&/^image\//.test(f.type||"")&&(f.size||0)<=15*1024*1024;}
 function tableCardsData(tables){return (Array.isArray(tables)?tables:[]).map(cleanTable).filter(t=>t.name)
  .map(t=>({name:t.name,cap:t.cap,used:tableUsed(t),guests:t.seats.map(x=>x.name+(x.count>1?" ("+x.count+")":""))}));}
-if(typeof module!=="undefined"&&module.exports){module.exports={ADS_CONFIG,ANALYTICS_CONFIG,HOUSE_ADS,OCCASIONS,adsConfigured,analyticsConfigured,clean,esc,isHttpsUrl,isMapsUrl,safePhoto,waNumber,validPhone,sign,encodeData,decodeData,normalize,validate,verifyPayload,eventTime,extrasOf,hasExtras,extras2Of,hasExtras2,extras3Of,hasExtras3,youtubeId,VERSES,THEMES,PRESETS,guestData,inviteText,reminderText,cleanGuest,guestsCsv,addSaved,RSVP_LABELS,guestStats,filterGuests,parseCsvRows,parseGuestsCsv,wishText,makeBackup,parseBackup,cleanTable,tableUsed,assignSeat,seatingStats,cleanBudget,budgetTotals,DEFAULT_CHECKLIST,checklistProgress,VENDOR_ROLES,cleanVendor,addVendor,cleanTimelineItem,sortTimeline,addTimelineItem,timelineConflicts,timelineText,DEFAULT_TIMELINE,thankYouText,tableCardsData};}
+if(typeof module!=="undefined"&&module.exports){module.exports={ADS_CONFIG,ANALYTICS_CONFIG,HOUSE_ADS,OCCASIONS,adsConfigured,analyticsConfigured,clean,esc,isHttpsUrl,isMapsUrl,safePhoto,waNumber,validPhone,sign,encodeData,decodeData,normalize,validate,verifyPayload,eventTime,extrasOf,hasExtras,extras2Of,hasExtras2,extras3Of,hasExtras3,youtubeId,VERSES,THEMES,PRESETS,guestData,inviteText,reminderText,cleanGuest,guestsCsv,addSaved,RSVP_LABELS,guestStats,filterGuests,parseCsvRows,parseGuestsCsv,wishText,makeBackup,parseBackup,cleanTable,tableUsed,assignSeat,seatingStats,cleanBudget,budgetTotals,DEFAULT_CHECKLIST,checklistProgress,VENDOR_ROLES,cleanVendor,addVendor,cleanTimelineItem,sortTimeline,addTimelineItem,timelineConflicts,timelineText,DEFAULT_TIMELINE,thankYouText,tableCardsData,telegramShareUrl,validPreviewPhoto};}
 </script>
 <script>
 "use strict";
@@ -1144,6 +1158,7 @@ function generate(d){
   ok.classList.add("show");
   const text="دعوة فرح "+d.groom+" و"+d.bride+" 💌\n"+link;
   $("waBtn").href="https://wa.me/?text="+encodeURIComponent(text);
+  $("tgBtn").href=telegramShareUrl("دعوة فرح "+d.groom+" و"+d.bride+" 💌",link);
   $("nativeShareBtn").onclick=async()=>{const sd={title:"دعوة فرح "+d.groom+" و"+d.bride,text:text,url:link};
     if(navigator.share){try{await navigator.share(sd);}catch(e){}}
     else{try{await navigator.clipboard.writeText(link);$("nativeShareBtn").textContent="اتنسخ ✓";setTimeout(()=>$("nativeShareBtn").textContent="مشاركة…",2000);}catch(e){}}};
@@ -1553,6 +1568,19 @@ function initPlanner(){
  $("copyThanksBtn").onclick=async()=>{if(!thanksMsg&&!makeThanks())return;
   try{await navigator.clipboard.writeText(thanksMsg);$("thanksCopyState").textContent="اتنسخت الرسالة ✓";}
   catch(e){$("thanksCopyState").textContent="النسخ ما نفعش في المتصفح ده، حدد النص وانسخه يدويًا.";}};
+ /* local photo preview (planner, collapsed, never uploaded) */
+ let previewUrls=[];
+ function clearPreview(){previewUrls.forEach(u=>{try{URL.revokeObjectURL(u);}catch(e){}});previewUrls=[];
+  $("photoPreviewGrid").innerHTML="";$("photoPreviewFiles").value="";$("photoPreviewState").textContent="";}
+ $("photoPreviewFiles").addEventListener("change",()=>{
+  const files=[...$("photoPreviewFiles").files].slice(0,24),good=files.filter(validPreviewPhoto);
+  clearPreviewKeepInput();
+  function clearPreviewKeepInput(){previewUrls.forEach(u=>{try{URL.revokeObjectURL(u);}catch(e){}});previewUrls=[];$("photoPreviewGrid").innerHTML="";}
+  good.forEach(f=>{const u=URL.createObjectURL(f);previewUrls.push(u);
+   const img=document.createElement("img");img.src=u;img.alt=f.name||"صورة للمعاينة";img.loading="lazy";
+   $("photoPreviewGrid").appendChild(img);});
+  $("photoPreviewState").textContent=good.length?`بتعاين ${good.length} صورة على جهازك بس.`:"اختار صور صالحة (لحد 15 ميجا للصورة).";});
+ $("clearPhotoPreviewBtn").onclick=clearPreview;
  renderTables();renderBudget();renderCheck();renderVendors();renderTimeline();
 }
 function initGuestFont(){let size=100;try{size=+localStorage.getItem("wi-font")||100;}catch(e){}
