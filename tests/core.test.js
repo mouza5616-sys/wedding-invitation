@@ -82,14 +82,14 @@ ok(C.reminderText(gd,"https://x.example/#abc","عائلة محمد").includes("�
   "reminder text has venue and link");
 ok(C.cleanGuest({name:"  أحمد  ",phone:"01012345678",count:99,status:"x"}).count===5
   &&C.cleanGuest({name:"أحمد",phone:"01012345678"}).phone==="201012345678","guest cleaned and count capped");
-const csv=C.guestsCsv([{name:'عائلة "محمد", الكبيرة',phone:"01012345678",count:3,status:"sent",link:"https://x.example/#a"},
+const csv=C.guestsCsv([{name:'عائلة "محمد", الكبيرة',phone:"01012345678",count:3,status:"sent",link:"https://dawatfarah.eu.org/#"+C.encodeData(gd)},
   {name:"سارة",phone:"",count:1,status:"pending",link:""}]);
 ok(csv.charCodeAt(0)===0xfeff&&csv.includes('"عائلة ""محمد"", الكبيرة"')&&csv.includes("اتبعتت")&&csv.includes("+201012345678"),
   "guests CSV escaped with BOM for Excel");
-let saved=C.addSaved([],{title:"فرح أحمد وسارة",date:"2027-01-01",link:"https://x.example/#1",ts:1});
-saved=C.addSaved(saved,{title:"فرح أحمد وسارة",date:"2027-01-01",link:"https://x.example/#1",ts:2});
+let saved=C.addSaved([],{title:"فرح أحمد وسارة",date:"2027-01-01",link:"https://dawatfarah.eu.org/#"+C.encodeData(gd),ts:1});
+saved=C.addSaved(saved,{title:"فرح أحمد وسارة",date:"2027-01-01",link:"https://dawatfarah.eu.org/#"+C.encodeData(gd),ts:2});
 ok(saved.length===1&&saved[0].ts===2,"saved invitations deduped by link");
-let many=[];for(let i=0;i<25;i++)many=C.addSaved(many,{title:"دعوة "+i,link:"https://x.example/#"+i,ts:i});
+let many=[];for(let i=0;i<25;i++)many=C.addSaved(many,{title:"دعوة "+i,link:"https://dawatfarah.eu.org/#"+C.encodeData(gd)+i,ts:i});
 ok(many.length===20&&many[0].title==="دعوة 24","saved invitations capped at 20, newest first");
 ok(!/adBanner|adsbygoogle/.test(html.split('id="managePanel"')[1].split('id="features"')[0]),"no ads in manage panel markup");
 console.log(`\n${n}/${n} tests passed (with presets/guests)`);
@@ -110,11 +110,11 @@ ok(st.total===3&&st.people===6&&st.yes===1&&st.yesPeople===2&&st.no===1&&st.wait
 ok(C.filterGuests(gl,"أحم","").length===1&&C.filterGuests(gl,"","yes")[0].name==="أحمد"
   &&C.filterGuests(gl,"0111","").length===1&&C.filterGuests(gl,"","none").length===0,"guest search/filter");
 ok(C.cleanGuest({name:"أحمد",rsvp:"maybe"}).rsvp===""&&C.cleanGuest({name:"أحمد",rsvp:"yes"}).rsvp==="yes","rsvp whitelist");
-const imp=C.parseGuestsCsv("\ufeffالاسم,واتساب,العدد,الحالة,تأكيد الحضور,رابط\r\n\"عائلة محمد, الكبيرة\",01012345678,4,اتبعتت,أكد الحضور,https://x.example/#a\r\nسارة,01112345678,2,لسه,,\r\nx,,1,,,\r\n");
+const imp=C.parseGuestsCsv("\ufeffالاسم,واتساب,العدد,الحالة,تأكيد الحضور,رابط\r\n\"عائلة محمد, الكبيرة\",01012345678,4,اتبعتت,أكد الحضور,https://dawatfarah.eu.org/#AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\r\nسارة,01112345678,2,لسه,,\r\nx,,1,,,\r\n");
 ok(imp.length===2&&imp[0].name==="عائلة محمد, الكبيرة"&&imp[0].rsvp==="yes"&&imp[0].status==="sent"&&imp[1].phone==="201112345678","CSV import with quotes/header/rsvp");
 const round=C.parseGuestsCsv(C.guestsCsv(gl));
 ok(round.length===3&&round[0].rsvp==="yes"&&round[2].rsvp==="no","CSV export/import roundtrip keeps RSVP");
-const bk=C.makeBackup({saved:[{title:"فرح",link:"https://x/#1"}],guests:gl,draft:{groom:"أحمد"}});
+const bk=C.makeBackup({saved:[{title:"فرح",link:"https://dawatfarah.eu.org/#"+C.encodeData(gd)}],guests:gl,draft:{groom:"أحمد"}});
 const bk2=C.parseBackup(JSON.stringify(bk));
 ok(bk2&&bk2.guests.length===3&&bk2.draft.groom==="أحمد"&&C.parseBackup("{}")===null&&C.parseBackup("garbage")===null,"backup JSON roundtrip + invalid rejected");
 ok(!/adBanner|adsbygoogle/.test(html.split('id="guestView"')[1].split('id="confirmDlg"')[0]),"still no ads in guest view");
@@ -207,3 +207,31 @@ ok(C.telegramShareUrl("دعوة فرح","https://example.com/#x").startsWith("ht
 ok(C.validPreviewPhoto({type:"image/png",size:1000})&&!C.validPreviewPhoto({type:"application/pdf",size:1000})&&!C.validPreviewPhoto({type:"image/png",size:99*1024*1024}),"preview photo validation");
 ok(html.includes("مش بتترفع لأي سيرفر"),"photo preview local-only stated");
 console.log(`\n${n}/${n} tests passed (with tabs, features restored quietly)`);
+
+// security audit round: CSV formulas, import validation, signed guest only, CSP, honest wording
+const fcsv=C.guestsCsv([{name:"=2+2",phone:"01012345678",count:1,link:"https://dawatfarah.eu.org/#"+C.encodeData(gd)},
+ {name:"@SUM(A1:A9)",phone:"",count:1},{name:"+cmd",phone:"",count:1},{name:"-cmd",phone:"",count:1}]);
+ok(fcsv.includes("'=2+2")&&fcsv.includes("'@SUM")&&fcsv.includes("'+cmd")&&fcsv.includes("'-cmd")&&fcsv.includes("'+201012345678"),
+  "CSV formula cells neutralized with apostrophe");
+const fimp=C.parseGuestsCsv(C.guestsCsv([{name:"عائلة محمد",phone:"01012345678",count:2,status:"sent",rsvp:"yes",
+  link:"https://dawatfarah.eu.org/#"+C.encodeData(gd)}]));
+ok(fimp.length===1&&fimp[0].phone==="201012345678"&&fimp[0].link.includes("#"),"CSV roundtrip survives formula sanitization");
+ok(C.parseGuestsCsv("الاسم,واتساب\nأحمد,123\nسارة,01012345678").length===1,"CSV import rejects invalid phone rows");
+ok(!C.isInviteLink("https://evil.example.com/")&&!C.isInviteLink("https://x.example/#short")
+  &&!C.isInviteLink("javascript:alert(1)")&&C.isInviteLink("https://dawatfarah.eu.org/#"+C.encodeData(gd)),
+  "invite link must be https with signed payload hash");
+ok(C.cleanGuest({name:"أحمد",link:"https://evil.example.com/"}).link==="","guest link to arbitrary https dropped");
+const bk3=C.parseBackup(JSON.stringify({app:"dawatfarah",v:1,
+  saved:[{title:"فرح",link:"https://evil.example.com/"},{title:"فرح2",link:"https://dawatfarah.eu.org/#"+C.encodeData(gd)}],
+  guests:[{name:"أحمد",phone:"01012345678",link:"https://evil.example.com/"}],
+  draft:{groom:"أحمد",evil:"<script>",cover:"yes",theme:"hacked",photo:"x".repeat(200000)}}));
+ok(bk3.saved.length===1&&bk3.guests[0].link===""&&bk3.draft.groom==="أحمد"&&!("evil" in bk3.draft)
+  &&bk3.draft.cover===undefined&&bk3.draft.theme===undefined&&bk3.draft.photo.length===120000,
+  "backup restore: saved/draft whitelisted and cleaned");
+ok(!html.includes('searchParams).get("to")')&&html.includes("unsigned ?to= ignored"),"unsigned ?to= guest name ignored");
+ok(html.includes("لا تثبت هوية العروسين")&&!html.includes("رابط سليم — البيانات غير معدّلة"),"honest fingerprint wording");
+for(const f of ["privacy.html","terms.html","404.html"]){
+  const t=require("fs").readFileSync(path.join(__dirname,"..",f),"utf8");
+  ok(t.includes("Content-Security-Policy")&&t.includes('name="referrer"'),f+" has CSP + referrer policy");
+}
+console.log(`\n${n}/${n} tests passed (with security audit fixes)`);

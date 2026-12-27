@@ -236,7 +236,7 @@ body.guest{padding-bottom:0}
 <section class="hero">
 <h1>دعوة زفافك… في رابط واحد أنيق</h1>
 <p>املأ البيانات، اختر التصميم، وابعت الرابط واتساب. عد تنازلي وخريطة وتأكيد حضور، مع بصمة سلامة تكشف أي تعديل في بيانات الدعوة.</p>
-<div class="badges"><span>✓ من غير حساب</span><span>✓ 6 تصميمات</span><span>✓ بصمة ضد التعديل</span><span>✓ يعمل على الموبايل</span></div>
+<div class="badges"><span>✓ من غير حساب</span><span>✓ 6 تصميمات</span><span>✓ بصمة كشف تعديل</span><span>✓ يعمل على الموبايل</span></div>
 </section>
 
 <main class="wrap" id="main" tabindex="-1">
@@ -481,7 +481,7 @@ body.guest{padding-bottom:0}
 </div>
 
 <section class="features" id="features" aria-label="المميزات">
-<article class="feature"><div class="ic">🛡️</div><h3>بصمة سلامة</h3><p>كل رابط له بصمة حسابية؛ لو حد عدّل الاسم أو التاريخ أو المكان، الدعوة مش هتفتح وهيظهر تحذير واضح.</p></article>
+<article class="feature"><div class="ic">🛡️</div><h3>بصمة سلامة</h3><p>كل رابط له بصمة حسابية تكشف تعديل الاسم أو التاريخ أو المكان بعد إنشائه، لكنها لا تثبت هوية من أنشأ الرابط؛ تحقق من العروسين مباشرة.</p></article>
 <article class="feature"><div class="ic">💬</div><h3>تأكيد حضور واتساب</h3><p>الضيف يدوس زرار واحد ويبعت تأكيده لرقمك، مع خريطة وإضافة للتقويم وعد تنازلي.</p></article>
 <article class="feature"><div class="ic">📋</div><h3>دعوات شخصية للضيوف</h3><p>قائمة ضيوف على جهازك: رابط شخصي لكل ضيف، تتبع تأكيد الحضور، بحث واستيراد وتصدير CSV، ونسخة احتياطية.</p></article>
 <article class="feature"><div class="ic">🎬</div><h3>فيديو وخريطة وهدايا</h3><p>فيديو يوتيوب، خريطة مضمنة، قائمة هدايا، أسئلة ضيوف، لغة عربي أو إنجليزي، ولون وخط مخصصين — كلها اختيارية.</p></article>
@@ -697,15 +697,19 @@ function reminderText(d,link,guestName){
     +"تذكير صغير 💌 فرح "+d.groom+" و"+d.bride+" يوم "+when
     +(d.venue?" في "+d.venue:"")+". مستنيينكم تنورونا!\n"+link;
 }
+function isInviteLink(u){u=String(u||"").trim();if(!isHttpsUrl(u)||u.length>9000)return false;
+  try{return /^[A-Za-z0-9_-]{20,}$/.test(new URL(u).hash.slice(1));}catch(e){return false;}}
 function cleanGuest(g){
   g=g||{};
   return {name:clean(g.name,40),phone:waNumber(g.phone),
     count:Math.min(5,Math.max(1,Number(g.count)||1)),
     status:g.status==="sent"?"sent":"pending",
     rsvp:["yes","no","wait"].includes(g.rsvp)?g.rsvp:"",
-    link:String(g.link||"").slice(0,9000)};
+    link:isInviteLink(g.link)?String(g.link).trim():""};
 }
-function csvCell(v){v=String(v==null?"":v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}
+function csvCell(v){v=String(v==null?"":v);
+  if(/^[\s\t\r]*[=+\-@]/.test(v))v="'"+v; /* neutralize spreadsheet formulas */
+  return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}
 function guestsCsv(guests){
   const rows=[["الاسم","واتساب","العدد","الحالة","تأكيد الحضور","رابط الدعوة الشخصي"]];
   (guests||[]).map(cleanGuest).forEach(g=>rows.push([g.name,g.phone?"+"+g.phone:"",g.count,
@@ -716,7 +720,7 @@ function guestsCsv(guests){
 function addSaved(list,entry){
   const out=(Array.isArray(list)?list:[]).filter(x=>x&&x.link!==entry.link);
   out.unshift({title:clean(entry.title,80),date:clean(entry.date,10),
-    link:String(entry.link||"").slice(0,9000),ts:Number(entry.ts)||Date.now()});
+    link:isInviteLink(entry.link)?String(entry.link).trim():"",ts:Number(entry.ts)||Date.now()});
   return out.slice(0,20);
 }
 const RSVP_LABELS={yes:"أكد الحضور ✓",no:"اعتذر",wait:"مستني رد","":"من غير رد"};
@@ -758,11 +762,12 @@ function parseGuestsCsv(text){
   const out=[];
   for(let i=start;i<rows.length&&out.length<300;i++){
     const r=rows[i];
-    const g=cleanGuest({name:r[0],phone:r[1]||"",count:parseInt(r[2],10)||1,
+    const un=v=>String(v||"").trim().replace(/^'(?=[=+\-@])/, "");
+    const g=cleanGuest({name:un(r[0]),phone:un(r[1]),count:parseInt(r[2],10)||1,
       status:/اتبعتت|sent/i.test(r[3]||"")?"sent":"pending",
       rsvp:/أكد|yes/i.test(r[4]||"")?"yes":/اعتذر|no/i.test(r[4]||"")?"no":/مستني|wait/i.test(r[4]||"")?"wait":"",
-      link:/^https:\/\//.test((r[5]||"").trim())?r[5].trim():""});
-    if(g.name.length>=2&&!hasBlocked(g.name))out.push(g);
+      link:isInviteLink(un(r[5]))?un(r[5]):""});
+    if(g.name.length>=2&&!hasBlocked(g.name)&&(!g.phone||validPhone(g.phone)))out.push(g);
   }
   return out;
 }
@@ -770,16 +775,30 @@ function wishText(d,name,msg){
   return "ألف مبروك يا "+d.groom+" و"+d.bride+" 🎉💌\n"+clean(msg,300)
     +(name?"\n— "+clean(name,40):"");
 }
+const DRAFT_FIELDS=["groom","bride","date","time","venue","address","maps","message","photo","rsvp",
+ "guestName","occasion","expiry","hosts","story","storyYear","dress","program","galleryUrls","doors",
+ "endTime","kids","parking","verse","music","video","giftText","giftLink","guestFaq","contactName",
+ "contactPhone","lang","font","accent"];
+function cleanDraft(o){
+  if(!o||typeof o!=="object"||Array.isArray(o))return null;
+  const out={};
+  DRAFT_FIELDS.forEach(f=>{if(typeof o[f]==="string")out[f]=o[f].slice(0,f==="photo"?120000:2000);});
+  ["cover","showCal","petals","embedMap","useAccent"].forEach(f=>{if(typeof o[f]==="boolean")out[f]=o[f];});
+  if(THEMES.includes(o.theme))out.theme=o.theme;
+  return out;
+}
+function cleanSaved(x){x=x||{};return{title:clean(x.title,80),date:clean(x.date,10),
+  link:isInviteLink(x.link)?String(x.link).trim():"",ts:Number(x.ts)||0};}
 function makeBackup(data){
   data=data||{};
   return {app:"dawatfarah",v:1,exportedAt:new Date().toISOString(),
-    saved:(Array.isArray(data.saved)?data.saved:[]).slice(0,20),
-    guests:(Array.isArray(data.guests)?data.guests:[]).map(cleanGuest).slice(0,300),
-    draft:(data.draft&&typeof data.draft==="object")?data.draft:null};
+    saved:(Array.isArray(data.saved)?data.saved:[]).map(cleanSaved).filter(x=>x.link).slice(0,20),
+    guests:(Array.isArray(data.guests)?data.guests:[]).map(cleanGuest).filter(g=>g.name.length>=2).slice(0,300),
+    draft:cleanDraft(data.draft)};
 }
 function parseBackup(text){
   let o;try{o=JSON.parse(String(text||""));}catch(e){return null;}
-  if(!o||o.app!=="dawatfarah"||o.v!==1)return null;
+  if(!o||typeof o!=="object"||Array.isArray(o)||o.app!=="dawatfarah"||o.v!==1)return null;
   return makeBackup(o);
 }
 
@@ -850,7 +869,7 @@ function telegramShareUrl(text,url){return "https://t.me/share/url?url="+encodeU
 function validPreviewPhoto(f){return !!f&&/^image\//.test(f.type||"")&&(f.size||0)<=15*1024*1024;}
 function tableCardsData(tables){return (Array.isArray(tables)?tables:[]).map(cleanTable).filter(t=>t.name)
  .map(t=>({name:t.name,cap:t.cap,used:tableUsed(t),guests:t.seats.map(x=>x.name+(x.count>1?" ("+x.count+")":""))}));}
-if(typeof module!=="undefined"&&module.exports){module.exports={ADS_CONFIG,ANALYTICS_CONFIG,HOUSE_ADS,OCCASIONS,adsConfigured,analyticsConfigured,clean,esc,isHttpsUrl,isMapsUrl,safePhoto,waNumber,validPhone,sign,encodeData,decodeData,normalize,validate,verifyPayload,eventTime,extrasOf,hasExtras,extras2Of,hasExtras2,extras3Of,hasExtras3,youtubeId,VERSES,THEMES,PRESETS,guestData,inviteText,reminderText,cleanGuest,guestsCsv,addSaved,RSVP_LABELS,guestStats,filterGuests,parseCsvRows,parseGuestsCsv,wishText,makeBackup,parseBackup,cleanTable,tableUsed,assignSeat,seatingStats,cleanBudget,budgetTotals,DEFAULT_CHECKLIST,checklistProgress,VENDOR_ROLES,cleanVendor,addVendor,cleanTimelineItem,sortTimeline,addTimelineItem,timelineConflicts,timelineText,DEFAULT_TIMELINE,thankYouText,tableCardsData,telegramShareUrl,validPreviewPhoto};}
+if(typeof module!=="undefined"&&module.exports){module.exports={ADS_CONFIG,ANALYTICS_CONFIG,HOUSE_ADS,OCCASIONS,adsConfigured,analyticsConfigured,clean,esc,isHttpsUrl,isMapsUrl,safePhoto,waNumber,validPhone,sign,encodeData,decodeData,normalize,validate,verifyPayload,eventTime,extrasOf,hasExtras,extras2Of,hasExtras2,extras3Of,hasExtras3,youtubeId,VERSES,THEMES,PRESETS,guestData,inviteText,reminderText,cleanGuest,guestsCsv,addSaved,RSVP_LABELS,guestStats,filterGuests,parseCsvRows,parseGuestsCsv,wishText,makeBackup,parseBackup,cleanTable,tableUsed,assignSeat,seatingStats,cleanBudget,budgetTotals,DEFAULT_CHECKLIST,checklistProgress,VENDOR_ROLES,cleanVendor,addVendor,cleanTimelineItem,sortTimeline,addTimelineItem,timelineConflicts,timelineText,DEFAULT_TIMELINE,thankYouText,tableCardsData,telegramShareUrl,validPreviewPhoto,isInviteLink,csvCell,cleanDraft,cleanSaved};}
 </script>
 <script>
 "use strict";
@@ -933,7 +952,7 @@ function inviteHTML(d,guest,guestName){
     +(validPhone(d.contactPhone)?'<div class="guest-actions"><a class="btn btn-ghost" href="tel:+'+esc(d.contactPhone)+'">'+(en?"Call":"اتصال")+'</a>'
       +'<a class="btn btn-wa" target="_blank" rel="noopener noreferrer" href="https://wa.me/'+esc(d.contactPhone)+'">WhatsApp</a></div>':"")+'</section>';
   if(guest){
-    h+='<div><span class="seal">🛡️ رابط سليم — البيانات غير معدّلة</span></div>';
+    h+='<div><span class="seal">🛡️ البيانات مطابقة للرابط الأصلي — لا تثبت هوية العروسين</span></div>';
     h+='<div class="guest-actions">';
     h+='<a class="btn btn-ghost" target="_blank" rel="noopener noreferrer" href="'+esc(maps)+'">فتح الخريطة</a>';
     if(dt){h+='<button class="btn btn-ghost" type="button" id="icsBtn">أضف للتقويم</button>';
@@ -1028,11 +1047,11 @@ function initGuest(raw){
   document.body.classList.add("guest");$("builderView").style.display="none";$("guestView").style.display="block";
   const g=$("guestInvite");
   const res=verifyPayload(raw);
-  const guestName=(res.ok&&res.data.guest)?res.data.guest:(new URLSearchParams(location.search).get("to")||"");
+  const guestName=res.ok?res.data.guest:""; /* unsigned ?to= ignored: signed guest name only */
   if(!res.ok){
     g.className="invite theme-gold";
     const msg=res.reason==="expired"?"انتهت صلاحية رابط الدعوة ده. تواصل مع العروسين لو محتاج التفاصيل."
-      :"رابط الدعوة ده غير سليم أو تم تعديل بياناته، فمش هنعرضه. اطلب الرابط الأصلي من العروسين مباشرة.";
+      :"رابط الدعوة ده بياناته غير مطابقة أو تم تعديلها، فمش هنعرضه. اطلب الرابط الأصلي من العروسين مباشرة.";
     g.innerHTML='<div class="names">⚠️ دعوة غير متاحة</div><p class="msg">'+esc(msg)+'</p>';
     document.title="دعوة غير متاحة";
     return;
@@ -1154,7 +1173,7 @@ function generate(d){
   const box=$("shareLink");box.style.display="block";box.textContent=link;
   $("shareActions").style.display="flex";
   const ok=$("shareOk");
-  ok.textContent="اتعمل الرابط ببصمة سلامة ✓"+(link.length>4000?" تنبيه: الرابط طويل، بعض التطبيقات ممكن تقصه.":"");
+  ok.textContent="اتعمل الرابط ببصمة كشف تعديل ✓ (لا تثبت هوية العروسين)"+(link.length>4000?" تنبيه: الرابط طويل، بعض التطبيقات ممكن تقصه.":"");
   ok.classList.add("show");
   const text="دعوة فرح "+d.groom+" و"+d.bride+" 💌\n"+link;
   $("waBtn").href="https://wa.me/?text="+encodeURIComponent(text);
