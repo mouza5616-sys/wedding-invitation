@@ -33,11 +33,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#0c2340;--gold:#c9a227;--gold2:#e8cf7a;--cream:#faf7f0;--ink:#1d2430;--muted:#667085;--line:#e7dfd0;--ok:#137547;--bad:#b42318;--card:#fff;--radius:18px;--shadow:0 18px 45px rgba(12,35,64,.12)}
+:root{--navy:#0c2340;--gold:#c9a227;--gold2:#e8cf7a;--cream:#faf7f0;--ink:#1d2430;--muted:#4f5b6d;--line:#e7dfd0;--ok:#137547;--bad:#b42318;--card:#fff;--radius:18px;--shadow:0 18px 45px rgba(12,35,64,.12)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;font-family:Cairo,system-ui,-apple-system,sans-serif;background:var(--cream);color:var(--ink);line-height:1.7}
 a{color:var(--navy)}button,input,select,textarea{font:inherit}
-:focus-visible{outline:3px solid var(--gold2);outline-offset:2px;border-radius:8px}
+:focus-visible{outline:3px solid #0c2340;outline-offset:2px;border-radius:8px;box-shadow:0 0 0 5px var(--gold2)}
 .skip{position:absolute;inset-inline-start:12px;top:-60px;background:var(--navy);color:#fff;padding:8px 16px;border-radius:10px;z-index:50}
 .skip:focus{top:12px}
 header.top{position:sticky;top:0;z-index:20;background:rgba(250,247,240,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
@@ -211,7 +211,15 @@ body.guest{padding-bottom:0}
 .table-card{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fffdf7}
 .table-card h4{margin:.1em 0}.cap{height:8px;background:#eee;border-radius:99px;overflow:hidden}.cap i{display:block;height:100%;background:var(--gold)}
 .photo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}.photo-grid img{width:100%;height:110px;object-fit:cover;border-radius:12px}
-.fontctl{display:flex;gap:8px;justify-content:center;margin:10px}.fontctl button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px 14px;cursor:pointer;font-weight:700}
+.fontctl{display:flex;gap:8px;justify-content:center;margin:10px}.fontctl button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px 14px;cursor:pointer;font-weight:700;min-width:48px;min-height:48px}
+.icon-btn{min-width:44px;min-height:44px;border:1px solid var(--line);background:#fff;border-radius:10px;cursor:pointer;font-weight:900}
+.vendor-item,.timeline-item{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0;background:#fff}
+.vendor-item .grow,.timeline-item .grow{flex:1;min-width:160px}.vendor-item .btn,.timeline-item .btn{padding:9px 14px;min-height:44px;font-size:.9rem}
+.timeline-item time{font-weight:900;direction:ltr;min-width:58px}.warnbox{background:#fffaeb;border:1px solid #fedf89;color:#93370d;border-radius:12px;padding:10px 14px;font-weight:700}
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:12px}
+.place-card{border:2px solid var(--gold);border-radius:16px;padding:22px 16px;text-align:center;background:#fffdf7;break-inside:avoid}
+.place-card h4{font-family:Amiri,serif;font-size:1.6rem;margin:.1em 0;color:var(--navy)}.place-card ul{list-style:none;padding:0;margin:8px 0}
+@media print{body.printing-cards header.top,body.printing-cards .hero,body.printing-cards #builder,body.printing-cards #managePanel,body.printing-cards .features,body.printing-cards .faq,body.printing-cards footer,body.printing-cards #plannerPanel>*:not(#tableCardsWrap){display:none!important}body.printing-cards #plannerPanel{box-shadow:none;border:0;padding:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -229,7 +237,7 @@ body.guest{padding-bottom:0}
 <div class="badges"><span>✓ من غير حساب</span><span>✓ 6 تصميمات</span><span>✓ بصمة ضد التعديل</span><span>✓ يعمل على الموبايل</span></div>
 </section>
 
-<main class="wrap" id="main">
+<main class="wrap" id="main" tabindex="-1">
 <div class="grid" id="builder">
 <section class="panel" id="builderPanel" aria-label="بيانات الدعوة">
 <h2>بيانات الدعوة <span class="demo" id="demoBadge">البيانات الحالية مثال تجريبي</span></h2>
@@ -396,7 +404,7 @@ body.guest{padding-bottom:0}
 
 <section class="panel" id="plannerPanel" aria-label="مخطط الفرح" style="margin-top:22px">
 <h2>مخطط الفرح 🪑💰</h2>
-<p class="hint">أدوات على جهازك بس: طاولات الجلوس، الميزانية، قائمة التجهيزات، ومعاينة صور. مفيش حاجة بتتبعت لسيرفر.</p>
+<p class="hint">أدوات على جهازك بس: طاولات الجلوس وبطاقاتها، الميزانية، قائمة التجهيزات، معاينة صور، جهات اتصال الموردين، جدول يوم الفرح، ورسائل شكر. مفيش حاجة بتتبعت لسيرفر.</p>
 <h3>طاولات الجلوس</h3>
 <div class="row"><div><label for="tName">اسم الطاولة</label><input id="tName" maxlength="40" placeholder="طاولة العائلة"></div>
 <div><label for="tCap">سعتها (أفراد)</label><input id="tCap" type="number" min="1" max="30" value="8"></div>
@@ -418,9 +426,42 @@ body.guest{padding-bottom:0}
 <h3>قائمة التجهيزات ✅</h3><div id="checkList"></div>
 <p class="hint" id="checkProgress" aria-live="polite"></p>
 <h3>معاينة صور الفرح 📸</h3>
-<p class="hint">اختار صور من جهازك تشوفها هنا بس — مش بتترفع ولا بتتشارك، وبتختفي لما تقفل الصفحة.</p>
-<input id="photoPreviewFiles" type="file" accept="image/*" multiple>
+<p class="hint" id="photoPreviewHint">اختار صور من جهازك تشوفها هنا بس — مش بتترفع ولا بتتشارك، وبتختفي لما تقفل الصفحة.</p>
+<label for="photoPreviewFiles">اختار صور للمعاينة المحلية</label><input id="photoPreviewFiles" type="file" accept="image/*" multiple aria-describedby="photoPreviewHint">
 <div class="photo-grid" id="photoPreview" style="margin-top:10px"></div>
+<div id="tableCardsWrap"><h3>بطاقات الطاولات للطباعة 🖨️</h3>
+<p class="hint">بطاقة أنيقة لكل طاولة بأسماء الجالسين عليها، جاهزة للطباعة أو الحفظ PDF من متصفحك.</p>
+<div class="actions"><button class="btn btn-ghost" id="makeCardsBtn" type="button">اعرض البطاقات</button><button class="btn btn-ghost" id="printCardsBtn" type="button">🖨️ اطبع البطاقات بس</button></div>
+<div class="cards-grid" id="tableCards" aria-live="polite"></div></div>
+<h3>جهات اتصال الموردين 📇</h3>
+<p class="hint">القاعة والمصور والكوافير وكل اللي هتحتاج تكلمهم يوم الفرح، في مكان واحد على جهازك.</p>
+<div class="row"><div><label for="vRole">الدور</label><select id="vRole"><option>القاعة</option><option>المصور</option><option>الكوافير</option><option>الدي جي / الفرقة</option><option>العربية</option><option>الورد والكوشة</option><option>التورتة</option><option>أخرى</option></select></div>
+<div><label for="vName">الاسم</label><input id="vName" maxlength="40" placeholder="مثال: أستاذ كريم"></div></div>
+<div class="row"><div><label for="vPhone">رقم الموبايل (واتساب)</label><input id="vPhone" maxlength="20" placeholder="01xxxxxxxxx" dir="ltr" inputmode="tel"></div>
+<div><label for="vNote">ملحوظة (اختياري)</label><input id="vNote" maxlength="80" placeholder="مثال: يوصل الساعة 6"></div></div>
+<div class="actions"><button class="btn btn-ghost" id="addVendorBtn" type="button">➕ ضيف جهة اتصال</button></div>
+<div class="err" id="vendorErr" role="alert"></div>
+<div id="vendorList"></div>
+<h3>جدول يوم الفرح ⏰</h3>
+<p class="hint">رتّب يومك بالساعة، وهننبهك لو فقرتين اتداخلوا في الوقت. تقدر تبدأ بقالب جاهز وتعدل عليه.</p>
+<div class="row"><div><label for="tlTime">الوقت</label><input id="tlTime" type="time" value="18:00"></div>
+<div><label for="tlDur">المدة (دقيقة)</label><input id="tlDur" type="number" min="5" max="480" value="60"></div></div>
+<div class="row"><div><label for="tlTitle">الفقرة</label><input id="tlTitle" maxlength="60" placeholder="مثال: جلسة تصوير"></div>
+<div><label for="tlWho">المسؤول / مع مين (اختياري)</label><input id="tlWho" maxlength="40" placeholder="مثال: المصور"></div></div>
+<div class="actions"><button class="btn btn-ghost" id="addTimelineBtn" type="button">➕ ضيف فقرة</button><button class="btn btn-ghost" id="timelineTemplateBtn" type="button">ابدأ بقالب جاهز</button><button class="btn btn-ghost" id="copyTimelineBtn" type="button">📋 انسخ الجدول كنص</button></div>
+<div class="err" id="timelineErr" role="alert"></div>
+<div id="timelineWarn" aria-live="polite"></div>
+<div id="timelineList"></div>
+<p class="hint" id="timelineCopyState" aria-live="polite"></p>
+<h3>رسائل شكر للضيوف 💌</h3>
+<p class="hint">بعد الفرح، ابعت شكر أنيق لكل ضيف باسمه. اختار الأسلوب وانسخ الرسالة أو ابعتها واتساب.</p>
+<div class="row"><div><label for="tyGuest">اسم الضيف</label><input id="tyGuest" maxlength="40" placeholder="مثال: عائلة محمد"></div>
+<div><label for="tyTone">الأسلوب</label><select id="tyTone"><option value="warm">ودود ودافئ</option><option value="formal">رسمي وأنيق</option><option value="short">قصير وخفيف</option></select></div></div>
+<div><label for="tyPhone">رقم واتساب الضيف (اختياري، للإرسال المباشر)</label><input id="tyPhone" maxlength="20" placeholder="01xxxxxxxxx" dir="ltr" inputmode="tel"></div>
+<div class="actions"><button class="btn btn-ghost" id="makeThanksBtn" type="button">✨ اعمل الرسالة</button><button class="btn btn-ghost" id="copyThanksBtn" type="button">📋 انسخ الرسالة</button><a class="btn btn-wa" id="waThanksBtn" target="_blank" rel="noopener noreferrer" style="display:none">ابعت واتساب</a></div>
+<div class="err" id="thanksErr" role="alert"></div>
+<div class="summary-box" id="thanksOut" aria-live="polite" style="display:none;white-space:pre-line"></div>
+<p class="hint" id="thanksCopyState" aria-live="polite"></p>
 </section>
 
 <section class="features" id="features" aria-label="المميزات">
@@ -429,7 +470,7 @@ body.guest{padding-bottom:0}
 <article class="feature"><div class="ic">📋</div><h3>دعوات شخصية للضيوف</h3><p>قائمة ضيوف على جهازك: رابط شخصي لكل ضيف، تتبع تأكيد الحضور، بحث واستيراد وتصدير CSV، ونسخة احتياطية.</p></article>
 <article class="feature"><div class="ic">🎬</div><h3>فيديو وخريطة وهدايا</h3><p>فيديو يوتيوب، خريطة مضمنة، قائمة هدايا، أسئلة ضيوف، لغة عربي أو إنجليزي، ولون وخط مخصصين — كلها اختيارية.</p></article>
 <article class="feature"><div class="ic">📷</div><h3>QR وبطاقة صورة</h3><p>كود QR وبطاقة دعوة كصورة يتعملوا على جهازك على طول، من غير ما رابطك يتبعت لأي خدمة خارجية.</p></article>
-<article class="feature"><div class="ic">🪑</div><h3>مخطط فرح كامل</h3><p>طاولات جلوس بسعة وتنبيه امتلاء، ميزانية، قائمة تجهيزات، ومعاينة صور — كلها على جهازك.</p></article>
+<article class="feature"><div class="ic">🪑</div><h3>مخطط فرح كامل</h3><p>طاولات جلوس وبطاقات طباعة، ميزانية، تجهيزات، جهات اتصال الموردين، جدول يوم الفرح بتنبيه تعارض، ورسائل شكر — كلها على جهازك.</p></article>
 </section>
 
 
@@ -449,13 +490,13 @@ body.guest{padding-bottom:0}
 <div class="consent" id="consentBar"><span>بنستخدم إعلانات Google لدعم الخدمة المجانية، وقد تستخدم ملفات تعريف ارتباط. راجع <a href="privacy.html" style="color:#e8cf7a">الخصوصية</a>.</span><button id="consentOk">موافق</button></div>
 </div>
 
-<div id="guestView" role="main">
+<section id="guestView" aria-label="دعوة الضيف">
 <div class="fontctl no-print" role="group" aria-label="حجم الخط"><button id="fontMinus" type="button" aria-label="تصغير الخط">A−</button><button id="fontPlus" type="button" aria-label="تكبير الخط">A+</button></div>
 <div class="invite theme-gold" id="guestInvite"></div>
 <p class="hint no-print" style="text-align:center;margin-top:16px">
 <a href="#" id="reportLink">الإبلاغ عن دعوة مسيئة أو منتحلة</a> ·
 عايز تعمل دعوة فرحك؟ <a href="./">اصنع رابطك من هنا</a></p>
-</div>
+</section>
 
 <dialog id="confirmDlg" aria-labelledby="confirmTitle">
 <div class="modal">
@@ -748,7 +789,52 @@ const DEFAULT_CHECKLIST=["حجز القاعة","البدلة والفستان","
 function checklistProgress(done){const d=Array.isArray(done)?done:[];const total=DEFAULT_CHECKLIST.length;
  const n=DEFAULT_CHECKLIST.filter(x=>d.includes(x)).length;return{done:n,total,pct:total?Math.round(n/total*100):0};}
 function validPreviewPhoto(f){return !!f&&/^image\/(jpeg|png|webp|gif)$/.test(f.type||"")&&(f.size||0)<=15*1024*1024;}
-if(typeof module!=="undefined"&&module.exports){module.exports={ADS_CONFIG,ANALYTICS_CONFIG,HOUSE_ADS,OCCASIONS,adsConfigured,analyticsConfigured,clean,esc,isHttpsUrl,isMapsUrl,safePhoto,waNumber,validPhone,sign,encodeData,decodeData,normalize,validate,verifyPayload,eventTime,extrasOf,hasExtras,extras2Of,hasExtras2,extras3Of,hasExtras3,youtubeId,VERSES,THEMES,PRESETS,guestData,inviteText,reminderText,cleanGuest,guestsCsv,addSaved,RSVP_LABELS,guestStats,filterGuests,parseCsvRows,parseGuestsCsv,wishText,makeBackup,parseBackup,cleanTable,tableUsed,assignSeat,seatingStats,cleanBudget,budgetTotals,DEFAULT_CHECKLIST,checklistProgress,validPreviewPhoto};}
+const VENDOR_ROLES=["القاعة","المصور","الكوافير","الدي جي / الفرقة","العربية","الورد والكوشة","التورتة","أخرى"];
+function cleanVendor(v){v=v||{};return{role:VENDOR_ROLES.includes(v.role)?v.role:"أخرى",
+ name:clean(v.name,40),phone:waNumber(v.phone),note:clean(v.note,80)};}
+function addVendor(list,v){const rows=(Array.isArray(list)?list:[]).map(cleanVendor);const row=cleanVendor(v);
+ if(!row.name)return{ok:false,error:"اكتب اسم جهة الاتصال"};
+ if(hasBlocked(row.name+" "+row.note))return{ok:false,error:"فيه محتوى غير مسموح في الاسم أو الملحوظة"};
+ if(!validPhone(row.phone))return{ok:false,error:"رقم الموبايل غير صحيح"};
+ if(rows.some(x=>x.phone===row.phone))return{ok:false,error:"الرقم ده متسجل عندك خلاص"};
+ if(rows.length>=50)return{ok:false,error:"وصلت للحد الأقصى (50 جهة اتصال)"};
+ rows.push(row);return{ok:true,vendors:rows};}
+function cleanTimelineItem(it){it=it||{};const t=clean(it.time,5);
+ return{time:/^\d{2}:\d{2}$/.test(t)?t:"",dur:Math.min(480,Math.max(5,parseInt(it.dur,10)||60)),
+ title:clean(it.title,60),who:clean(it.who,40)};}
+function timelineMinutes(t){const m=/^(\d{2}):(\d{2})$/.exec(t||"");return m?(+m[1])*60+(+m[2]):null;}
+function sortTimeline(list){return (Array.isArray(list)?list:[]).map(cleanTimelineItem).filter(x=>x.time&&x.title)
+ .sort((a,b)=>timelineMinutes(a.time)-timelineMinutes(b.time));}
+function addTimelineItem(list,it){const row=cleanTimelineItem(it);
+ if(!row.time)return{ok:false,error:"اختار وقت الفقرة"};
+ if(!row.title)return{ok:false,error:"اكتب اسم الفقرة"};
+ if(hasBlocked(row.title+" "+row.who))return{ok:false,error:"فيه محتوى غير مسموح في الفقرة"};
+ const rows=sortTimeline(list);
+ if(rows.length>=40)return{ok:false,error:"وصلت للحد الأقصى (40 فقرة)"};
+ rows.push(row);return{ok:true,items:sortTimeline(rows)};}
+function timelineConflicts(list){const rows=sortTimeline(list),out=[];
+ for(let i=0;i<rows.length;i++)for(let j=i+1;j<rows.length;j++){
+  const a=timelineMinutes(rows[i].time),b=timelineMinutes(rows[j].time);
+  if(b<a+rows[i].dur)out.push({a:rows[i].title,b:rows[j].title});}
+ return out;}
+function timelineText(list,groom,bride){const rows=sortTimeline(list);
+ const head="جدول يوم فرح "+clean(groom,40)+" و"+clean(bride,40)+" ⏰";
+ return [head].concat(rows.map(x=>"• "+x.time+" — "+x.title+" ("+x.dur+" دقيقة)"+(x.who?" · "+x.who:""))).join("\n");}
+const DEFAULT_TIMELINE=[{time:"15:00",dur:120,title:"الكوافير والتجهيز",who:"العروسة"},
+ {time:"17:00",dur:60,title:"جلسة التصوير",who:"المصور"},
+ {time:"18:30",dur:30,title:"الوصول للقاعة",who:"العربية"},
+ {time:"19:00",dur:60,title:"استقبال الضيوف",who:""},
+ {time:"20:00",dur:60,title:"الزفة",who:"الدي جي / الفرقة"},
+ {time:"21:00",dur:60,title:"العشاء",who:"القاعة"},
+ {time:"22:00",dur:60,title:"التورتة والختام",who:""}];
+function thankYouText(guest,tone,groom,bride){const g=clean(guest,40),gr=clean(groom,40)||"العريس",br=clean(bride,40)||"العروسة";
+ const hi=g?"أهلًا يا "+g+" 🌸":"أهلًا بيكم 🌸";
+ if(tone==="formal")return hi+"\nنتقدم بخالص الشكر والتقدير لحضوركم حفل زفافنا ومشاركتكم فرحتنا. وجودكم كان له أطيب الأثر في قلوبنا، ونسأل الله أن يديم عليكم الأفراح.\nمع خالص المحبة، "+gr+" و"+br+" 💌";
+ if(tone==="short")return hi+"\nشكرًا من قلبنا إنكم نورتونا في فرحنا 💌 وجودكم كمّل الفرحة!\n— "+gr+" و"+br;
+ return hi+"\nشكرًا من قلبنا على حضوركم فرحنا ومشاركتكم أجمل ليلة في حياتنا. وجودكم حوالينا هو اللي خلّى اليوم ده مميز فعلًا، ونتمنى نشوفكم دايمًا في الأفراح 🌸\nبحب، "+gr+" و"+br+" 💌";}
+function tableCardsData(tables){return (Array.isArray(tables)?tables:[]).map(cleanTable).filter(t=>t.name)
+ .map(t=>({name:t.name,cap:t.cap,used:tableUsed(t),guests:t.seats.map(x=>x.name+(x.count>1?" ("+x.count+")":""))}));}
+if(typeof module!=="undefined"&&module.exports){module.exports={ADS_CONFIG,ANALYTICS_CONFIG,HOUSE_ADS,OCCASIONS,adsConfigured,analyticsConfigured,clean,esc,isHttpsUrl,isMapsUrl,safePhoto,waNumber,validPhone,sign,encodeData,decodeData,normalize,validate,verifyPayload,eventTime,extrasOf,hasExtras,extras2Of,hasExtras2,extras3Of,hasExtras3,youtubeId,VERSES,THEMES,PRESETS,guestData,inviteText,reminderText,cleanGuest,guestsCsv,addSaved,RSVP_LABELS,guestStats,filterGuests,parseCsvRows,parseGuestsCsv,wishText,makeBackup,parseBackup,cleanTable,tableUsed,assignSeat,seatingStats,cleanBudget,budgetTotals,DEFAULT_CHECKLIST,checklistProgress,validPreviewPhoto,VENDOR_ROLES,cleanVendor,addVendor,cleanTimelineItem,sortTimeline,addTimelineItem,timelineConflicts,timelineText,DEFAULT_TIMELINE,thankYouText,tableCardsData};}
 </script>
 <script>
 "use strict";
@@ -1398,12 +1484,12 @@ function initPlanner(){
  function renderTables(){const st=seatingStats(tables);
   $("seatStats").textContent=tables.length?`الطاولات: ${st.tables} · السعة: ${st.cap} · المتسكنين: ${st.seated} · أماكن فاضية: ${st.cap-st.seated}`:"";
   $("seatTable").innerHTML=tables.map((t,i)=>`<option value="${i}">${esc(t.name)} (${tableUsed(t)}/${t.cap})</option>`).join("");
-  $("tableList").innerHTML=tables.map((t,i)=>{const u=tableUsed(t);return `<div class="table-card"><h4>${esc(t.name)} — ${u}/${t.cap}</h4><div class="cap"><i style="width:${Math.min(100,u/t.cap*100)}%"></i></div><ul>${t.seats.map((x,j)=>`<li>${esc(x.name)} (${x.count}) <button type="button" data-unseat="${i}:${j}" aria-label="إزالة ${esc(x.name)}">✕</button></li>`).join("")||"<li>فاضية</li>"}</ul><button type="button" class="btn btn-ghost" data-deltable="${i}">مسح الطاولة</button></div>`;}).join("")||'<p class="hint">لسه مفيش طاولات.</p>';
+  $("tableList").innerHTML=tables.map((t,i)=>{const u=tableUsed(t);return `<div class="table-card"><h4>${esc(t.name)} — ${u}/${t.cap}</h4><div class="cap"><i style="width:${Math.min(100,u/t.cap*100)}%"></i></div><ul>${t.seats.map((x,j)=>`<li>${esc(x.name)} (${x.count}) <button type="button" class="icon-btn" data-unseat="${i}:${j}" aria-label="إزالة ${esc(x.name)}">✕</button></li>`).join("")||"<li>فاضية</li>"}</ul><button type="button" class="btn btn-ghost" data-deltable="${i}">مسح الطاولة</button></div>`;}).join("")||'<p class="hint">لسه مفيش طاولات.</p>';
   $("tableList").querySelectorAll("[data-unseat]").forEach(b=>b.onclick=()=>{const[a,c]=b.dataset.unseat.split(":").map(Number);tables[a].seats.splice(c,1);storeJson("wi-tables",tables);renderTables();});
   $("tableList").querySelectorAll("[data-deltable]").forEach(b=>b.onclick=()=>{tables.splice(+b.dataset.deltable,1);storeJson("wi-tables",tables);renderTables();});}
  function renderBudget(){const t=budgetTotals(budget);
   $("budgetStats").textContent=t.rows.length?`المخطط: ${money(t.plan)} جنيه · المدفوع: ${money(t.paid)} · الباقي: ${money(t.left)}`:"";
-  $("budgetList").innerHTML=t.rows.map((r,i)=>`<p>${esc(r.item)}: مخطط ${money(r.plan)} / مدفوع ${money(r.paid)} <button type="button" data-delbudget="${i}" aria-label="مسح ${esc(r.item)}">✕</button></p>`).join("");
+  $("budgetList").innerHTML=t.rows.map((r,i)=>`<p>${esc(r.item)}: مخطط ${money(r.plan)} / مدفوع ${money(r.paid)} <button type="button" class="icon-btn" data-delbudget="${i}" aria-label="مسح ${esc(r.item)}">✕</button></p>`).join("");
   $("budgetList").querySelectorAll("[data-delbudget]").forEach(b=>b.onclick=()=>{budget.splice(+b.dataset.delbudget,1);storeJson("wi-budget",budget);renderBudget();});}
  function renderCheck(){const p=checklistProgress(done);
   $("checkList").innerHTML=DEFAULT_CHECKLIST.map(x=>`<label class="check"><input type="checkbox" data-check="${esc(x)}" ${done.includes(x)?"checked":""}><span>${esc(x)}</span></label>`).join("");
@@ -1420,7 +1506,55 @@ function initPlanner(){
   if(!r.item)return;budget.push(r);storeJson("wi-budget",budget);["bItem","bPlan","bPaid"].forEach(id=>$(id).value="");renderBudget();};
  $("photoPreviewFiles").addEventListener("change",e=>{const files=[...e.target.files].filter(validPreviewPhoto).slice(0,24);
   $("photoPreview").innerHTML="";files.forEach(f=>{const img=document.createElement("img");img.alt="صورة معاينة محلية";img.loading="lazy";img.src=URL.createObjectURL(f);$("photoPreview").appendChild(img);});});
- renderTables();renderBudget();renderCheck();
+ /* printable table cards */
+ function renderCards(){const cards=tableCardsData(tables);
+  $("tableCards").innerHTML=cards.length?cards.map(c=>`<div class="place-card"><div aria-hidden="true">❦</div><h4>${esc(c.name)}</h4><p class="hint">${c.used} من ${c.cap} أفراد</p><ul>${c.guests.map(g=>`<li>${esc(g)}</li>`).join("")||"<li>لسه فاضية</li>"}</ul></div>`).join("")
+   :'<p class="hint">ضيف طاولات الأول من قسم طاولات الجلوس فوق، وبعدين اعرض البطاقات.</p>';}
+ $("makeCardsBtn").onclick=renderCards;
+ $("printCardsBtn").onclick=()=>{renderCards();document.body.classList.add("printing-cards");window.print();};
+ window.addEventListener("afterprint",()=>document.body.classList.remove("printing-cards"));
+ /* vendor contacts */
+ let vendors=loadJson("wi-vendors",[]).map(cleanVendor);
+ function renderVendors(){$("vendorList").innerHTML=vendors.length?vendors.map((v,i)=>`<div class="vendor-item"><div class="grow"><b>${esc(v.role)}</b> — ${esc(v.name)}<br><span class="hint" dir="ltr">+${esc(v.phone)}</span>${v.note?`<br><span class="hint">${esc(v.note)}</span>`:""}</div><a class="btn btn-wa" target="_blank" rel="noopener noreferrer" href="https://wa.me/${esc(v.phone)}" aria-label="واتساب ${esc(v.name)}">واتساب</a><a class="btn btn-ghost" href="tel:+${esc(v.phone)}" aria-label="اتصال بـ${esc(v.name)}">اتصال</a><button type="button" class="icon-btn" data-delvendor="${i}" aria-label="مسح ${esc(v.name)}">✕</button></div>`).join("")
+   :'<p class="hint">لسه مفيش جهات اتصال. ضيف القاعة والمصور وكل اللي هتحتاجهم.</p>';
+  $("vendorList").querySelectorAll("[data-delvendor]").forEach(b=>b.onclick=()=>{vendors.splice(+b.dataset.delvendor,1);storeJson("wi-vendors",vendors);renderVendors();});}
+ $("addVendorBtn").onclick=()=>{const r=addVendor(vendors,{role:$("vRole").value,name:$("vName").value,phone:$("vPhone").value,note:$("vNote").value});
+  if(!r.ok){showErr($("vendorErr"),[r.error]);return;}showErr($("vendorErr"),[]);
+  vendors=r.vendors;storeJson("wi-vendors",vendors);["vName","vPhone","vNote"].forEach(id=>$(id).value="");renderVendors();};
+ /* day-of timeline */
+ let timeline=sortTimeline(loadJson("wi-timeline",[]));
+ function renderTimeline(){const conf=timelineConflicts(timeline);
+  $("timelineWarn").innerHTML=conf.length?`<p class="warnbox" role="alert">⚠️ تعارض في الوقت: ${conf.map(c=>esc(c.a)+" بتتداخل مع "+esc(c.b)).join("، ")}. راجع المواعيد أو المدد.</p>`:"";
+  $("timelineList").innerHTML=timeline.length?timeline.map((x,i)=>`<div class="timeline-item"><time>${esc(x.time)}</time><div class="grow"><b>${esc(x.title)}</b> <span class="hint">(${x.dur} دقيقة)${x.who?" · "+esc(x.who):""}</span></div><button type="button" class="icon-btn" data-deltl="${i}" aria-label="مسح فقرة ${esc(x.title)}">✕</button></div>`).join("")
+   :'<p class="hint">الجدول فاضي. ضيف فقرات يومك أو ابدأ بالقالب الجاهز.</p>';
+  $("timelineList").querySelectorAll("[data-deltl]").forEach(b=>b.onclick=()=>{timeline.splice(+b.dataset.deltl,1);storeJson("wi-timeline",timeline);renderTimeline();});}
+ $("addTimelineBtn").onclick=()=>{const r=addTimelineItem(timeline,{time:$("tlTime").value,dur:$("tlDur").value,title:$("tlTitle").value,who:$("tlWho").value});
+  if(!r.ok){showErr($("timelineErr"),[r.error]);return;}showErr($("timelineErr"),[]);
+  timeline=r.items;storeJson("wi-timeline",timeline);$("tlTitle").value="";$("tlWho").value="";renderTimeline();};
+ $("timelineTemplateBtn").onclick=()=>{if(timeline.length&&!confirm("هيستبدل جدولك الحالي بالقالب الجاهز. متأكد؟"))return;
+  timeline=sortTimeline(DEFAULT_TIMELINE);storeJson("wi-timeline",timeline);renderTimeline();};
+ $("copyTimelineBtn").onclick=async()=>{if(!timeline.length){$("timelineCopyState").textContent="الجدول فاضي، ضيف فقرات الأول.";return;}
+  try{await navigator.clipboard.writeText(timelineText(timeline,$("groom").value,$("bride").value));
+  $("timelineCopyState").textContent="اتنسخ الجدول ✓ الصقه في واتساب وابعه لفريقك.";}
+  catch(e){$("timelineCopyState").textContent="النسخ ما نفعش في المتصفح ده، انسخ الفقرات يدويًا.";}};
+ /* thank-you messages */
+ let thanksMsg="";
+ function makeThanks(){const guest=$("tyGuest").value,phone=$("tyPhone").value;
+  if(clean(guest,40).length<2){showErr($("thanksErr"),["اكتب اسم الضيف (حرفين على الأقل)"]);return false;}
+  if(hasBlocked(guest)){showErr($("thanksErr"),["اسم الضيف فيه محتوى غير مسموح"]);return false;}
+  if(phone&&!validPhone(phone)){showErr($("thanksErr"),["رقم واتساب الضيف غير صحيح"]);return false;}
+  showErr($("thanksErr"),[]);
+  thanksMsg=thankYouText(guest,$("tyTone").value,$("groom").value,$("bride").value);
+  $("thanksOut").textContent=thanksMsg;$("thanksOut").style.display="block";
+  const wa=$("waThanksBtn");
+  if(phone){wa.href="https://wa.me/"+waNumber(phone)+"?text="+encodeURIComponent(thanksMsg);wa.style.display="";}
+  else wa.style.display="none";
+  return true;}
+ $("makeThanksBtn").onclick=makeThanks;
+ $("copyThanksBtn").onclick=async()=>{if(!thanksMsg&&!makeThanks())return;
+  try{await navigator.clipboard.writeText(thanksMsg);$("thanksCopyState").textContent="اتنسخت الرسالة ✓";}
+  catch(e){$("thanksCopyState").textContent="النسخ ما نفعش في المتصفح ده، حدد النص وانسخه يدويًا.";}};
+ renderTables();renderBudget();renderCheck();renderVendors();renderTimeline();
 }
 function initGuestFont(){let size=100;try{size=+localStorage.getItem("wi-font")||100;}catch(e){}
  const apply=()=>{size=Math.min(140,Math.max(85,size));$("guestInvite").style.fontSize=size+"%";try{localStorage.setItem("wi-font",size);}catch(e){}};

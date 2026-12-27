@@ -156,3 +156,33 @@ ok(html.includes('id="fontPlus"')&&html.includes("prefers-reduced-motion"),"gues
 ok(!/adBanner|adsbygoogle/.test(html.split('id="guestView"')[1].split('id="confirmDlg"')[0]),"no ads in guest view after planner");
 ok(!C.adsConfigured()&&html.includes('publisherId:""'),"ADS_CONFIG still empty");
 console.log(`\n${n}/${n} tests passed (with planner)`);
+
+// round 2 planner: vendors/timeline/thank-you/table cards/accessibility
+let vd=C.addVendor([],{role:"المصور",name:"أستاذ كريم",phone:"01012345678",note:"يوصل 6"});
+ok(vd.ok&&vd.vendors[0].phone==="201012345678"&&vd.vendors[0].role==="المصور","vendor added, phone normalized");
+ok(!C.addVendor(vd.vendors,{role:"القاعة",name:"حد تاني",phone:"01012345678"}).ok,"duplicate vendor phone blocked");
+ok(!C.addVendor([],{role:"القاعة",name:"",phone:"01012345678"}).ok&&!C.addVendor([],{role:"القاعة",name:"قاعة",phone:"123"}).ok,"vendor name/phone validated");
+ok(C.cleanVendor({role:"حاجة غريبة",name:"س"}).role==="أخرى","vendor role whitelist");
+let tl=C.addTimelineItem([],{time:"20:00",dur:60,title:"الزفة",who:"الدي جي"});
+tl=C.addTimelineItem(tl.items,{time:"19:00",dur:60,title:"استقبال الضيوف"});
+ok(tl.ok&&tl.items[0].title==="استقبال الضيوف"&&tl.items[1].title==="الزفة","timeline sorted by time");
+ok(!C.addTimelineItem([],{time:"",title:"فقرة"}).ok&&!C.addTimelineItem([],{time:"19:00",title:""}).ok,"timeline time/title validated");
+ok(C.cleanTimelineItem({time:"19:00",dur:9999,title:"س"}).dur===480,"timeline duration capped");
+let conf=C.timelineConflicts([{time:"19:00",dur:90,title:"استقبال"},{time:"20:00",dur:60,title:"زفة"},{time:"22:00",dur:30,title:"ختام"}]);
+ok(conf.length===1&&conf[0].a==="استقبال"&&conf[0].b==="زفة","timeline overlap detected, non-overlap ignored");
+ok(C.timelineConflicts(C.DEFAULT_TIMELINE).length===0&&C.DEFAULT_TIMELINE.length===7,"default timeline template has no conflicts");
+let ttxt=C.timelineText(tl.items,"أحمد","سارة");
+ok(ttxt.includes("أحمد")&&ttxt.includes("19:00")&&ttxt.includes("الزفة"),"timeline text export");
+let ty1=C.thankYouText("عائلة محمد","warm","أحمد","سارة");
+let ty2=C.thankYouText("عائلة محمد","formal","أحمد","سارة");
+let ty3=C.thankYouText("عائلة محمد","short","أحمد","سارة");
+ok(ty1.includes("عائلة محمد")&&ty1.includes("أحمد")&&ty2.includes("خالص الشكر")&&ty3.length<ty1.length,"thank-you tones generated with guest/couple names");
+ok(C.thankYouText("","warm","","").includes("أهلًا بيكم"),"thank-you fallback without names");
+let cards=C.tableCardsData([{name:"طاولة العائلة",cap:8,seats:[{name:"عائلة محمد",count:4},{name:"سارة",count:1}]},{name:"",cap:8,seats:[]}]);
+ok(cards.length===1&&cards[0].used===5&&cards[0].guests[0]==="عائلة محمد (4)"&&cards[0].guests[1]==="سارة","printable table cards data");
+ok(html.includes('id="vendorList"')&&html.includes('id="timelineList"')&&html.includes('id="thanksOut"')&&html.includes('id="tableCards"'),"vendors/timeline/thank-you/cards markup present");
+ok(html.includes('id="main" tabindex="-1"')&&html.includes('for="photoPreviewFiles"')&&html.includes("icon-btn"),"accessibility: skip target, file label, 44px touch targets");
+ok(!html.includes('id="guestView" role="main"'),"no duplicate main landmark in guest view");
+ok(!/adBanner|adsbygoogle/.test(html.split('id="guestView"')[1].split('id="confirmDlg"')[0]),"no ads in guest view after round 2");
+ok(!C.adsConfigured()&&html.includes('publisherId:""'),"ADS_CONFIG still empty after round 2");
+console.log(`\n${n}/${n} tests passed (with vendors/timeline/thank-you/cards)`);
