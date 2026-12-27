@@ -139,3 +139,20 @@ ok(!C.hasExtras3(C.normalize(base))&&C.verifyPayload(ex).ok&&C.verifyPayload(e2)
 ok(html.includes("youtube-nocookie.com/embed/")&&html.includes("output=embed")&&html.includes('id="embedMap"'),"video + embedded map markup present");
 ok(!/adBanner|adsbygoogle/.test(html.split('id="guestView"')[1].split('id="confirmDlg"')[0]),"no ads in guest view after extras3");
 console.log(`\n${n}/${n} tests passed (with competitor extras3)`);
+
+// planner round: seating/budget/checklist/photo preview/font
+let tbl=[C.cleanTable({name:"طاولة العائلة",cap:8})];
+let as1=C.assignSeat(tbl,0,"عائلة محمد",4);ok(as1.ok&&C.tableUsed(as1.tables[0])===4,"seat assigned");
+ok(!C.assignSeat(as1.tables,0,"عائلة محمد",1).ok,"duplicate seating blocked");
+ok(!C.assignSeat(as1.tables,0,"عائلة كبيرة",9).ok,"over-capacity seating blocked");
+let ss=C.seatingStats(as1.tables);ok(ss.tables===1&&ss.cap===8&&ss.seated===4,"seating stats");
+let bt=C.budgetTotals([{item:"القاعة",plan:50000,paid:20000},{item:"المصور",plan:10000,paid:10000},{item:"",plan:5,paid:5}]);
+ok(bt.plan===60000&&bt.paid===30000&&bt.left===30000&&bt.rows.length===2,"budget totals");
+let cp=C.checklistProgress(["حجز القاعة","المصور","حاجة غريبة"]);ok(cp.done===2&&cp.total===10&&cp.pct===20,"checklist progress");
+ok(C.validPreviewPhoto({type:"image/jpeg",size:1000})&&!C.validPreviewPhoto({type:"application/pdf",size:1000})
+  &&!C.validPreviewPhoto({type:"image/png",size:99*1024*1024}),"photo preview validation");
+ok(html.includes('id="plannerPanel"')&&html.includes('id="photoPreviewFiles"')&&html.includes("مش بتترفع"),"planner + local photo preview markup");
+ok(html.includes('id="fontPlus"')&&html.includes("prefers-reduced-motion"),"guest font control + reduced motion");
+ok(!/adBanner|adsbygoogle/.test(html.split('id="guestView"')[1].split('id="confirmDlg"')[0]),"no ads in guest view after planner");
+ok(!C.adsConfigured()&&html.includes('publisherId:""'),"ADS_CONFIG still empty");
+console.log(`\n${n}/${n} tests passed (with planner)`);

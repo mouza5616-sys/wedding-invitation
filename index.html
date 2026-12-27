@@ -207,6 +207,12 @@ body.guest{padding-bottom:0}
 .accent-bar{height:5px;border-radius:99px;background:var(--accent,#c9a227);max-width:180px;margin:4px auto}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media print{header.top,.hero,#builderPanel,.features,.faq,footer,.guest-actions,.no-print,.jump-preview{display:none!important}body{background:#fff;padding-bottom:0}.invite{box-shadow:none;min-height:auto;break-inside:avoid}body:not(.guest) #guestView{display:none!important}}
+.planner-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.table-card{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fffdf7}
+.table-card h4{margin:.1em 0}.cap{height:8px;background:#eee;border-radius:99px;overflow:hidden}.cap i{display:block;height:100%;background:var(--gold)}
+.photo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}.photo-grid img{width:100%;height:110px;object-fit:cover;border-radius:12px}
+.fontctl{display:flex;gap:8px;justify-content:center;margin:10px}.fontctl button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px 14px;cursor:pointer;font-weight:700}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
@@ -388,12 +394,42 @@ body.guest{padding-bottom:0}
 <p class="hint">النسخة الاحتياطية فيها دعواتك وضيوفك ومسودتك من الجهاز ده بس. احفظها في مكان آمن لأن فيها أرقام ضيوفك.</p>
 </section>
 
+<section class="panel" id="plannerPanel" aria-label="مخطط الفرح" style="margin-top:22px">
+<h2>مخطط الفرح 🪑💰</h2>
+<p class="hint">أدوات على جهازك بس: طاولات الجلوس، الميزانية، قائمة التجهيزات، ومعاينة صور. مفيش حاجة بتتبعت لسيرفر.</p>
+<h3>طاولات الجلوس</h3>
+<div class="row"><div><label for="tName">اسم الطاولة</label><input id="tName" maxlength="40" placeholder="طاولة العائلة"></div>
+<div><label for="tCap">سعتها (أفراد)</label><input id="tCap" type="number" min="1" max="30" value="8"></div>
+<div style="display:flex;align-items:flex-end"><button class="btn btn-ghost" id="addTableBtn" type="button" style="flex:1">➕ طاولة</button></div></div>
+<div class="row"><div><label for="seatGuest">اسم الضيف/العائلة</label><input id="seatGuest" maxlength="40"></div>
+<div><label for="seatCount">عدد الأفراد</label><input id="seatCount" type="number" min="1" max="20" value="1"></div>
+<div><label for="seatTable">على طاولة</label><select id="seatTable"></select></div>
+<div style="display:flex;align-items:flex-end"><button class="btn btn-ghost" id="assignSeatBtn" type="button" style="flex:1">سكّنهم</button></div></div>
+<div class="err" id="seatErr" role="alert"></div>
+<div class="stats" id="seatStats" aria-live="polite"></div>
+<div class="planner-grid" id="tableList"></div>
+<div class="actions"><button class="btn btn-ghost" id="printSeatsBtn" type="button">🖨️ طباعة توزيع الطاولات</button></div>
+<h3>الميزانية (جنيه)</h3>
+<div class="row"><div><label for="bItem">البند</label><input id="bItem" maxlength="40" placeholder="القاعة"></div>
+<div><label for="bPlan">المخطط</label><input id="bPlan" type="number" min="0"></div>
+<div><label for="bPaid">المدفوع</label><input id="bPaid" type="number" min="0"></div>
+<div style="display:flex;align-items:flex-end"><button class="btn btn-ghost" id="addBudgetBtn" type="button" style="flex:1">➕ بند</button></div></div>
+<div class="stats" id="budgetStats" aria-live="polite"></div><div id="budgetList"></div>
+<h3>قائمة التجهيزات ✅</h3><div id="checkList"></div>
+<p class="hint" id="checkProgress" aria-live="polite"></p>
+<h3>معاينة صور الفرح 📸</h3>
+<p class="hint">اختار صور من جهازك تشوفها هنا بس — مش بتترفع ولا بتتشارك، وبتختفي لما تقفل الصفحة.</p>
+<input id="photoPreviewFiles" type="file" accept="image/*" multiple>
+<div class="photo-grid" id="photoPreview" style="margin-top:10px"></div>
+</section>
+
 <section class="features" id="features" aria-label="المميزات">
 <article class="feature"><div class="ic">🛡️</div><h3>بصمة سلامة</h3><p>كل رابط له بصمة حسابية؛ لو حد عدّل الاسم أو التاريخ أو المكان، الدعوة مش هتفتح وهيظهر تحذير واضح.</p></article>
 <article class="feature"><div class="ic">💬</div><h3>تأكيد حضور واتساب</h3><p>الضيف يدوس زرار واحد ويبعت تأكيده لرقمك، مع خريطة وإضافة للتقويم وعد تنازلي.</p></article>
 <article class="feature"><div class="ic">📋</div><h3>دعوات شخصية للضيوف</h3><p>قائمة ضيوف على جهازك: رابط شخصي لكل ضيف، تتبع تأكيد الحضور، بحث واستيراد وتصدير CSV، ونسخة احتياطية.</p></article>
 <article class="feature"><div class="ic">🎬</div><h3>فيديو وخريطة وهدايا</h3><p>فيديو يوتيوب، خريطة مضمنة، قائمة هدايا، أسئلة ضيوف، لغة عربي أو إنجليزي، ولون وخط مخصصين — كلها اختيارية.</p></article>
 <article class="feature"><div class="ic">📷</div><h3>QR وبطاقة صورة</h3><p>كود QR وبطاقة دعوة كصورة يتعملوا على جهازك على طول، من غير ما رابطك يتبعت لأي خدمة خارجية.</p></article>
+<article class="feature"><div class="ic">🪑</div><h3>مخطط فرح كامل</h3><p>طاولات جلوس بسعة وتنبيه امتلاء، ميزانية، قائمة تجهيزات، ومعاينة صور — كلها على جهازك.</p></article>
 </section>
 
 
@@ -414,6 +450,7 @@ body.guest{padding-bottom:0}
 </div>
 
 <div id="guestView" role="main">
+<div class="fontctl no-print" role="group" aria-label="حجم الخط"><button id="fontMinus" type="button" aria-label="تصغير الخط">A−</button><button id="fontPlus" type="button" aria-label="تكبير الخط">A+</button></div>
 <div class="invite theme-gold" id="guestInvite"></div>
 <p class="hint no-print" style="text-align:center;margin-top:16px">
 <a href="#" id="reportLink">الإبلاغ عن دعوة مسيئة أو منتحلة</a> ·
@@ -689,7 +726,29 @@ function parseBackup(text){
   if(!o||o.app!=="dawatfarah"||o.v!==1)return null;
   return makeBackup(o);
 }
-if(typeof module!=="undefined"&&module.exports){module.exports={ADS_CONFIG,ANALYTICS_CONFIG,HOUSE_ADS,OCCASIONS,adsConfigured,analyticsConfigured,clean,esc,isHttpsUrl,isMapsUrl,safePhoto,waNumber,validPhone,sign,encodeData,decodeData,normalize,validate,verifyPayload,eventTime,extrasOf,hasExtras,extras2Of,hasExtras2,extras3Of,hasExtras3,youtubeId,VERSES,THEMES,PRESETS,guestData,inviteText,reminderText,cleanGuest,guestsCsv,addSaved,RSVP_LABELS,guestStats,filterGuests,parseCsvRows,parseGuestsCsv,wishText,makeBackup,parseBackup};}
+
+/* planner (local only) */
+function cleanTable(t){t=t||{};return{name:clean(t.name,40),cap:Math.min(30,Math.max(1,parseInt(t.cap,10)||8)),
+ seats:Array.isArray(t.seats)?t.seats.slice(0,60).map(x=>({name:clean(x.name,40),count:Math.min(20,Math.max(1,parseInt(x.count,10)||1))})).filter(x=>x.name):[]};}
+function tableUsed(t){return cleanTable(t).seats.reduce((a,x)=>a+x.count,0);}
+function assignSeat(tables,idx,name,count){const list=(tables||[]).map(cleanTable);const t=list[idx];
+ if(!t)return{ok:false,error:"اختار طاولة الأول"};name=clean(name,40);count=Math.min(20,Math.max(1,parseInt(count,10)||1));
+ if(!name)return{ok:false,error:"اكتب اسم الضيف"};
+ if(list.some(x=>x.seats.some(y=>y.name===name)))return{ok:false,error:"الاسم ده متسكن على طاولة خلاص"};
+ if(tableUsed(t)+count>t.cap)return{ok:false,error:"الطاولة مفيهاش مكان كفاية"};
+ t.seats.push({name,count});return{ok:true,tables:list};}
+function seatingStats(tables){const list=(tables||[]).map(cleanTable);
+ return{tables:list.length,cap:list.reduce((a,t)=>a+t.cap,0),seated:list.reduce((a,t)=>a+tableUsed(t),0)};}
+function cleanBudget(b){b=b||{};const num=v=>Math.min(1e8,Math.max(0,Number(v)||0));
+ return{item:clean(b.item,40),plan:num(b.plan),paid:num(b.paid)};}
+function budgetTotals(list){const rows=(list||[]).map(cleanBudget).filter(r=>r.item);
+ const plan=rows.reduce((a,r)=>a+r.plan,0),paid=rows.reduce((a,r)=>a+r.paid,0);
+ return{rows,plan,paid,left:plan-paid};}
+const DEFAULT_CHECKLIST=["حجز القاعة","البدلة والفستان","المصور","الدي جي / الفرقة","الكوافير","العربية","الدعوات","الكوشة والورد","التورتة","شهر العسل"];
+function checklistProgress(done){const d=Array.isArray(done)?done:[];const total=DEFAULT_CHECKLIST.length;
+ const n=DEFAULT_CHECKLIST.filter(x=>d.includes(x)).length;return{done:n,total,pct:total?Math.round(n/total*100):0};}
+function validPreviewPhoto(f){return !!f&&/^image\/(jpeg|png|webp|gif)$/.test(f.type||"")&&(f.size||0)<=15*1024*1024;}
+if(typeof module!=="undefined"&&module.exports){module.exports={ADS_CONFIG,ANALYTICS_CONFIG,HOUSE_ADS,OCCASIONS,adsConfigured,analyticsConfigured,clean,esc,isHttpsUrl,isMapsUrl,safePhoto,waNumber,validPhone,sign,encodeData,decodeData,normalize,validate,verifyPayload,eventTime,extrasOf,hasExtras,extras2Of,hasExtras2,extras3Of,hasExtras3,youtubeId,VERSES,THEMES,PRESETS,guestData,inviteText,reminderText,cleanGuest,guestsCsv,addSaved,RSVP_LABELS,guestStats,filterGuests,parseCsvRows,parseGuestsCsv,wishText,makeBackup,parseBackup,cleanTable,tableUsed,assignSeat,seatingStats,cleanBudget,budgetTotals,DEFAULT_CHECKLIST,checklistProgress,validPreviewPhoto};}
 </script>
 <script>
 "use strict";
@@ -1332,15 +1391,49 @@ function initBuilder(){
     if(pendingData){const d=pendingData;pendingData=null;showRewardedThen(()=>generate(d));}
   });
 }
+
+function initPlanner(){
+ let tables=loadJson("wi-tables",[]).map(cleanTable),budget=loadJson("wi-budget",[]),done=loadJson("wi-checklist",[]);
+ const money=n=>Number(n).toLocaleString("ar-EG");
+ function renderTables(){const st=seatingStats(tables);
+  $("seatStats").textContent=tables.length?`الطاولات: ${st.tables} · السعة: ${st.cap} · المتسكنين: ${st.seated} · أماكن فاضية: ${st.cap-st.seated}`:"";
+  $("seatTable").innerHTML=tables.map((t,i)=>`<option value="${i}">${esc(t.name)} (${tableUsed(t)}/${t.cap})</option>`).join("");
+  $("tableList").innerHTML=tables.map((t,i)=>{const u=tableUsed(t);return `<div class="table-card"><h4>${esc(t.name)} — ${u}/${t.cap}</h4><div class="cap"><i style="width:${Math.min(100,u/t.cap*100)}%"></i></div><ul>${t.seats.map((x,j)=>`<li>${esc(x.name)} (${x.count}) <button type="button" data-unseat="${i}:${j}" aria-label="إزالة ${esc(x.name)}">✕</button></li>`).join("")||"<li>فاضية</li>"}</ul><button type="button" class="btn btn-ghost" data-deltable="${i}">مسح الطاولة</button></div>`;}).join("")||'<p class="hint">لسه مفيش طاولات.</p>';
+  $("tableList").querySelectorAll("[data-unseat]").forEach(b=>b.onclick=()=>{const[a,c]=b.dataset.unseat.split(":").map(Number);tables[a].seats.splice(c,1);storeJson("wi-tables",tables);renderTables();});
+  $("tableList").querySelectorAll("[data-deltable]").forEach(b=>b.onclick=()=>{tables.splice(+b.dataset.deltable,1);storeJson("wi-tables",tables);renderTables();});}
+ function renderBudget(){const t=budgetTotals(budget);
+  $("budgetStats").textContent=t.rows.length?`المخطط: ${money(t.plan)} جنيه · المدفوع: ${money(t.paid)} · الباقي: ${money(t.left)}`:"";
+  $("budgetList").innerHTML=t.rows.map((r,i)=>`<p>${esc(r.item)}: مخطط ${money(r.plan)} / مدفوع ${money(r.paid)} <button type="button" data-delbudget="${i}" aria-label="مسح ${esc(r.item)}">✕</button></p>`).join("");
+  $("budgetList").querySelectorAll("[data-delbudget]").forEach(b=>b.onclick=()=>{budget.splice(+b.dataset.delbudget,1);storeJson("wi-budget",budget);renderBudget();});}
+ function renderCheck(){const p=checklistProgress(done);
+  $("checkList").innerHTML=DEFAULT_CHECKLIST.map(x=>`<label class="check"><input type="checkbox" data-check="${esc(x)}" ${done.includes(x)?"checked":""}><span>${esc(x)}</span></label>`).join("");
+  $("checkProgress").textContent=`خلصت ${p.done} من ${p.total} (${p.pct}%)`;
+  $("checkList").querySelectorAll("[data-check]").forEach(c=>c.onchange=()=>{done=c.checked?[...new Set([...done,c.dataset.check])]:done.filter(x=>x!==c.dataset.check);storeJson("wi-checklist",done);renderCheck();});}
+ $("addTableBtn").onclick=()=>{const t=cleanTable({name:$("tName").value,cap:$("tCap").value});
+  if(!t.name){showErr($("seatErr"),["اكتب اسم الطاولة"]);return;}showErr($("seatErr"),[]);
+  tables.push(t);storeJson("wi-tables",tables);$("tName").value="";renderTables();};
+ $("assignSeatBtn").onclick=()=>{const r=assignSeat(tables,+$("seatTable").value,$("seatGuest").value,$("seatCount").value);
+  if(!r.ok){showErr($("seatErr"),[r.error]);return;}showErr($("seatErr"),[]);
+  tables=r.tables;storeJson("wi-tables",tables);$("seatGuest").value="";renderTables();};
+ $("printSeatsBtn").onclick=()=>window.print();
+ $("addBudgetBtn").onclick=()=>{const r=cleanBudget({item:$("bItem").value,plan:$("bPlan").value,paid:$("bPaid").value});
+  if(!r.item)return;budget.push(r);storeJson("wi-budget",budget);["bItem","bPlan","bPaid"].forEach(id=>$(id).value="");renderBudget();};
+ $("photoPreviewFiles").addEventListener("change",e=>{const files=[...e.target.files].filter(validPreviewPhoto).slice(0,24);
+  $("photoPreview").innerHTML="";files.forEach(f=>{const img=document.createElement("img");img.alt="صورة معاينة محلية";img.loading="lazy";img.src=URL.createObjectURL(f);$("photoPreview").appendChild(img);});});
+ renderTables();renderBudget();renderCheck();
+}
+function initGuestFont(){let size=100;try{size=+localStorage.getItem("wi-font")||100;}catch(e){}
+ const apply=()=>{size=Math.min(140,Math.max(85,size));$("guestInvite").style.fontSize=size+"%";try{localStorage.setItem("wi-font",size);}catch(e){}};
+ const m=$("fontMinus"),pl=$("fontPlus");if(m)m.onclick=()=>{size-=10;apply();};if(pl)pl.onclick=()=>{size+=10;apply();};apply();}
 (function boot(){
   if("serviceWorker" in navigator&&location.protocol==="https:"){
     navigator.serviceWorker.register("sw.js").catch(()=>{});
   }
   if(location.hash.length>1){
-    try{initGuest(decodeData(location.hash.slice(1)));return;}
-    catch(e){initGuest(null);return;}
+    try{initGuest(decodeData(location.hash.slice(1)));initGuestFont();return;}
+    catch(e){initGuest(null);initGuestFont();return;}
   }
-  initBuilder();initManage();initAds();initAnalytics();
+  initBuilder();initManage();initPlanner();initAds();initAnalytics();
   $("rewardDone").addEventListener("click",finishReward);
   $("rewardCancel").addEventListener("click",()=>{clearInterval(rewardTimer);rewardTimer=null;rewardCallback=null;$("rewardDlg").close();});
 })();
