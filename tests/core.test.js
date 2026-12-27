@@ -149,9 +149,8 @@ let ss=C.seatingStats(as1.tables);ok(ss.tables===1&&ss.cap===8&&ss.seated===4,"s
 let bt=C.budgetTotals([{item:"القاعة",plan:50000,paid:20000},{item:"المصور",plan:10000,paid:10000},{item:"",plan:5,paid:5}]);
 ok(bt.plan===60000&&bt.paid===30000&&bt.left===30000&&bt.rows.length===2,"budget totals");
 let cp=C.checklistProgress(["حجز القاعة","المصور","حاجة غريبة"]);ok(cp.done===2&&cp.total===10&&cp.pct===20,"checklist progress");
-ok(C.validPreviewPhoto({type:"image/jpeg",size:1000})&&!C.validPreviewPhoto({type:"application/pdf",size:1000})
-  &&!C.validPreviewPhoto({type:"image/png",size:99*1024*1024}),"photo preview validation");
-ok(html.includes('id="plannerPanel"')&&html.includes('id="photoPreviewFiles"')&&html.includes("مش بتترفع"),"planner + local photo preview markup");
+ok(!html.includes('id="photoPreviewFiles"')&&!html.includes("validPreviewPhoto"),"local photo preview removed (clutter audit)");
+ok(html.includes('id="plannerPanel"'),"planner markup present");
 ok(html.includes('id="fontPlus"')&&html.includes("prefers-reduced-motion"),"guest font control + reduced motion");
 ok(!/adBanner|adsbygoogle/.test(html.split('id="guestView"')[1].split('id="confirmDlg"')[0]),"no ads in guest view after planner");
 ok(!C.adsConfigured()&&html.includes('publisherId:""'),"ADS_CONFIG still empty");
@@ -181,8 +180,21 @@ ok(C.thankYouText("","warm","","").includes("أهلًا بيكم"),"thank-you fa
 let cards=C.tableCardsData([{name:"طاولة العائلة",cap:8,seats:[{name:"عائلة محمد",count:4},{name:"سارة",count:1}]},{name:"",cap:8,seats:[]}]);
 ok(cards.length===1&&cards[0].used===5&&cards[0].guests[0]==="عائلة محمد (4)"&&cards[0].guests[1]==="سارة","printable table cards data");
 ok(html.includes('id="vendorList"')&&html.includes('id="timelineList"')&&html.includes('id="thanksOut"')&&html.includes('id="tableCards"'),"vendors/timeline/thank-you/cards markup present");
-ok(html.includes('id="main" tabindex="-1"')&&html.includes('for="photoPreviewFiles"')&&html.includes("icon-btn"),"accessibility: skip target, file label, 44px touch targets");
+ok(html.includes('id="main" tabindex="-1"')&&html.includes("icon-btn"),"accessibility: skip target, 44px touch targets");
 ok(!html.includes('id="guestView" role="main"'),"no duplicate main landmark in guest view");
 ok(!/adBanner|adsbygoogle/.test(html.split('id="guestView"')[1].split('id="confirmDlg"')[0]),"no ads in guest view after round 2");
 ok(!C.adsConfigured()&&html.includes('publisherId:""'),"ADS_CONFIG still empty after round 2");
 console.log(`\n${n}/${n} tests passed (with vendors/timeline/thank-you/cards)`);
+
+// tabs reorganization (clutter audit): builder / guests / planner
+ok(html.includes('role="tablist"')&&html.includes('id="tab-builder"')&&html.includes('id="tab-guests"')&&html.includes('id="tab-planner"'),"three tabs present");
+ok(html.indexOf('id="tab-builder"')<html.indexOf('id="builderPanel"')&&html.indexOf('id="preview"')<html.indexOf('id="tab-guests"'),"builder tab holds builder + preview only");
+ok(html.indexOf('id="tab-guests"')<html.indexOf('id="managePanel"')&&html.indexOf('id="managePanel"')<html.indexOf('id="tab-planner"'),"guests tab holds manage panel");
+ok(html.indexOf('id="tab-planner"')<html.indexOf('id="plannerPanel"')&&html.indexOf('id="plannerPanel"')<html.indexOf('id="features"'),"planner tab holds planner panel");
+ok(html.includes('id="tab-guests" aria-labelledby="tabbtn-guests" tabindex="0" hidden')&&html.includes('id="tab-planner" aria-labelledby="tabbtn-planner" tabindex="0" hidden'),"guests/planner tabs hidden by default");
+ok(html.includes('aria-selected="true" data-tab="builder"')&&html.includes("initTabs()"),"builder tab selected by default + tab logic wired");
+ok(!html.includes("tgBtn")&&!html.includes("تيليجرام"),"telegram share removed");
+ok(!html.includes("بريميوم")&&!html.includes('aria-label="الخطط والأسعار"'),"premium-soon pricing section removed");
+ok(!/adBanner|adsbygoogle/.test(html.split('id="guestView"')[1].split('id="confirmDlg"')[0]),"no ads in guest view after tabs");
+ok(!C.adsConfigured()&&html.includes('publisherId:""'),"ADS_CONFIG still empty after tabs");
+console.log(`\n${n}/${n} tests passed (with tabs, clutter removed)`);

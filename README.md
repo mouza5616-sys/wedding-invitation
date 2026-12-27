@@ -3,7 +3,8 @@
 Arabic RTL wedding invitation maker, professional PWA. Live: https://mouza5616-sys.github.io/wedding-invitation/
 
 ## Features
-- Landing + builder + guest view, 6 themes (incl. burgundy), live preview, countdown, maps, add-to-calendar (.ics), WhatsApp RSVP (attend/decline), Telegram share, copy link, print/PDF
+- Landing + builder + guest view, 6 themes (incl. burgundy), live preview, countdown, maps, add-to-calendar (.ics), WhatsApp RSVP (attend/decline), copy link, print/PDF
+- **Tabs layout:** main tab = invitation builder only (basic data, templates, live preview, create link); tab 2 «دعواتي والضيوف» (saved invitations + guest list); tab 3 «مخطط الفرح» (seating/budget/checklist/vendors/timeline/thank-you/table cards). Deep link with `?tab=guests` or `?tab=planner` (hash stays reserved for invitation data). Local photo preview, premium-soon pricing section, and Telegram share were removed as clutter.
 - Occasions: wedding / engagement / katb ketab / henna; guest personalization signed into the payload (legacy `?to=Name` links still work), link expiry (1 week / 1 month / 3 months after the event)
 - Draft autosave on-device, native share sheet, Google Calendar + .ics with day-before reminder, guest-count in WhatsApp RSVP, custom 404 page
 - Photo by https URL or upload (compressed in-browser, embedded in link with length guard)
@@ -14,7 +15,7 @@ Arabic RTL wedding invitation maker, professional PWA. Live: https://mouza5616-s
 - **QR + share card (fully local):** QR code generated on-device with the bundled MIT `qr.js` (qrcode-generator by Kazuhiko Arase, lazy-loaded, no external QR service ever sees the link) with PNG download; shareable invitation card image (1080×1350 canvas PNG, theme-colored, names/date/venue + QR)
 - **Wishes book:** guests write a congratulation on the invitation page and send it to the couple via WhatsApp (validated: no links/phones/spam words; saved on the guest's device)
 - Optional extras3 (signed, competitor-inspired): YouTube video embed (youtube-nocookie, ID whitelist), embedded Google map, gift list text + https registry link, guest FAQ (up to 5 Q|A), day-of contact person with call/WhatsApp buttons, invitation language Arabic/English, font choice (classic/modern), custom accent color; .ics now carries week-before + day-before reminder alarms
-- **Wedding planner (on-device only, no server):** seating tables with capacity/duplicate guards and printable place cards (print only the cards), budget tracker (planned/paid/remaining in EGP), preparation checklist with progress, local photo preview (never uploaded), vendor contacts manager (role/name/WhatsApp/call/note, duplicate-phone guard), day-of timeline builder (sorted, duration-aware overlap warnings, ready template, copy as text for WhatsApp), and thank-you message generator (warm/formal/short tones, copy or send via WhatsApp)
+- **Wedding planner (on-device only, no server):** seating tables with capacity/duplicate guards and printable place cards (print only the cards), budget tracker (planned/paid/remaining in EGP), preparation checklist with progress, vendor contacts manager (role/name/WhatsApp/call/note, duplicate-phone guard), day-of timeline builder (sorted, duration-aware overlap warnings, ready template, copy as text for WhatsApp), and thank-you message generator (warm/formal/short tones, copy or send via WhatsApp)
 - Installable PWA: `manifest.webmanifest`, `sw.js`, `icon.svg` (PNG icons `icon-*.png` + `og.png` kept locally for store submission; the GitHub connector cannot upload binaries, so the live site references SVG)
 
 ## Security & anti-fake (honest limits)
@@ -29,7 +30,7 @@ Arabic RTL wedding invitation maker, professional PWA. Live: https://mouza5616-s
 Invitation data + checksum are encoded in the URL hash. Nothing is stored on a server; anyone with the link can view it, so do not put private details in it.
 
 ## Tests
-Run `node tests/core.test.js` — 101/101 passing (tamper detection incl. guest name, expiry, XSS, dangerous/maps URLs, phone, spam, occasions, old-link compatibility, Arabic round-trip, no ads on guest view, presets, personalized guest links, guest CSV export, saved invitations, QR matrix, wishes, RSVP stats/search, CSV import round-trip, backup JSON, extras3 video/gifts/faq/contact/lang/font/accent, planner seating/budget/checklist/photo preview, vendors, day-of timeline conflicts, thank-you messages, printable table cards, accessibility checks).
+Run `node tests/core.test.js` — 111/111 passing (tamper detection incl. guest name, expiry, XSS, dangerous/maps URLs, phone, spam, occasions, old-link compatibility, Arabic round-trip, no ads on guest view, presets, personalized guest links, guest CSV export, saved invitations, QR matrix, wishes, RSVP stats/search, CSV import round-trip, backup JSON, extras3 video/gifts/faq/contact/lang/font/accent, planner seating/budget/checklist, vendors, day-of timeline conflicts, thank-you messages, printable table cards, accessibility checks, tabs layout + clutter removal).
 
 ## Deploy / stores
 Static hosting as-is (GitHub Pages / Vercel / Netlify). Google Play via TWA/Bubblewrap and App Store via Capacitor: see `STORE.md` (developer accounts/fees are the owner's).

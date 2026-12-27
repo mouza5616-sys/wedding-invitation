@@ -73,7 +73,7 @@ textarea{min-height:76px;resize:vertical}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;border-radius:13px;padding:13px 20px;font-weight:900;font-size:1rem;text-decoration:none;text-align:center;min-height:50px;transition:transform .15s,box-shadow .15s}
 .btn:hover{transform:translateY(-1px)}
 .btn-main{background:linear-gradient(135deg,var(--gold),#a8841c);color:#fff;width:100%;margin-top:18px;box-shadow:0 10px 24px rgba(201,162,39,.35)}
-.btn-wa{background:#1faa55;color:#fff}.btn-tg{background:#229ed9;color:#fff}
+.btn-wa{background:#1faa55;color:#fff}
 .btn-ghost{background:#fff;border:1.5px solid var(--line);color:var(--ink)}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.actions .btn{flex:1;min-width:130px}
 #shareLink{word-break:break-all;background:#fbf6e9;border:1.5px dashed var(--gold);border-radius:12px;padding:12px;font-size:.82rem;display:none;margin-top:14px;direction:ltr;text-align:left}
@@ -167,11 +167,6 @@ body{padding-bottom:86px}
 .house-ad small{display:block;color:var(--muted);font-weight:600}
 .house-ad .ha-ic{font-size:1.6rem}
 .ad-close{position:absolute;inset-inline-end:8px;top:4px;border:0;background:none;color:var(--muted);cursor:pointer;font-size:1rem}
-.pricing{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:28px 0}
-.plan{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
-.plan.hot{border:2px solid var(--gold)}
-.plan .price{font-size:2rem;font-weight:900;color:var(--navy)}
-.plan ul{padding-inline-start:20px}
 .rewarded{text-align:center}
 .rewarded .count{font-size:3rem;font-weight:900;color:var(--navy);line-height:1.2}
 .progress{height:10px;background:#eee;border-radius:99px;overflow:hidden;margin:14px 0}
@@ -210,7 +205,6 @@ body.guest{padding-bottom:0}
 .planner-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
 .table-card{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fffdf7}
 .table-card h4{margin:.1em 0}.cap{height:8px;background:#eee;border-radius:99px;overflow:hidden}.cap i{display:block;height:100%;background:var(--gold)}
-.photo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}.photo-grid img{width:100%;height:110px;object-fit:cover;border-radius:12px}
 .fontctl{display:flex;gap:8px;justify-content:center;margin:10px}.fontctl button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px 14px;cursor:pointer;font-weight:700;min-width:48px;min-height:48px}
 .icon-btn{min-width:44px;min-height:44px;border:1px solid var(--line);background:#fff;border-radius:10px;cursor:pointer;font-weight:900}
 .vendor-item,.timeline-item{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0;background:#fff}
@@ -219,15 +213,22 @@ body.guest{padding-bottom:0}
 .cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:12px}
 .place-card{border:2px solid var(--gold);border-radius:16px;padding:22px 16px;text-align:center;background:#fffdf7;break-inside:avoid}
 .place-card h4{font-family:Amiri,serif;font-size:1.6rem;margin:.1em 0;color:var(--navy)}.place-card ul{list-style:none;padding:0;margin:8px 0}
-@media print{body.printing-cards header.top,body.printing-cards .hero,body.printing-cards #builder,body.printing-cards #managePanel,body.printing-cards .features,body.printing-cards .faq,body.printing-cards footer,body.printing-cards #plannerPanel>*:not(#tableCardsWrap){display:none!important}body.printing-cards #plannerPanel{box-shadow:none;border:0;padding:0}}
+@media print{body.printing-cards header.top,body.printing-cards .hero,body.printing-cards #builder,body.printing-cards #managePanel,body.printing-cards .features,body.printing-cards .faq,body.printing-cards footer,body.printing-cards #plannerPanel>*:not(#tableCardsWrap){display:none!important}body.printing-cards #plannerPanel{box-shadow:none;border:0;padding:0}body.printing-cards #tab-planner{display:block!important}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:8px;box-shadow:var(--shadow)}
+.tabs [role="tab"]{flex:1;min-width:140px;min-height:52px;border:1.5px solid transparent;background:transparent;border-radius:12px;cursor:pointer;font-weight:900;font-size:1rem;color:var(--muted);padding:10px 12px}
+.tabs [role="tab"] small{display:block;font-weight:600;font-size:.76rem}
+.tabs [role="tab"][aria-selected="true"]{background:linear-gradient(135deg,var(--navy),#123a66);color:#f3e5c3;border-color:var(--gold)}
+.tabs [role="tab"]:hover{border-color:var(--gold)}
+[role="tabpanel"][hidden]{display:none!important}
+@media print{.tabs{display:none!important}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">تخطي للمحتوى</a>
 <header class="top"><div class="top-in">
 <a class="logo" href="./">دعوة <span>فرح</span> 💌</a>
-<nav class="main" aria-label="التنقل"><a href="#builder">اصنع دعوتك</a><a href="#features">المميزات</a><a href="#faq">الأسئلة</a><a href="privacy.html">الخصوصية</a></nav>
+<nav class="main" aria-label="التنقل"><a href="?tab=builder" data-tab-link="builder">اصنع دعوتك</a><a href="?tab=guests" data-tab-link="guests">دعواتي والضيوف</a><a href="?tab=planner" data-tab-link="planner">مخطط الفرح</a><a href="#features">المميزات</a><a href="#faq">الأسئلة</a><a href="privacy.html">الخصوصية</a></nav>
 </div></header>
 
 <div id="builderView">
@@ -238,6 +239,12 @@ body.guest{padding-bottom:0}
 </section>
 
 <main class="wrap" id="main" tabindex="-1">
+<div class="tabs" role="tablist" aria-label="أقسام دعوة فرح">
+<button type="button" role="tab" id="tabbtn-builder" aria-controls="tab-builder" aria-selected="true" data-tab="builder">💌 اصنع دعوتك<small>البيانات والقوالب والمعاينة والرابط</small></button>
+<button type="button" role="tab" id="tabbtn-guests" aria-controls="tab-guests" aria-selected="false" tabindex="-1" data-tab="guests">📋 دعواتي والضيوف<small>روابط شخصية وتأكيد الحضور</small></button>
+<button type="button" role="tab" id="tabbtn-planner" aria-controls="tab-planner" aria-selected="false" tabindex="-1" data-tab="planner">🪑 مخطط الفرح<small>طاولات وميزانية وتجهيزات</small></button>
+</div>
+<div role="tabpanel" id="tab-builder" aria-labelledby="tabbtn-builder" tabindex="0">
 <div class="grid" id="builder">
 <section class="panel" id="builderPanel" aria-label="بيانات الدعوة">
 <h2>بيانات الدعوة <span class="demo" id="demoBadge">البيانات الحالية مثال تجريبي</span></h2>
@@ -356,7 +363,6 @@ body.guest{padding-bottom:0}
 <button class="btn btn-ghost" id="copyBtn" type="button">نسخ الرابط</button>
 <button class="btn btn-ghost" id="nativeShareBtn" type="button">مشاركة…</button>
 <a class="btn btn-wa" id="waBtn" target="_blank" rel="noopener noreferrer">واتساب</a>
-<a class="btn btn-tg" id="tgBtn" target="_blank" rel="noopener noreferrer">تيليجرام</a>
 <button class="btn btn-ghost" id="printBtn" type="button">طباعة / PDF</button>
 <button class="btn btn-ghost" id="qrBtn" type="button">📷 QR الدعوة</button>
 <button class="btn btn-ghost" id="cardBtn" type="button">🖼️ بطاقة صورة</button>
@@ -367,8 +373,10 @@ body.guest{padding-bottom:0}
 </section>
 <section class="invite-wrap" aria-label="معاينة الدعوة"><div class="invite theme-gold" id="preview"></div></section>
 </div>
+</div>
 
-<section class="panel" id="managePanel" aria-label="دعواتي وقائمة الضيوف" style="margin-top:22px">
+<div role="tabpanel" id="tab-guests" aria-labelledby="tabbtn-guests" tabindex="0" hidden>
+<section class="panel" id="managePanel" aria-label="دعواتي وقائمة الضيوف">
 <h2>دعواتي وقائمة الضيوف 📋</h2>
 <p class="hint">كل ده محفوظ على جهازك بس (من غير حساب ولا سيرفر). اعمل رابط الدعوة الأساسي الأول، وبعدها اعمل رابط شخصي باسم كل ضيف وابعه واتساب على طول.</p>
 <h3>دعواتي المحفوظة</h3>
@@ -401,10 +409,12 @@ body.guest{padding-bottom:0}
 <p class="hint" id="guestSummary" aria-live="polite"></p>
 <p class="hint">النسخة الاحتياطية فيها دعواتك وضيوفك ومسودتك من الجهاز ده بس. احفظها في مكان آمن لأن فيها أرقام ضيوفك.</p>
 </section>
+</div>
 
-<section class="panel" id="plannerPanel" aria-label="مخطط الفرح" style="margin-top:22px">
+<div role="tabpanel" id="tab-planner" aria-labelledby="tabbtn-planner" tabindex="0" hidden>
+<section class="panel" id="plannerPanel" aria-label="مخطط الفرح">
 <h2>مخطط الفرح 🪑💰</h2>
-<p class="hint">أدوات على جهازك بس: طاولات الجلوس وبطاقاتها، الميزانية، قائمة التجهيزات، معاينة صور، جهات اتصال الموردين، جدول يوم الفرح، ورسائل شكر. مفيش حاجة بتتبعت لسيرفر.</p>
+<p class="hint">أدوات على جهازك بس: طاولات الجلوس وبطاقاتها، الميزانية، قائمة التجهيزات، جهات اتصال الموردين، جدول يوم الفرح، ورسائل شكر. مفيش حاجة بتتبعت لسيرفر.</p>
 <h3>طاولات الجلوس</h3>
 <div class="row"><div><label for="tName">اسم الطاولة</label><input id="tName" maxlength="40" placeholder="طاولة العائلة"></div>
 <div><label for="tCap">سعتها (أفراد)</label><input id="tCap" type="number" min="1" max="30" value="8"></div>
@@ -425,10 +435,6 @@ body.guest{padding-bottom:0}
 <div class="stats" id="budgetStats" aria-live="polite"></div><div id="budgetList"></div>
 <h3>قائمة التجهيزات ✅</h3><div id="checkList"></div>
 <p class="hint" id="checkProgress" aria-live="polite"></p>
-<h3>معاينة صور الفرح 📸</h3>
-<p class="hint" id="photoPreviewHint">اختار صور من جهازك تشوفها هنا بس — مش بتترفع ولا بتتشارك، وبتختفي لما تقفل الصفحة.</p>
-<label for="photoPreviewFiles">اختار صور للمعاينة المحلية</label><input id="photoPreviewFiles" type="file" accept="image/*" multiple aria-describedby="photoPreviewHint">
-<div class="photo-grid" id="photoPreview" style="margin-top:10px"></div>
 <div id="tableCardsWrap"><h3>بطاقات الطاولات للطباعة 🖨️</h3>
 <p class="hint">بطاقة أنيقة لكل طاولة بأسماء الجالسين عليها، جاهزة للطباعة أو الحفظ PDF من متصفحك.</p>
 <div class="actions"><button class="btn btn-ghost" id="makeCardsBtn" type="button">اعرض البطاقات</button><button class="btn btn-ghost" id="printCardsBtn" type="button">🖨️ اطبع البطاقات بس</button></div>
@@ -463,6 +469,7 @@ body.guest{padding-bottom:0}
 <div class="summary-box" id="thanksOut" aria-live="polite" style="display:none;white-space:pre-line"></div>
 <p class="hint" id="thanksCopyState" aria-live="polite"></p>
 </section>
+</div>
 
 <section class="features" id="features" aria-label="المميزات">
 <article class="feature"><div class="ic">🛡️</div><h3>بصمة سلامة</h3><p>كل رابط له بصمة حسابية؛ لو حد عدّل الاسم أو التاريخ أو المكان، الدعوة مش هتفتح وهيظهر تحذير واضح.</p></article>
@@ -474,10 +481,6 @@ body.guest{padding-bottom:0}
 </section>
 
 
-<section aria-label="الخطط والأسعار"><h2>الخطط</h2><div class="pricing">
-<article class="plan hot"><h3>المجانية</h3><div class="price">0 جنيه</div><ul><li>رابط دعوة كامل بـ6 تصميمات</li><li>عد تنازلي وخريطة وتأكيد حضور</li><li>بصمة سلامة ضد تعديل الرابط</li><li>إعلان قصير قبل إنشاء الرابط لدعم الخدمة</li></ul></article>
-<article class="plan"><h3>بريميوم (قريبًا)</h3><div class="price">قريبًا</div><ul><li>من غير إعلانات</li><li>تصميمات وصور أكثر وQR</li><li>رابط قصير قابل للإلغاء</li><li>إحصائيات تأكيد الحضور</li></ul><p class="hint">لسه مش متاحة للشراء، دي خطة مستقبلية.</p></article>
-</div></section>
 <section class="faq" id="faq" aria-label="الأسئلة الشائعة">
 <h2>أسئلة شائعة</h2>
 <details><summary>هل الرابط يثبت هوية العروسين؟</summary><p>لا. البصمة تكشف تعديل البيانات بعد إنشاء الرابط، لكنها لا تتحقق من هوية من أنشأه. التحقق الحقيقي يحتاج حسابات ورقم موبايل مؤكد بكود OTP على سيرفر، وده مخطط للنسخة القادمة.</p></details>
@@ -788,7 +791,6 @@ function budgetTotals(list){const rows=(list||[]).map(cleanBudget).filter(r=>r.i
 const DEFAULT_CHECKLIST=["حجز القاعة","البدلة والفستان","المصور","الدي جي / الفرقة","الكوافير","العربية","الدعوات","الكوشة والورد","التورتة","شهر العسل"];
 function checklistProgress(done){const d=Array.isArray(done)?done:[];const total=DEFAULT_CHECKLIST.length;
  const n=DEFAULT_CHECKLIST.filter(x=>d.includes(x)).length;return{done:n,total,pct:total?Math.round(n/total*100):0};}
-function validPreviewPhoto(f){return !!f&&/^image\/(jpeg|png|webp|gif)$/.test(f.type||"")&&(f.size||0)<=15*1024*1024;}
 const VENDOR_ROLES=["القاعة","المصور","الكوافير","الدي جي / الفرقة","العربية","الورد والكوشة","التورتة","أخرى"];
 function cleanVendor(v){v=v||{};return{role:VENDOR_ROLES.includes(v.role)?v.role:"أخرى",
  name:clean(v.name,40),phone:waNumber(v.phone),note:clean(v.note,80)};}
@@ -834,7 +836,7 @@ function thankYouText(guest,tone,groom,bride){const g=clean(guest,40),gr=clean(g
  return hi+"\nشكرًا من قلبنا على حضوركم فرحنا ومشاركتكم أجمل ليلة في حياتنا. وجودكم حوالينا هو اللي خلّى اليوم ده مميز فعلًا، ونتمنى نشوفكم دايمًا في الأفراح 🌸\nبحب، "+gr+" و"+br+" 💌";}
 function tableCardsData(tables){return (Array.isArray(tables)?tables:[]).map(cleanTable).filter(t=>t.name)
  .map(t=>({name:t.name,cap:t.cap,used:tableUsed(t),guests:t.seats.map(x=>x.name+(x.count>1?" ("+x.count+")":""))}));}
-if(typeof module!=="undefined"&&module.exports){module.exports={ADS_CONFIG,ANALYTICS_CONFIG,HOUSE_ADS,OCCASIONS,adsConfigured,analyticsConfigured,clean,esc,isHttpsUrl,isMapsUrl,safePhoto,waNumber,validPhone,sign,encodeData,decodeData,normalize,validate,verifyPayload,eventTime,extrasOf,hasExtras,extras2Of,hasExtras2,extras3Of,hasExtras3,youtubeId,VERSES,THEMES,PRESETS,guestData,inviteText,reminderText,cleanGuest,guestsCsv,addSaved,RSVP_LABELS,guestStats,filterGuests,parseCsvRows,parseGuestsCsv,wishText,makeBackup,parseBackup,cleanTable,tableUsed,assignSeat,seatingStats,cleanBudget,budgetTotals,DEFAULT_CHECKLIST,checklistProgress,validPreviewPhoto,VENDOR_ROLES,cleanVendor,addVendor,cleanTimelineItem,sortTimeline,addTimelineItem,timelineConflicts,timelineText,DEFAULT_TIMELINE,thankYouText,tableCardsData};}
+if(typeof module!=="undefined"&&module.exports){module.exports={ADS_CONFIG,ANALYTICS_CONFIG,HOUSE_ADS,OCCASIONS,adsConfigured,analyticsConfigured,clean,esc,isHttpsUrl,isMapsUrl,safePhoto,waNumber,validPhone,sign,encodeData,decodeData,normalize,validate,verifyPayload,eventTime,extrasOf,hasExtras,extras2Of,hasExtras2,extras3Of,hasExtras3,youtubeId,VERSES,THEMES,PRESETS,guestData,inviteText,reminderText,cleanGuest,guestsCsv,addSaved,RSVP_LABELS,guestStats,filterGuests,parseCsvRows,parseGuestsCsv,wishText,makeBackup,parseBackup,cleanTable,tableUsed,assignSeat,seatingStats,cleanBudget,budgetTotals,DEFAULT_CHECKLIST,checklistProgress,VENDOR_ROLES,cleanVendor,addVendor,cleanTimelineItem,sortTimeline,addTimelineItem,timelineConflicts,timelineText,DEFAULT_TIMELINE,thankYouText,tableCardsData};}
 </script>
 <script>
 "use strict";
@@ -1142,7 +1144,6 @@ function generate(d){
   ok.classList.add("show");
   const text="دعوة فرح "+d.groom+" و"+d.bride+" 💌\n"+link;
   $("waBtn").href="https://wa.me/?text="+encodeURIComponent(text);
-  $("tgBtn").href="https://t.me/share/url?url="+encodeURIComponent(link)+"&text="+encodeURIComponent("دعوة فرح "+d.groom+" و"+d.bride+" 💌");
   $("nativeShareBtn").onclick=async()=>{const sd={title:"دعوة فرح "+d.groom+" و"+d.bride,text:text,url:link};
     if(navigator.share){try{await navigator.share(sd);}catch(e){}}
     else{try{await navigator.clipboard.writeText(link);$("nativeShareBtn").textContent="اتنسخ ✓";setTimeout(()=>$("nativeShareBtn").textContent="مشاركة…",2000);}catch(e){}}};
@@ -1504,8 +1505,6 @@ function initPlanner(){
  $("printSeatsBtn").onclick=()=>window.print();
  $("addBudgetBtn").onclick=()=>{const r=cleanBudget({item:$("bItem").value,plan:$("bPlan").value,paid:$("bPaid").value});
   if(!r.item)return;budget.push(r);storeJson("wi-budget",budget);["bItem","bPlan","bPaid"].forEach(id=>$(id).value="");renderBudget();};
- $("photoPreviewFiles").addEventListener("change",e=>{const files=[...e.target.files].filter(validPreviewPhoto).slice(0,24);
-  $("photoPreview").innerHTML="";files.forEach(f=>{const img=document.createElement("img");img.alt="صورة معاينة محلية";img.loading="lazy";img.src=URL.createObjectURL(f);$("photoPreview").appendChild(img);});});
  /* printable table cards */
  function renderCards(){const cards=tableCardsData(tables);
   $("tableCards").innerHTML=cards.length?cards.map(c=>`<div class="place-card"><div aria-hidden="true">❦</div><h4>${esc(c.name)}</h4><p class="hint">${c.used} من ${c.cap} أفراد</p><ul>${c.guests.map(g=>`<li>${esc(g)}</li>`).join("")||"<li>لسه فاضية</li>"}</ul></div>`).join("")
@@ -1559,6 +1558,40 @@ function initPlanner(){
 function initGuestFont(){let size=100;try{size=+localStorage.getItem("wi-font")||100;}catch(e){}
  const apply=()=>{size=Math.min(140,Math.max(85,size));$("guestInvite").style.fontSize=size+"%";try{localStorage.setItem("wi-font",size);}catch(e){}};
  const m=$("fontMinus"),pl=$("fontPlus");if(m)m.onclick=()=>{size-=10;apply();};if(pl)pl.onclick=()=>{size+=10;apply();};apply();}
+/* tabs: builder / guests / planner (query param, hash stays for invitation data) */
+function initTabs(){
+  const btns=[...document.querySelectorAll('[role="tab"][data-tab]')];
+  if(!btns.length)return;
+  function show(name,focus){
+    btns.forEach(b=>{const on=b.dataset.tab===name;
+      b.setAttribute("aria-selected",on?"true":"false");b.tabIndex=on?0:-1;
+      const panel=document.getElementById("tab-"+b.dataset.tab);
+      if(panel)panel.hidden=!on;
+      if(on&&focus)b.focus();});
+  }
+  btns.forEach((b,i)=>{
+    b.addEventListener("click",()=>{show(b.dataset.tab,false);
+      try{history.replaceState(null,"","?tab="+b.dataset.tab);}catch(e){}});
+    b.addEventListener("keydown",e=>{
+      let j=null;
+      if(e.key==="ArrowLeft")j=(i+1)%btns.length;
+      else if(e.key==="ArrowRight")j=(i-1+btns.length)%btns.length;
+      else if(e.key==="Home")j=0;
+      else if(e.key==="End")j=btns.length-1;
+      if(j!==null){e.preventDefault();show(btns[j].dataset.tab,true);
+        try{history.replaceState(null,"","?tab="+btns[j].dataset.tab);}catch(err){}}
+    });
+  });
+  document.querySelectorAll("[data-tab-link]").forEach(a=>a.addEventListener("click",e=>{
+    e.preventDefault();show(a.dataset.tabLink,false);
+    try{history.replaceState(null,"","?tab="+a.dataset.tabLink);}catch(err){}
+    const m=document.getElementById("main");if(m)m.scrollIntoView({behavior:"smooth"});
+  }));
+  let start="builder";
+  try{const q=new URLSearchParams(location.search).get("tab");
+    if(["builder","guests","planner"].includes(q))start=q;}catch(e){}
+  show(start,false);
+}
 (function boot(){
   if("serviceWorker" in navigator&&location.protocol==="https:"){
     navigator.serviceWorker.register("sw.js").catch(()=>{});
@@ -1567,7 +1600,7 @@ function initGuestFont(){let size=100;try{size=+localStorage.getItem("wi-font")|
     try{initGuest(decodeData(location.hash.slice(1)));initGuestFont();return;}
     catch(e){initGuest(null);initGuestFont();return;}
   }
-  initBuilder();initManage();initPlanner();initAds();initAnalytics();
+  initTabs();initBuilder();initManage();initPlanner();initAds();initAnalytics();
   $("rewardDone").addEventListener("click",finishReward);
   $("rewardCancel").addEventListener("click",()=>{clearInterval(rewardTimer);rewardTimer=null;rewardCallback=null;$("rewardDlg").close();});
 })();
