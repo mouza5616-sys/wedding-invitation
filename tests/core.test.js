@@ -71,8 +71,8 @@ ok(C.verifyPayload(ex).ok,"pre-extras2 extras link still verifies");
 console.log(`\n${n}/${n} tests passed`);
 
 // presets + personalized guest links + guest list CSV + saved invitations
-ok(Object.keys(C.PRESETS).length===4&&Object.values(C.PRESETS).every(p=>C.THEMES.includes(p.theme)&&(!p.verse||C.VERSES[p.verse])&&p.music===""),
-  "4 presets with valid themes/verses and music off");
+ok(Object.keys(C.PRESETS).length===7&&Object.values(C.PRESETS).every(p=>C.THEMES.includes(p.theme)&&(!p.verse||C.VERSES[p.verse])&&p.music===""),
+  "7 presets with valid themes/verses and music off");
 let gd=C.guestData({...base,occ:"wedding",guest:""}, "عائلة محمد");
 ok(C.verifyPayload(gd).ok&&C.verifyPayload(gd).data.guest==="عائلة محمد","personalized guest link verifies");
 ok(C.verifyPayload({...gd,guest:"حد تاني"}).reason==="tampered","personalized guest name is signed");
@@ -260,3 +260,92 @@ ok(!/adBanner|adsbygoogle/.test(html.split('id="guestView"')[1].split('id="confi
 ok(require("fs").readFileSync(path.join(__dirname,"..","privacy.html"),"utf8").includes("قائمة الضيوف ومخطط الفرح"),
   "privacy lists on-device guests/planner storage");
 console.log(`\n${n}/${n} tests passed (with launch-readiness fixes)`);
+
+// competitor-features round (2026-12-29): 1500 guests, door QR/code, meals, wishes wall,
+// local dashboard paste, watermark, expiry options, more themes/presets/effects, wa send list
+ok(C.MAX_GUESTS===1500&&C.THEMES.length===10&&Object.keys(C.PRESETS).length===7,
+  "1500 guest cap, 10 themes, 7 presets");
+let big=[];for(let i=0;i<1500;i++)big.push({name:"ضيف "+i,phone:"01012345678",count:2,rsvp:i%2?"yes":""});
+const t0=Date.now();
+const bigStats=C.guestStats(big),bigCsv=C.guestsCsv(big),bigFilter=C.filterGuests(big,"ضيف 1499","");
+const bigMs=Date.now()-t0;
+ok(bigStats.total===1500&&bigStats.people===3000&&bigFilter.length===1&&bigCsv.split("\r\n").length===1501,
+  "1500 guests: stats/filter/CSV work ("+bigMs+"ms)");
+ok(bigMs<5000,"1500 guests processed fast enough ("+bigMs+"ms)");
+const bigJson=JSON.stringify(big.map(C.cleanGuest));
+ok(bigJson.length<2*1024*1024,"1500 guests fit localStorage budget ("+Math.round(bigJson.length/1024)+"KB)");
+ok(C.parseGuestsCsv(bigCsv).length===1500,"CSV import accepts full 1500-guest list");
+let mealInv=C.normalize({...base,meals:["لحم","فراخ","نباتي"],mealAsk:true,watermark:true,effect:"sparkle"});
+mealInv.sig=C.sign(mealInv);
+ok(C.verifyPayload(mealInv).ok&&C.hasExtras4(mealInv),"meals+watermark+effect invitation verifies (signed)");
+ok(C.verifyPayload({...mealInv,watermark:false}).reason==="tampered","watermark tampering detected");
+ok(C.verifyPayload({...mealInv,meals:["لحم"]}).reason==="tampered","meals tampering detected");
+ok(C.normalize({...base,effect:"3d-hack"}).effect==="","unknown effect rejected by whitelist");
+ok(C.validate(C.normalize({...base,meals:["حوّل فلوس"]})).length>0,"scam meal option blocked");
+ok(C.verifyPayload(d).ok,"pre-extras4 link still verifies (backward compatible)");
+const gCode=C.cleanGuest({name:"عائلة محمد",phone:"01012345678"});
+ok(/^DF-[A-Z0-9]{6}$/.test(gCode.code)&&gCode.code===C.cleanGuest({name:"عائلة محمد",phone:"01012345678"}).code,
+  "door code generated and stable: "+gCode.code);
+ok(C.cleanGuest({name:"x",code:"hacked"}).code!== "hacked","invalid door code regenerated");
+let doorList=[{name:"عائلة محمد",phone:"01012345678",count:3},{name:"سارة",phone:"01098765432",count:1}];
+const doorCode=C.cleanGuest(doorList[0]).code;
+let door1=C.doorCheckin(doorList,doorCode.toLowerCase(),123456);
+ok(door1.ok&&door1.guest.arrived&&door1.stats.arrived===1&&door1.stats.arrivedPeople===3,
+  "door check-in marks arrival and counts people");
+let door2=C.doorCheckin(door1.guests,doorCode,999999);
+ok(!door2.ok&&door2.reason==="duplicate","door duplicate scan rejected honestly");
+ok(C.doorCheckin(doorList,"DF-XXXXXX").reason==="notfound","unknown door code rejected");
+const mealGuests=[{name:"أ",count:2,rsvp:"yes",meal:"فراخ"},{name:"ب",count:3,rsvp:"yes",meal:"فراخ"},
+ {name:"ج",count:1,rsvp:"yes",meal:"نباتي"},{name:"د",count:4,rsvp:"no",meal:"لحم"}];
+const ms=C.mealStats(mealGuests);
+ok(ms["فراخ"]===5&&ms["نباتي"]===1&&!("لحم" in ms),"meal stats count confirmed guests only, by people");
+const rsvpTxt=C.rsvpYesText({groom:"أحمد",bride:"سارة"},"عائلة محمد",3,"فراخ","مكسرات");
+ok(rsvpTxt.includes("عددنا 3")&&rsvpTxt.includes("الوجبة: فراخ")&&rsvpTxt.includes("حساسية"),
+  "RSVP whatsapp text carries count+meal+allergy");
+let paste=C.applyRsvpPaste(
+ [{name:"عائلة محمد",phone:"01012345678",count:1},{name:"سارة",phone:"01098765432",count:1}],
+ "عائلة محمد: أكد | وجبة: فراخ | حساسية: مكسرات | عدد: 3\nسارة: اعتذر\nحد غريب: أكد");
+ok(paste.matched===2&&paste.unmatched===1&&paste.guests[0].rsvp==="yes"&&paste.guests[0].meal==="فراخ"
+  &&paste.guests[0].allergy==="مكسرات"&&paste.guests[0].count===3&&paste.guests[1].rsvp==="no",
+  "pasted whatsapp replies update rsvp/meal/allergy/count, unmatched reported");
+let pastePhone=C.applyRsvpPaste([{name:"أحمد",phone:"01012345678"}],"01012345678: أكد | وجبة: لحم");
+ok(pastePhone.matched===1&&pastePhone.guests[0].meal==="لحم","pasted replies match by phone too");
+const wall=[{name:"عائلة محمد",msg:"ألف مبروك 🎉"},{name:"سارة",msg:"ربنا يتمم بخير"}];
+const wallCsv=C.wishesCsv(wall);
+ok(C.parseWishesCsv(wallCsv).length===2,"wishes wall CSV roundtrip");
+ok(C.parseWishesPaste("عائلة محمد | ألف مبروك\nسارة | ربنا يتمم بخير\nسطر من غير فاصل").length===2,
+  "wishes paste format name | wish");
+ok(!C.validWish({name:"أحمد",msg:"زور www.evil.com"})&&!C.validWish({name:"أحمد",msg:"حوّل فلوس"}),
+  "wishes wall rejects links/scam text");
+const fwall=C.wishesCsv([{name:"=2+2",msg:"ألف مبروك"}]);
+ok(fwall.includes("'=2+2"),"wishes CSV formula cells neutralized");
+ok(C.computeExpiry(1000000,365)===1000000+365*864e5&&C.computeExpiry(1000000,999)===1000000+7*864e5
+  &&C.EXPIRY_DAYS.join(",")==="1,7,14,30,90,180,365","expiry options 1d..1y, invalid falls back to 7d");
+const sendList=C.waSendList([
+ {name:"عائلة محمد",phone:"01012345678",link:"https://dawatfarah.eu.org/#"+C.encodeData(gd)},
+ {name:"من غير رقم",phone:"",link:"https://dawatfarah.eu.org/#"+C.encodeData(gd)},
+ {name:"من غير رابط",phone:"01098765432",link:""}],gd);
+ok(sendList.length===1&&sendList[0].url.startsWith("https://wa.me/201012345678?text=")
+  &&decodeURIComponent(sendList[0].url).includes("عائلة محمد"),
+  "whatsapp send list: ready wa.me links only for phone+link guests");
+const bk4=C.parseBackup(JSON.stringify(C.makeBackup({guests:big,wishes:wall,saved:[],draft:null})));
+ok(bk4.guests.length===1500&&bk4.wishes.length===2,"backup carries 1500 guests + wishes wall");
+const gcsv2=C.guestsCsv([{name:"عائلة محمد",phone:"01012345678",count:2,rsvp:"yes",meal:"فراخ",
+ allergy:"مكسرات",arrived:true,link:"https://dawatfarah.eu.org/#"+C.encodeData(gd)}]);
+const gimp2=C.parseGuestsCsv(gcsv2);
+ok(gimp2[0].meal==="فراخ"&&gimp2[0].allergy==="مكسرات"&&gimp2[0].arrived===true
+  &&/^DF-[A-Z0-9]{6}$/.test(gimp2[0].code),"guest CSV roundtrip keeps meal/allergy/code/arrived");
+ok(html.includes('id="doorBox"')&&html.includes("مش تحقق من سيرفر")&&html.includes("BarcodeDetector"),
+  "door mode UI with honest local-only wording + camera scan");
+ok(html.includes('id="wishesWallWrap"')&&html.includes('id="rsvpPaste"')&&html.includes("مش لوحة حية على سيرفر"),
+  "wishes wall + paste dashboard UI with honest wording");
+ok(html.includes('id="watermark"')&&html.includes('class="watermark"')&&html.includes('id="mealAsk"')
+  &&html.includes('id="guestMeal"')&&html.includes('id="guestAllergy"'),
+  "watermark + meal/allergy guest UI present");
+ok(html.includes('id="videoBtn"')&&html.includes("MediaRecorder")&&html.includes("مش بيدعم تصدير فيديو"),
+  "short video export with honest unsupported fallback");
+ok(html.includes("10 تصميمات و7 قوالب")&&html.includes("حتى 1500 ضيف"),
+  "honest feature counts on landing (10 themes / 7 presets / 1500 guests)");
+ok(!/adBanner|adsbygoogle/.test(html.split('id="guestView"')[1].split('id="confirmDlg"')[0])
+  &&html.includes('publisherId:""'),"guest page still ad-free, ADS_CONFIG still empty after round");
+console.log(`\n${n}/${n} tests passed (with competitor-features round)`);
