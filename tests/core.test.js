@@ -235,3 +235,28 @@ for(const f of ["privacy.html","terms.html","404.html"]){
   ok(t.includes("Content-Security-Policy")&&t.includes('name="referrer"'),f+" has CSP + referrer policy");
 }
 console.log(`\n${n}/${n} tests passed (with security audit fixes)`);
+
+// launch-readiness round: custom domain canonicals, consent gating, slot guard
+ok(html.includes('<link rel="canonical" href="https://dawatfarah.eu.org/">')
+  &&html.includes('property="og:url" content="https://dawatfarah.eu.org/"')
+  &&!html.includes("mouza5616-sys.github.io/wedding-invitation"),
+  "canonical/og point at dawatfarah.eu.org, not github.io");
+for(const f of ["privacy.html","terms.html","sitemap.xml","robots.txt"]){
+  const t=require("fs").readFileSync(path.join(__dirname,"..",f),"utf8");
+  ok(t.includes("dawatfarah.eu.org")&&!t.includes("mouza5616-sys.github.io/wedding-invitation"),
+    f+" uses custom domain");
+}
+ok(require("fs").readFileSync(path.join(__dirname,"..","CNAME"),"utf8").trim()==="dawatfarah.eu.org",
+  "CNAME unchanged: dawatfarah.eu.org");
+ok(html.includes("adsConfigured()&&adConsent()")&&html.includes("no tracking before consent"),
+  "google ads + analytics gated behind consent");
+ok(html.includes("adsConfigured()&&ADS_CONFIG.adSlotBanner"),
+  "banner ins only rendered with a real slot id");
+ok(html.includes("(adsConfigured()||analyticsConfigured())&&!adConsent()"),
+  "consent bar shows for ads or analytics");
+ok(!/adBanner|adsbygoogle/.test(html.split('id="guestView"')[1].split('id="confirmDlg"')[0])
+  &&!C.adsConfigured()&&html.includes('publisherId:""'),
+  "guest page still ad-free, ADS_CONFIG still empty");
+ok(require("fs").readFileSync(path.join(__dirname,"..","privacy.html"),"utf8").includes("قائمة الضيوف ومخطط الفرح"),
+  "privacy lists on-device guests/planner storage");
+console.log(`\n${n}/${n} tests passed (with launch-readiness fixes)`);

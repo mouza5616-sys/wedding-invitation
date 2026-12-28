@@ -1,6 +1,6 @@
 # دعوة فرح — Wedding Invitation Link Maker
 
-Arabic RTL wedding invitation maker, professional PWA. Live: https://mouza5616-sys.github.io/wedding-invitation/
+Arabic RTL wedding invitation maker, professional PWA. Domain: https://dawatfarah.eu.org (pending EU.org approval; GitHub Pages redirects to it, so the public site does not open yet). Launch steps: `LAUNCH-CHECKLIST.md`.
 
 ## Features
 - Landing + builder + guest view, 6 themes (incl. burgundy), live preview, countdown, maps, add-to-calendar (.ics), WhatsApp RSVP (attend/decline), copy link, print/PDF
@@ -30,7 +30,7 @@ Arabic RTL wedding invitation maker, professional PWA. Live: https://mouza5616-s
 Invitation data + checksum are encoded in the URL hash. Nothing is stored on a server; anyone with the link can view it, so do not put private details in it.
 
 ## Tests
-Run `node tests/core.test.js` — 111/111 passing (tamper detection incl. guest name, expiry, XSS, dangerous/maps URLs, phone, spam, occasions, old-link compatibility, Arabic round-trip, no ads on guest view, presets, personalized guest links, guest CSV export, saved invitations, QR matrix, wishes, RSVP stats/search, CSV import round-trip, backup JSON, extras3 video/gifts/faq/contact/lang/font/accent, planner seating/budget/checklist, vendors, day-of timeline conflicts, thank-you messages, printable table cards, accessibility checks, tabs layout + clutter removal).
+Run `node tests/core.test.js` — 141/141 passing (tamper detection incl. guest name, expiry, XSS, dangerous/maps URLs, phone, spam, occasions, old-link compatibility, Arabic round-trip, no ads on guest view, presets, personalized guest links, guest CSV export, saved invitations, QR matrix, wishes, RSVP stats/search, CSV import round-trip, backup JSON, extras3 video/gifts/faq/contact/lang/font/accent, planner seating/budget/checklist, vendors, day-of timeline conflicts, thank-you messages, printable table cards, accessibility checks, tabs layout + clutter removal).
 
 ## Deploy / stores
 Static hosting as-is (GitHub Pages / Vercel / Netlify). Google Play via TWA/Bubblewrap and App Store via Capacitor: see `STORE.md` (developer accounts/fees are the owner's).
@@ -38,7 +38,7 @@ Static hosting as-is (GitHub Pages / Vercel / Netlify). Google Play via TWA/Bubb
 ---
 
 ## بالعربي
-موقع عربي احترافي لعمل دعوة فرح برابط واحد: 5 تصميمات، عد تنازلي، خريطة، تأكيد حضور واتساب، بصمة سلامة تكشف أي تعديل في الرابط، وصلاحية للرابط. البيانات جوه الرابط من غير سيرفر. البصمة لا تثبت هوية منشئ الدعوة؛ المنع الحقيقي للدعوات الوهمية محتاج حسابات وتأكيد رقم موبايل على سيرفر.
+موقع عربي احترافي لعمل دعوة فرح برابط واحد: 6 تصميمات، عد تنازلي، خريطة، تأكيد حضور واتساب، بصمة سلامة تكشف أي تعديل في الرابط، وصلاحية للرابط. البيانات جوه الرابط من غير سيرفر. البصمة لا تثبت هوية منشئ الدعوة؛ المنع الحقيقي للدعوات الوهمية محتاج حسابات وتأكيد رقم موبايل على سيرفر.
 
 ## الإعلانات والربح
 بانر أسفل المنشئ + إعلان قصير قبل إنشاء الرابط. الإعدادات `ADS_CONFIG` أعلى كود index.html: طول ما `publisherId` فاضي بتظهر إعلانات داخلية لمشاريع معاذ ومفيش دخل. بعد موافقة Google AdSense على حساب معاذ، يتحط `ca-pub-...` وأرقام الوحدات وتشتغل الإعلانات الحقيقية. صفحة الضيوف من غير إعلانات. التفاصيل والخطوات في STORE.md، وملف ads.txt جاهز للسطر الرسمي.
