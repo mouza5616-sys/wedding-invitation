@@ -95,7 +95,7 @@ ok(!/adBanner|adsbygoogle/.test(html.split('id="managePanel"')[1].split('id="fea
 console.log(`\n${n}/${n} tests passed (with presets/guests)`);
 
 // QR/card/wishes/rsvp/import/search/backup round
-ok(html.includes('id="qrBtn"')&&html.includes('id="cardBtn"')&&html.includes("loadScript(\"qr.js\")"),"QR + card buttons load local qr.js only");
+ok(html.includes('id="qrBtn"')&&!html.includes('id="cardBtn"')&&!html.includes('id="videoBtn"')&&html.includes("loadScript(\"qr.js\")"),"invitation QR loads local qr.js; image-card/video buttons removed");
 const qrLib=require("fs").readFileSync(path.join(__dirname,"..","qr.js"),"utf8");
 ok(qrLib.includes("Kazuhiko Arase")&&qrLib.includes("MIT"),"qr.js is local MIT library with attribution");
 const qm={exports:{}};new Function("module","exports",qrLib+";module.exports=qrcode;")(qm,qm.exports);
@@ -118,7 +118,7 @@ const bk=C.makeBackup({saved:[{title:"فرح",link:"https://dawatfarah.eu.org/#"
 const bk2=C.parseBackup(JSON.stringify(bk));
 ok(bk2&&bk2.guests.length===3&&bk2.draft.groom==="أحمد"&&C.parseBackup("{}")===null&&C.parseBackup("garbage")===null,"backup JSON roundtrip + invalid rejected");
 ok(!/adBanner|adsbygoogle/.test(html.split('id="guestView"')[1].split('id="confirmDlg"')[0]),"still no ads in guest view");
-console.log(`\n${n}/${n} tests passed (with QR/card/wishes/rsvp/import/backup)`);
+console.log(`\n${n}/${n} tests passed (with QR/wishes/rsvp/import/backup)`);
 
 // competitor round: video/embed map/gifts/faq/contact/lang/font/accent
 let e3=C.normalize({...base,video:"https://www.youtube.com/watch?v=dQw4w9WgXcQ",
@@ -127,11 +127,12 @@ let e3=C.normalize({...base,video:"https://www.youtube.com/watch?v=dQw4w9WgXcQ",
  contactName:"أخو العريس",contactPhone:"01112345678",
  lang:"en",font:"modern",accent:"#A1B2C3",embedMap:true});e3.sig=C.sign(e3);
 ok(C.verifyPayload(e3).ok&&C.hasExtras3(e3)&&e3.video==="dQw4w9WgXcQ"&&e3.accent==="#a1b2c3","extras3 verifies, youtube id + accent normalized");
-ok(C.verifyPayload({...e3,giftLink:"https://evil.example.com"}).reason==="tampered","gift link tampering detected");
+ok(C.verifyPayload({...e3,giftLink:"https://evil.example.com"}).reason==="tampered","legacy gift link tampering still detected by seal");
+ok(C.verifyPayload(e3).data.giftText===""&&C.verifyPayload(e3).data.giftLink==="","legacy gift data verified then ignored (feature removed)");
 ok(C.verifyPayload({...e3,faq:[{q:"سؤال تاني؟",a:"إجابة"}]}).reason==="tampered","faq tampering detected");
 ok(C.youtubeId("https://youtu.be/dQw4w9WgXcQ")==="dQw4w9WgXcQ"&&C.youtubeId("https://evil.example.com/watch?v=dQw4w9WgXcQ")===""
   &&C.youtubeId("javascript:alert(1)")==="","youtube id whitelist (youtube hosts only)");
-ok(C.validate(C.normalize({...base,giftLink:"javascript:alert(1)"})).length>0,"dangerous gift link blocked");
+ok(C.verifyPayload({...e3,giftLink:"javascript:alert(1)"}).reason==="tampered","legacy gift link cannot be swapped in");
 ok(C.validate(C.normalize({...base,contactPhone:"123"})).length>0,"bad contact phone blocked");
 ok(C.normalize({...base,lang:"fr",font:"comic",accent:"red"}).lang==="ar"
   &&C.normalize({...base,font:"comic"}).font===""&&C.normalize({...base,accent:"red"}).accent==="","lang/font/accent whitelists");
@@ -141,11 +142,7 @@ ok(!/adBanner|adsbygoogle/.test(html.split('id="guestView"')[1].split('id="confi
 console.log(`\n${n}/${n} tests passed (with competitor extras3)`);
 
 // planner round: seating/budget/checklist/photo preview/font
-let tbl=[C.cleanTable({name:"طاولة العائلة",cap:8})];
-let as1=C.assignSeat(tbl,0,"عائلة محمد",4);ok(as1.ok&&C.tableUsed(as1.tables[0])===4,"seat assigned");
-ok(!C.assignSeat(as1.tables,0,"عائلة محمد",1).ok,"duplicate seating blocked");
-ok(!C.assignSeat(as1.tables,0,"عائلة كبيرة",9).ok,"over-capacity seating blocked");
-let ss=C.seatingStats(as1.tables);ok(ss.tables===1&&ss.cap===8&&ss.seated===4,"seating stats");
+ok(!("cleanTable" in C)&&!html.includes('id="tableList"')&&!html.includes("طاولات الجلوس"),"seating tables removed");
 let bt=C.budgetTotals([{item:"القاعة",plan:50000,paid:20000},{item:"المصور",plan:10000,paid:10000},{item:"",plan:5,paid:5}]);
 ok(bt.plan===60000&&bt.paid===30000&&bt.left===30000&&bt.rows.length===2,"budget totals");
 let cp=C.checklistProgress(["حجز القاعة","المصور","حاجة غريبة"]);ok(cp.done===2&&cp.total===10&&cp.pct===20,"checklist progress");
@@ -157,11 +154,7 @@ ok(!C.adsConfigured()&&html.includes('publisherId:""'),"ADS_CONFIG still empty")
 console.log(`\n${n}/${n} tests passed (with planner)`);
 
 // round 2 planner: vendors/timeline/thank-you/table cards/accessibility
-let vd=C.addVendor([],{role:"المصور",name:"أستاذ كريم",phone:"01012345678",note:"يوصل 6"});
-ok(vd.ok&&vd.vendors[0].phone==="201012345678"&&vd.vendors[0].role==="المصور","vendor added, phone normalized");
-ok(!C.addVendor(vd.vendors,{role:"القاعة",name:"حد تاني",phone:"01012345678"}).ok,"duplicate vendor phone blocked");
-ok(!C.addVendor([],{role:"القاعة",name:"",phone:"01012345678"}).ok&&!C.addVendor([],{role:"القاعة",name:"قاعة",phone:"123"}).ok,"vendor name/phone validated");
-ok(C.cleanVendor({role:"حاجة غريبة",name:"س"}).role==="أخرى","vendor role whitelist");
+ok(!("addVendor" in C)&&!html.includes('id="vendorList"')&&!html.includes("جهات اتصال الموردين"),"vendor contacts removed");
 let tl=C.addTimelineItem([],{time:"20:00",dur:60,title:"الزفة",who:"الدي جي"});
 tl=C.addTimelineItem(tl.items,{time:"19:00",dur:60,title:"استقبال الضيوف"});
 ok(tl.ok&&tl.items[0].title==="استقبال الضيوف"&&tl.items[1].title==="الزفة","timeline sorted by time");
@@ -177,14 +170,12 @@ let ty2=C.thankYouText("عائلة محمد","formal","أحمد","سارة");
 let ty3=C.thankYouText("عائلة محمد","short","أحمد","سارة");
 ok(ty1.includes("عائلة محمد")&&ty1.includes("أحمد")&&ty2.includes("خالص الشكر")&&ty3.length<ty1.length,"thank-you tones generated with guest/couple names");
 ok(C.thankYouText("","warm","","").includes("أهلًا بيكم"),"thank-you fallback without names");
-let cards=C.tableCardsData([{name:"طاولة العائلة",cap:8,seats:[{name:"عائلة محمد",count:4},{name:"سارة",count:1}]},{name:"",cap:8,seats:[]}]);
-ok(cards.length===1&&cards[0].used===5&&cards[0].guests[0]==="عائلة محمد (4)"&&cards[0].guests[1]==="سارة","printable table cards data");
-ok(html.includes('id="vendorList"')&&html.includes('id="timelineList"')&&html.includes('id="thanksOut"')&&html.includes('id="tableCards"'),"vendors/timeline/thank-you/cards markup present");
+ok(!("tableCardsData" in C)&&!html.includes('id="tableCards"')&&html.includes('id="timelineList"')&&html.includes('id="thanksOut"'),"table cards removed; timeline/thank-you markup present");
 ok(html.includes('id="main" tabindex="-1"')&&html.includes("icon-btn"),"accessibility: skip target, 44px touch targets");
 ok(!html.includes('id="guestView" role="main"'),"no duplicate main landmark in guest view");
 ok(!/adBanner|adsbygoogle/.test(html.split('id="guestView"')[1].split('id="confirmDlg"')[0]),"no ads in guest view after round 2");
 ok(!C.adsConfigured()&&html.includes('publisherId:""'),"ADS_CONFIG still empty after round 2");
-console.log(`\n${n}/${n} tests passed (with vendors/timeline/thank-you/cards)`);
+console.log(`\n${n}/${n} tests passed (with timeline/thank-you)`);
 
 // tabs reorganization (clutter audit): builder / guests / planner
 ok(html.includes('role="tablist"')&&html.includes('id="tab-builder"')&&html.includes('id="tab-guests"')&&html.includes('id="tab-planner"'),"three tabs present");
@@ -261,7 +252,7 @@ ok(require("fs").readFileSync(path.join(__dirname,"..","privacy.html"),"utf8").i
   "privacy lists on-device guests/planner storage");
 console.log(`\n${n}/${n} tests passed (with launch-readiness fixes)`);
 
-// competitor-features round (2026-12-29): 1500 guests, door QR/code, meals, wishes wall,
+// competitor-features round (2026-12-29) + simplification: 1500 guests, wishes wall,
 // local dashboard paste, watermark, expiry options, more themes/presets/effects, wa send list
 ok(C.MAX_GUESTS===1500&&C.THEMES.length===10&&Object.keys(C.PRESETS).length===7,
   "1500 guest cap, 10 themes, 7 presets");
@@ -277,39 +268,25 @@ ok(bigJson.length<2*1024*1024,"1500 guests fit localStorage budget ("+Math.round
 ok(C.parseGuestsCsv(bigCsv).length===1500,"CSV import accepts full 1500-guest list");
 let mealInv=C.normalize({...base,meals:["لحم","فراخ","نباتي"],mealAsk:true,watermark:true,effect:"sparkle"});
 mealInv.sig=C.sign(mealInv);
-ok(C.verifyPayload(mealInv).ok&&C.hasExtras4(mealInv),"meals+watermark+effect invitation verifies (signed)");
+ok(C.verifyPayload(mealInv).ok&&C.hasExtras4(mealInv),"legacy meals+watermark+effect link still verifies (signed)");
+ok(C.verifyPayload(mealInv).data.meals.length===0&&C.verifyPayload(mealInv).data.mealAsk===false&&C.verifyPayload(mealInv).data.watermark===true,"legacy meal data ignored after verify; watermark kept");
 ok(C.verifyPayload({...mealInv,watermark:false}).reason==="tampered","watermark tampering detected");
-ok(C.verifyPayload({...mealInv,meals:["لحم"]}).reason==="tampered","meals tampering detected");
+ok(C.verifyPayload({...mealInv,meals:["لحم"]}).reason==="tampered","legacy meals tampering still detected by seal");
 ok(C.normalize({...base,effect:"3d-hack"}).effect==="","unknown effect rejected by whitelist");
-ok(C.validate(C.normalize({...base,meals:["حوّل فلوس"]})).length>0,"scam meal option blocked");
+ok(!html.includes('id="meals"')&&!html.includes('id="mealAsk"')&&!html.includes('id="guestMeal"'),"meal choice UI removed");
 ok(C.verifyPayload(d).ok,"pre-extras4 link still verifies (backward compatible)");
-const gCode=C.cleanGuest({name:"عائلة محمد",phone:"01012345678"});
-ok(/^DF-[A-Z0-9]{6}$/.test(gCode.code)&&gCode.code===C.cleanGuest({name:"عائلة محمد",phone:"01012345678"}).code,
-  "door code generated and stable: "+gCode.code);
-ok(C.cleanGuest({name:"x",code:"hacked"}).code!== "hacked","invalid door code regenerated");
-let doorList=[{name:"عائلة محمد",phone:"01012345678",count:3},{name:"سارة",phone:"01098765432",count:1}];
-const doorCode=C.cleanGuest(doorList[0]).code;
-let door1=C.doorCheckin(doorList,doorCode.toLowerCase(),123456);
-ok(door1.ok&&door1.guest.arrived&&door1.stats.arrived===1&&door1.stats.arrivedPeople===3,
-  "door check-in marks arrival and counts people");
-let door2=C.doorCheckin(door1.guests,doorCode,999999);
-ok(!door2.ok&&door2.reason==="duplicate","door duplicate scan rejected honestly");
-ok(C.doorCheckin(doorList,"DF-XXXXXX").reason==="notfound","unknown door code rejected");
-const mealGuests=[{name:"أ",count:2,rsvp:"yes",meal:"فراخ"},{name:"ب",count:3,rsvp:"yes",meal:"فراخ"},
- {name:"ج",count:1,rsvp:"yes",meal:"نباتي"},{name:"د",count:4,rsvp:"no",meal:"لحم"}];
-const ms=C.mealStats(mealGuests);
-ok(ms["فراخ"]===5&&ms["نباتي"]===1&&!("لحم" in ms),"meal stats count confirmed guests only, by people");
-const rsvpTxt=C.rsvpYesText({groom:"أحمد",bride:"سارة"},"عائلة محمد",3,"فراخ","مكسرات");
-ok(rsvpTxt.includes("عددنا 3")&&rsvpTxt.includes("الوجبة: فراخ")&&rsvpTxt.includes("حساسية"),
-  "RSVP whatsapp text carries count+meal+allergy");
+ok(!("guestCode" in C)&&!("doorCheckin" in C)&&!("code" in C.cleanGuest({name:"عائلة محمد",code:"DF-ABC123",arrived:true})),"per-guest door code/QR + door check-in removed; legacy guest fields dropped");
+const rsvpTxt=C.rsvpYesText({groom:"أحمد",bride:"سارة"},"عائلة محمد",3);
+ok(rsvpTxt.includes("عددنا 3")&&!rsvpTxt.includes("الوجبة")&&!rsvpTxt.includes("حساسية"),
+  "RSVP whatsapp text carries count only (meals removed)");
 let paste=C.applyRsvpPaste(
  [{name:"عائلة محمد",phone:"01012345678",count:1},{name:"سارة",phone:"01098765432",count:1}],
  "عائلة محمد: أكد | وجبة: فراخ | حساسية: مكسرات | عدد: 3\nسارة: اعتذر\nحد غريب: أكد");
-ok(paste.matched===2&&paste.unmatched===1&&paste.guests[0].rsvp==="yes"&&paste.guests[0].meal==="فراخ"
-  &&paste.guests[0].allergy==="مكسرات"&&paste.guests[0].count===3&&paste.guests[1].rsvp==="no",
-  "pasted whatsapp replies update rsvp/meal/allergy/count, unmatched reported");
-let pastePhone=C.applyRsvpPaste([{name:"أحمد",phone:"01012345678"}],"01012345678: أكد | وجبة: لحم");
-ok(pastePhone.matched===1&&pastePhone.guests[0].meal==="لحم","pasted replies match by phone too");
+ok(paste.matched===2&&paste.unmatched===1&&paste.guests[0].rsvp==="yes"&&!("meal" in paste.guests[0])
+  &&paste.guests[0].count===3&&paste.guests[1].rsvp==="no",
+  "pasted whatsapp replies update rsvp/count, legacy meal parts ignored, unmatched reported");
+let pastePhone=C.applyRsvpPaste([{name:"أحمد",phone:"01012345678"}],"01012345678: أكد | عدد: 2");
+ok(pastePhone.matched===1&&pastePhone.guests[0].rsvp==="yes"&&pastePhone.guests[0].count===2,"pasted replies match by phone too");
 const wall=[{name:"عائلة محمد",msg:"ألف مبروك 🎉"},{name:"سارة",msg:"ربنا يتمم بخير"}];
 const wallCsv=C.wishesCsv(wall);
 ok(C.parseWishesCsv(wallCsv).length===2,"wishes wall CSV roundtrip");
@@ -330,20 +307,23 @@ ok(sendList.length===1&&sendList[0].url.startsWith("https://wa.me/201012345678?t
   "whatsapp send list: ready wa.me links only for phone+link guests");
 const bk4=C.parseBackup(JSON.stringify(C.makeBackup({guests:big,wishes:wall,saved:[],draft:null})));
 ok(bk4.guests.length===1500&&bk4.wishes.length===2,"backup carries 1500 guests + wishes wall");
-const gcsv2=C.guestsCsv([{name:"عائلة محمد",phone:"01012345678",count:2,rsvp:"yes",meal:"فراخ",
- allergy:"مكسرات",arrived:true,link:"https://dawatfarah.eu.org/#"+C.encodeData(gd)}]);
+const gcsv2=C.guestsCsv([{name:"عائلة محمد",phone:"01012345678",count:2,rsvp:"yes",
+ link:"https://dawatfarah.eu.org/#"+C.encodeData(gd)}]);
 const gimp2=C.parseGuestsCsv(gcsv2);
-ok(gimp2[0].meal==="فراخ"&&gimp2[0].allergy==="مكسرات"&&gimp2[0].arrived===true
-  &&/^DF-[A-Z0-9]{6}$/.test(gimp2[0].code),"guest CSV roundtrip keeps meal/allergy/code/arrived");
-ok(html.includes('id="doorBox"')&&html.includes("مش تحقق من سيرفر")&&html.includes("BarcodeDetector"),
-  "door mode UI with honest local-only wording + camera scan");
+ok(gimp2[0].rsvp==="yes"&&gimp2[0].count===2&&!("meal" in gimp2[0])&&!("code" in gimp2[0]),
+  "guest CSV roundtrip without meal/code/arrived columns");
+const legacyCsv="\ufeffالاسم,واتساب,العدد,الحالة,تأكيد الحضور,رابط الدعوة الشخصي,الوجبة,حساسية,كود الدخول,وصل على الباب\r\nعائلة محمد,01012345678,2,اتبعتت,أكد الحضور,https://dawatfarah.eu.org/#"+C.encodeData(gd)+",فراخ,مكسرات,DF-ABC123,وصل ✓";
+const legacyImp=C.parseGuestsCsv(legacyCsv);
+ok(legacyImp.length===1&&legacyImp[0].rsvp==="yes"&&!("meal" in legacyImp[0])&&!("arrived" in legacyImp[0]),
+  "legacy guest CSV imports safely, removed columns ignored");
+ok(!html.includes('id="doorBox"')&&!html.includes("BarcodeDetector")&&!html.includes("استقبال على الباب"),
+  "door reception UI removed");
 ok(html.includes('id="wishesWallWrap"')&&html.includes('id="rsvpPaste"')&&html.includes("مش لوحة حية على سيرفر"),
   "wishes wall + paste dashboard UI with honest wording");
-ok(html.includes('id="watermark"')&&html.includes('class="watermark"')&&html.includes('id="mealAsk"')
-  &&html.includes('id="guestMeal"')&&html.includes('id="guestAllergy"'),
-  "watermark + meal/allergy guest UI present");
-ok(html.includes('id="videoBtn"')&&html.includes("MediaRecorder")&&html.includes("مش بيدعم تصدير فيديو"),
-  "short video export with honest unsupported fallback");
+ok(html.includes('id="watermark"')&&html.includes('class="watermark"'),
+  "watermark preview UI kept");
+ok(!html.includes('id="videoBtn"')&&!html.includes("MediaRecorder")&&!html.includes("بطاقة صورة"),
+  "image card + short video export removed");
 ok(html.includes("10 تصميمات و7 قوالب")&&html.includes("حتى 1500 ضيف"),
   "honest feature counts on landing (10 themes / 7 presets / 1500 guests)");
 ok(!/adBanner|adsbygoogle/.test(html.split('id="guestView"')[1].split('id="confirmDlg"')[0])
