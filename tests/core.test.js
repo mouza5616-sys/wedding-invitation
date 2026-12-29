@@ -329,3 +329,48 @@ ok(html.includes("10 تصميمات و7 قوالب")&&html.includes("حتى 1500
 ok(!/adBanner|adsbygoogle/.test(html.split('id="guestView"')[1].split('id="confirmDlg"')[0])
   &&html.includes('publisherId:""'),"guest page still ad-free, ADS_CONFIG still empty after round");
 console.log(`\n${n}/${n} tests passed (with competitor-features round)`);
+
+// review round 2026-12-29: anchors, corrupt storage, CSP hashes, contrast, import allowlist
+ok(html.includes("10 تصميمات و7 قوالب، عد تنازلي")&&!html.includes("6 تصميمات"),
+  "meta description matches 10 themes / 7 presets");
+const crypto=require("crypto");
+const sha=t=>"sha256-"+crypto.createHash("sha256").update(t,"utf8").digest("base64");
+const csp=(html.match(/Content-Security-Policy" content="([^"]*)"/)||[])[1]||"";
+const inlineScripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]);
+ok(inlineScripts.length===2&&inlineScripts.every(t=>csp.includes("'"+sha(t)+"'"))
+  &&!/script-src[^;]*'unsafe-inline'/.test(csp),
+  "CSP script-src uses hashes, no unsafe-inline (update hash when scripts change)");
+ok(/img-src[^;]*\bblob:/.test(csp),"CSP img-src allows blob: for local photo preview");
+for(const f of ["privacy.html","terms.html","404.html"]){
+  const t=require("fs").readFileSync(path.join(__dirname,"..",f),"utf8");
+  const style=(t.match(/<style>([\s\S]*?)<\/style>/)||[])[1]||"";
+  ok(t.includes("'"+sha(style)+"'")&&!t.includes("'unsafe-inline'"),
+    f+" CSP style hash, no unsafe-inline");
+}
+ok(!C.isInviteLink("https://evil.example.com/#"+C.encodeData(gd))
+  &&C.isInviteLink("https://mouza5616-sys.github.io/wedding-invitation/#"+C.encodeData(gd))
+  &&C.isInviteLink("https://www.dawatfarah.eu.org/#"+C.encodeData(gd)),
+  "invite link host allowlist (eu.org + legacy github.io only)");
+const pasteNo=C.applyRsvpPaste(
+  [{name:"أحمد",phone:"01012345678"},{name:"سارة",phone:"01098765432"}],
+  "أحمد: مش جاي\nسارة: مش هقدر");
+ok(pasteNo.guests[0].rsvp==="no"&&pasteNo.guests[1].rsvp==="no",
+  "pasted decline (مش جاي) is not read as accept");
+ok(C.csvCell("a\rb")==='"a\rb"',"CSV cell with CR is quoted");
+const dupRows=C.guestRows(
+  [{name:"عائلة محمد",phone:"01012345678",count:1},{name:"عائلة محمد",phone:"01012345678",count:3}],"","");
+ok(dupRows.length===2&&dupRows[0].i===0&&dupRows[1].i===1&&dupRows[1].g.count===3,
+  "duplicate guests keep original row indexes");
+ok(html.includes("hash.length>=20&&!document.getElementById(hash)")
+  &&html.includes("function loadArray(key)"),
+  "anchors open builder; corrupt localStorage cannot crash boot");
+ok(html.includes(".btn-main{background:linear-gradient(135deg,#8a6d14,#7a5f0e)")
+  &&html.includes(".btn-wa{background:#0f7a3d")
+  &&require("fs").readFileSync(path.join(__dirname,"..","404.html"),"utf8").includes("background:#8a6d14"),
+  "button contrast darkened to WCAG AA");
+const privacyTxt=require("fs").readFileSync(path.join(__dirname,"..","privacy.html"),"utf8");
+ok(!privacyTxt.includes("طاولات")&&!privacyTxt.includes("بائعين")&&privacyTxt.includes("حائط التهاني"),
+  "privacy storage list matches current features (no removed seating/vendors)");
+ok(html.includes('url:"https://mouza5616-sys.github.io/waffarly/"'),
+  "house ad links live Waffarly site, not its repo");
+console.log(`\n${n}/${n} tests passed (with 2026-12-29 review round)`);

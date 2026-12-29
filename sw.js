@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "wedding-invitation-v6";
+const CACHE = "wedding-invitation-v7";
 const ASSETS = ["./", "./index.html", "./privacy.html", "./terms.html", "./404.html", "./manifest.webmanifest", "./icon.svg", "./qr.js"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));

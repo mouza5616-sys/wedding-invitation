@@ -5,7 +5,7 @@ Arabic RTL wedding invitation maker, professional PWA. Domain: https://dawatfara
 ## Features
 - Landing + builder + guest view, 10 themes (gold/rose/emerald/lavender/sand/burgundy/navy/olive/plum/ivory), live preview, countdown, maps, add-to-calendar (.ics), WhatsApp RSVP (attend/decline), copy link, print/PDF
 - **Tabs layout:** main tab = invitation builder only (basic data, templates, live preview, create link); tab 2 «دعواتي والضيوف» (saved invitations + guest list); tab 3 «مخطط الفرح» (budget/checklist/timeline/thank-you). Deep link with `?tab=guests` or `?tab=planner` (hash stays reserved for invitation data). Local photo preview lives collapsed inside the planner tab, premium-soon is a small collapsed section at the bottom, and Telegram share is a small icon in the share row — restored without clutter.
-- Occasions: wedding / engagement / katb ketab / henna; guest personalization signed into the payload (legacy `?to=Name` links still work), link expiry (1 day to 1 year after the event)
+- Occasions: wedding / engagement / katb ketab / henna; guest personalization signed into the payload (unsigned `?to=Name` is ignored; only the signed guest name is shown), link expiry (1 day to 1 year after the event)
 - Draft autosave on-device, native share sheet, Google Calendar + .ics with day-before reminder, guest-count in WhatsApp RSVP, custom 404 page
 - Photo by https URL or upload (compressed in-browser, embedded in link with length guard)
 - Optional extras (shown to guests only when filled, all signed into the seal): hosts/parents names, "our story" text + start year, photo gallery (up to 6 https URLs or up to 4 heavily compressed uploads), day program timeline, dress-code note
@@ -21,7 +21,8 @@ Arabic RTL wedding invitation maker, professional PWA. Domain: https://dawatfara
 
 ## Security & anti-fake (honest limits)
 - Strict validation: real-looking names, future date (≤3 years), required venue/address, required valid WhatsApp number, https-only photo URLs and maps links restricted to Google/Apple/OpenStreetMap hosts (javascript:/data: blocked), length limits, spam/impersonation wordlist, no links/phones in message
-- XSS-safe rendering everywhere, CSP meta, honeypot + time-trap, local rate limit (5/hour, 20/day), confirmation summary + responsibility checkbox before generating
+- XSS-safe rendering everywhere, CSP meta (script-src by SHA-256 hash, no `'unsafe-inline'` for scripts; tests fail if a script changes without updating its hash — re-check CSP when activating AdSense, whose loader may need extra sources), honeypot + time-trap, local rate limit (5/hour, 20/day), confirmation summary + responsibility checkbox before generating
+- Review round (2026-12-29): in-page anchors/PWA shortcut no longer open "invalid invitation", corrupt localStorage types cannot crash boot, local photo preview allowed by CSP (`blob:`), invite-link import restricted to dawatfarah.eu.org + legacy github.io hosts, pasted "مش جاي" read as decline, duplicate guests keep row identity, button contrast raised to WCAG AA, meta/privacy copy matched to current features
 - **Tamper-evident seal:** each link carries a salted checksum of its payload; edited links refuse to open with a clear warning, and valid links show a "data unmodified" badge
 - **Limit:** this is fully client-side. The seal does **not** verify the creator's identity; anyone can create an invitation with any names. Real anti-fake needs a backend with phone-OTP accounts, server-stored revocable invitations, per-account limits and abuse handling — plan in `STORE.md`
 - Abuse reports go to GitHub Issues; add an official email before store/commercial launch
@@ -31,7 +32,7 @@ Arabic RTL wedding invitation maker, professional PWA. Domain: https://dawatfara
 Invitation data + checksum are encoded in the URL hash. Nothing is stored on a server; anyone with the link can view it, so do not put private details in it.
 
 ## Tests
-Run `node tests/core.test.js` — 166/166 passing (tamper detection incl. guest name, expiry, XSS, dangerous/maps URLs, phone, spam, occasions, old-link compatibility incl. legacy gift/meal data verified-then-ignored, Arabic round-trip, no ads on guest view, presets, personalized guest links, guest CSV export/import incl. legacy columns ignored, saved invitations, QR matrix, wishes wall paste/CSV, RSVP stats/search and pasted-WhatsApp-reply updates, backup JSON, extras3 video/faq/contact/lang/font/accent, planner budget/checklist/timeline/thank-you, accessibility checks, tabs layout, removed-feature absence checks, watermark preview, expiry options, sparkle/depth effects, WhatsApp send list, 1500-guest performance).
+Run `node tests/core.test.js` — 180/180 passing (tamper detection incl. guest name, expiry, XSS, dangerous/maps URLs, phone, spam, occasions, old-link compatibility incl. legacy gift/meal data verified-then-ignored, Arabic round-trip, no ads on guest view, presets, personalized guest links, guest CSV export/import incl. legacy columns ignored, saved invitations, QR matrix, wishes wall paste/CSV, RSVP stats/search and pasted-WhatsApp-reply updates, backup JSON, extras3 video/faq/contact/lang/font/accent, planner budget/checklist/timeline/thank-you, accessibility checks, tabs layout, removed-feature absence checks, watermark preview, expiry options, sparkle/depth effects, WhatsApp send list, 1500-guest performance).
 
 ## Deploy / stores
 Static hosting as-is (GitHub Pages / Vercel / Netlify). Google Play via TWA/Bubblewrap and App Store via Capacitor: see `STORE.md` (developer accounts/fees are the owner's).
